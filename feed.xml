@@ -6,7 +6,7 @@
     <atom:link href="https://thefollowthrough.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Europe decided. Did it deliver? New EU decisions, and whether they deliver.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 12:00:00 +0000</lastBuildDate>
     <image><url>https://thefollowthrough.github.io/icon-192.png</url><title>The Follow-Through</title><link>https://thefollowthrough.github.io/</link></image>
     <item>
       <title>Rules rewritten: Extension of the application period of the optional reverse charge mechanism in relation to…</title>
@@ -25,12 +25,28 @@
       <description>Foreign-policy decision by EU governments on 30 November 2026. In force since 30 November 2026.</description>
     </item>
     <item>
+      <title>EU sets Union procedures for the authorisation and supervision of medicinal products for human use and…</title>
+      <link>https://thefollowthrough.github.io/decision/32026R2648.html</link>
+      <guid isPermaLink="true">https://thefollowthrough.github.io/decision/32026R2648.html</guid>
+      <pubDate>Wed, 25 Nov 2026 12:00:00 +0000</pubDate>
+      <category>Tech &amp; Industry</category>
+      <description>Passed by the European Parliament and the Council on 25 November 2026. Next step: enters into force on 23 December 2026, with 10 more milestones after that.</description>
+    </item>
+    <item>
       <title>EU adopts a new sanctions decision on Russia over the war in Ukraine</title>
       <link>https://thefollowthrough.github.io/decision/32026R2632.html</link>
       <guid isPermaLink="true">https://thefollowthrough.github.io/decision/32026R2632.html</guid>
       <pubDate>Wed, 25 Nov 2026 12:00:00 +0000</pubDate>
       <category>Security &amp; Defence</category>
       <description>EU sanctions usually mean asset freezes and travel bans for the people and companies listed, and sometimes trade bans.</description>
+    </item>
+    <item>
+      <title>New EU law: Union code relating to medicinal products for human use</title>
+      <link>https://thefollowthrough.github.io/decision/32026L2649.html</link>
+      <guid isPermaLink="true">https://thefollowthrough.github.io/decision/32026L2649.html</guid>
+      <pubDate>Wed, 25 Nov 2026 12:00:00 +0000</pubDate>
+      <category>Tech &amp; Industry</category>
+      <description>Passed by the European Parliament and the Council on 25 November 2026. Next step: enters into force on 23 December 2026, with 7 more milestones after that.</description>
     </item>
     <item>
       <title>Empowering France to accede to the Inter-American Convention for the Protection and Conservation of Sea…</title>
@@ -471,22 +487,6 @@
       <pubDate>Fri, 10 Jul 2026 12:00:00 +0000</pubDate>
       <category>Security &amp; Defence</category>
       <description>Foreign-policy decision by EU governments on 10 July 2026. In force since 10 July 2026.</description>
-    </item>
-    <item>
-      <title>EU backs Implementation of United Nations Security Council Resolution 1540 (2004) on the…</title>
-      <link>https://thefollowthrough.github.io/decision/32026D1704.html</link>
-      <guid isPermaLink="true">https://thefollowthrough.github.io/decision/32026D1704.html</guid>
-      <pubDate>Fri, 10 Jul 2026 12:00:00 +0000</pubDate>
-      <category>Security &amp; Defence</category>
-      <description>Foreign-policy decision by EU governments on 10 July 2026. In force since 10 July 2026.</description>
-    </item>
-    <item>
-      <title>Rules rewritten: Access by the European Public Prosecutor’s Office and the European Anti-Fraud Office to value…</title>
-      <link>https://thefollowthrough.github.io/decision/32026R1743.html</link>
-      <guid isPermaLink="true">https://thefollowthrough.github.io/decision/32026R1743.html</guid>
-      <pubDate>Fri, 10 Jul 2026 12:00:00 +0000</pubDate>
-      <category>Economy &amp; Money</category>
-      <description>Adopted by the Council of the EU on 10 July 2026. Next step: next stage starts to apply on 17 August 2027, with 1 more milestone after that.</description>
     </item>
   </channel>
 </rss>
