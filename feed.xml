@@ -6,8 +6,16 @@
     <atom:link href="https://thefollowthrough.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Europe decided. Did it deliver? New EU decisions, and whether they deliver.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 12:00:00 +0000</lastBuildDate>
     <image><url>https://thefollowthrough.github.io/icon-192.png</url><title>The Follow-Through</title><link>https://thefollowthrough.github.io/</link></image>
+    <item>
+      <title>Fishing quotas adjusted</title>
+      <link>https://thefollowthrough.github.io/decision/32026R2707.html</link>
+      <guid isPermaLink="true">https://thefollowthrough.github.io/decision/32026R2707.html</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 +0000</pubDate>
+      <category>Food &amp; Farming</category>
+      <description>Adopted by the Council of the EU on 30 November 2026. Next step: next stage starts to apply on 1 January 2027.</description>
+    </item>
     <item>
       <title>Rules rewritten: Extension of the application period of the optional reverse charge mechanism in relation to…</title>
       <link>https://thefollowthrough.github.io/decision/32026L2653.html</link>
@@ -33,6 +41,22 @@
       <description>Passed by the European Parliament and the Council on 25 November 2026. Next step: enters into force on 23 December 2026, with 10 more milestones after that.</description>
     </item>
     <item>
+      <title>EU adopts a new sanctions decision on Russia over the war in Ukraine</title>
+      <link>https://thefollowthrough.github.io/decision/32026R2632.html</link>
+      <guid isPermaLink="true">https://thefollowthrough.github.io/decision/32026R2632.html</guid>
+      <pubDate>Wed, 25 Nov 2026 12:00:00 +0000</pubDate>
+      <category>Security &amp; Defence</category>
+      <description>EU sanctions usually mean asset freezes and travel bans for the people and companies listed, and sometimes trade bans.</description>
+    </item>
+    <item>
+      <title>Empowering France to accede to the Inter-American Convention for the Protection and Conservation of Sea…</title>
+      <link>https://thefollowthrough.github.io/decision/32026D2662.html</link>
+      <guid isPermaLink="true">https://thefollowthrough.github.io/decision/32026D2662.html</guid>
+      <pubDate>Wed, 25 Nov 2026 12:00:00 +0000</pubDate>
+      <category>Trade &amp; World</category>
+      <description>Passed by the European Parliament and the Council on 25 November 2026. In force since 1 December 2026.</description>
+    </item>
+    <item>
       <title>New EU law: public interface, connected to the Internal Market Information System, for the declaration of…</title>
       <link>https://thefollowthrough.github.io/decision/32026R2697.html</link>
       <guid isPermaLink="true">https://thefollowthrough.github.io/decision/32026R2697.html</guid>
@@ -49,36 +73,12 @@
       <description>Passed by the European Parliament and the Council on 25 November 2026. Next step: enters into force on 30 December 2026, with 1 more milestone after that.</description>
     </item>
     <item>
-      <title>EU adopts a new sanctions decision on Russia over the war in Ukraine</title>
-      <link>https://thefollowthrough.github.io/decision/32026R2632.html</link>
-      <guid isPermaLink="true">https://thefollowthrough.github.io/decision/32026R2632.html</guid>
-      <pubDate>Wed, 25 Nov 2026 12:00:00 +0000</pubDate>
-      <category>Security &amp; Defence</category>
-      <description>EU sanctions usually mean asset freezes and travel bans for the people and companies listed, and sometimes trade bans.</description>
-    </item>
-    <item>
-      <title>New EU law: Union code relating to medicinal products for human use</title>
-      <link>https://thefollowthrough.github.io/decision/32026L2649.html</link>
-      <guid isPermaLink="true">https://thefollowthrough.github.io/decision/32026L2649.html</guid>
-      <pubDate>Wed, 25 Nov 2026 12:00:00 +0000</pubDate>
-      <category>Tech &amp; Industry</category>
-      <description>Passed by the European Parliament and the Council on 25 November 2026. Next step: enters into force on 23 December 2026, with 7 more milestones after that.</description>
-    </item>
-    <item>
       <title>Rules rewritten: Their alignment with the economic governance framework of the Union and the further…</title>
       <link>https://thefollowthrough.github.io/decision/32026R2668.html</link>
       <guid isPermaLink="true">https://thefollowthrough.github.io/decision/32026R2668.html</guid>
       <pubDate>Wed, 25 Nov 2026 12:00:00 +0000</pubDate>
       <category>Economy &amp; Money</category>
       <description>Passed by the European Parliament and the Council on 25 November 2026. Next step: enters into force on 28 December 2026.</description>
-    </item>
-    <item>
-      <title>Empowering France to accede to the Inter-American Convention for the Protection and Conservation of Sea…</title>
-      <link>https://thefollowthrough.github.io/decision/32026D2662.html</link>
-      <guid isPermaLink="true">https://thefollowthrough.github.io/decision/32026D2662.html</guid>
-      <pubDate>Wed, 25 Nov 2026 12:00:00 +0000</pubDate>
-      <category>Trade &amp; World</category>
-      <description>Passed by the European Parliament and the Council on 25 November 2026. In force since 1 December 2026.</description>
     </item>
     <item>
       <title>Rules rewritten: Strengthening of economic and budgetary surveillance of Member States in the euro area…</title>
@@ -89,20 +89,20 @@
       <description>Passed by the European Parliament and the Council on 25 November 2026. Next step: enters into force on 28 December 2026.</description>
     </item>
     <item>
+      <title>New EU law: Union code relating to medicinal products for human use</title>
+      <link>https://thefollowthrough.github.io/decision/32026L2649.html</link>
+      <guid isPermaLink="true">https://thefollowthrough.github.io/decision/32026L2649.html</guid>
+      <pubDate>Wed, 25 Nov 2026 12:00:00 +0000</pubDate>
+      <category>Tech &amp; Industry</category>
+      <description>Passed by the European Parliament and the Council on 25 November 2026. Next step: enters into force on 23 December 2026, with 7 more milestones after that.</description>
+    </item>
+    <item>
       <title>Rules rewritten: Variation of charges for heavy-duty vehicles based on their CO2 emissions and to clarify and…</title>
       <link>https://thefollowthrough.github.io/decision/32026L2610.html</link>
       <guid isPermaLink="true">https://thefollowthrough.github.io/decision/32026L2610.html</guid>
       <pubDate>Wed, 25 Nov 2026 12:00:00 +0000</pubDate>
       <category>Transport</category>
       <description>Passed by the European Parliament and the Council on 25 November 2026. Next step: enters into force on 17 December 2026.</description>
-    </item>
-    <item>
-      <title>EU backs Enhancing the operational effectiveness of the Organisation for the Prohibition of…</title>
-      <link>https://thefollowthrough.github.io/decision/32026D2619.html</link>
-      <guid isPermaLink="true">https://thefollowthrough.github.io/decision/32026D2619.html</guid>
-      <pubDate>Mon, 23 Nov 2026 12:00:00 +0000</pubDate>
-      <category>Security &amp; Defence</category>
-      <description>Foreign-policy decision by EU governments on 23 November 2026. In force since 23 November 2026.</description>
     </item>
     <item>
       <title>EU decides: Union support for the activities of the Preparatory Commission for the Comprehensive…</title>
@@ -113,17 +113,25 @@
       <description>Foreign-policy decision by EU governments on 23 November 2026. In force since 23 November 2026.</description>
     </item>
     <item>
+      <title>EU backs Enhancing the operational effectiveness of the Organisation for the Prohibition of…</title>
+      <link>https://thefollowthrough.github.io/decision/32026D2619.html</link>
+      <guid isPermaLink="true">https://thefollowthrough.github.io/decision/32026D2619.html</guid>
+      <pubDate>Mon, 23 Nov 2026 12:00:00 +0000</pubDate>
+      <category>Security &amp; Defence</category>
+      <description>Foreign-policy decision by EU governments on 23 November 2026. In force since 23 November 2026.</description>
+    </item>
+    <item>
       <title>New EU military aid for Ukraine&#x27;s armed forces</title>
-      <link>https://thefollowthrough.github.io/decision/32026D2620.html</link>
-      <guid isPermaLink="true">https://thefollowthrough.github.io/decision/32026D2620.html</guid>
+      <link>https://thefollowthrough.github.io/decision/32026D2618.html</link>
+      <guid isPermaLink="true">https://thefollowthrough.github.io/decision/32026D2618.html</guid>
       <pubDate>Fri, 20 Nov 2026 12:00:00 +0000</pubDate>
       <category>Security &amp; Defence</category>
       <description>EU governments approved a new package under the European Peace Facility, the EU fund that pays for equipment and training for partner armies.</description>
     </item>
     <item>
       <title>New EU military aid for Ukraine&#x27;s armed forces</title>
-      <link>https://thefollowthrough.github.io/decision/32026D2618.html</link>
-      <guid isPermaLink="true">https://thefollowthrough.github.io/decision/32026D2618.html</guid>
+      <link>https://thefollowthrough.github.io/decision/32026D2620.html</link>
+      <guid isPermaLink="true">https://thefollowthrough.github.io/decision/32026D2620.html</guid>
       <pubDate>Fri, 20 Nov 2026 12:00:00 +0000</pubDate>
       <category>Security &amp; Defence</category>
       <description>EU governments approved a new package under the European Peace Facility, the EU fund that pays for equipment and training for partner armies.</description>
@@ -479,14 +487,6 @@
       <pubDate>Mon, 13 Jul 2026 12:00:00 +0000</pubDate>
       <category>Security &amp; Defence</category>
       <description>Foreign-policy decision by EU governments on 13 July 2026. In force since 13 July 2026.</description>
-    </item>
-    <item>
-      <title>EU adopts a new sanctions decision on Sudan</title>
-      <link>https://thefollowthrough.github.io/decision/32026R1724.html</link>
-      <guid isPermaLink="true">https://thefollowthrough.github.io/decision/32026R1724.html</guid>
-      <pubDate>Mon, 13 Jul 2026 12:00:00 +0000</pubDate>
-      <category>Security &amp; Defence</category>
-      <description>EU sanctions usually mean asset freezes and travel bans for the people and companies listed, and sometimes trade bans.</description>
     </item>
   </channel>
 </rss>
