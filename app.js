@@ -471,6 +471,27 @@ function fitJustIn() {
   const limit = Math.max(...[...lead.children].map(c => c.getBoundingClientRect().bottom));
   for (let i = items.length - 1; i >= 5 && items[i].getBoundingClientRect().bottom > limit; i--) items[i].hidden = true;
 }
+// "Embed": a dialog with a live preview of the box and the one line a news site pastes into its article
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.embed-btn'); if (!a) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const url = new URL(a.getAttribute('href'), location.href).href;
+  let dlg = document.getElementById('embed-dlg');
+  if (!dlg) { dlg = document.createElement('dialog'); dlg.id = 'embed-dlg'; dlg.className = 'embed-dlg'; document.body.appendChild(dlg);
+    dlg.addEventListener('click', ev => { if (ev.target === dlg) dlg.close(); }); }
+  dlg.innerHTML = `<div class="in"><h3>Embed this tracking box</h3>
+    <p>Paste this line into an article or web page. The box updates itself every day: readers always see where the decision stands.</p>
+    <iframe title="Preview" src="${esc(url)}" height="260"></iframe>
+    <textarea readonly aria-label="Code to copy"></textarea>
+    <div class="btns"><button type="button" class="close">Close</button><button type="button" class="pri copy">Copy the code</button></div></div>`;
+  const fr = dlg.querySelector('iframe'), ta = dlg.querySelector('textarea');
+  const code = h => `<iframe src="${url}" title="The Follow-Through: where is this decision now?" width="100%" height="${h}" style="border:0;max-width:680px" loading="lazy"></iframe>`;
+  ta.value = code(260);
+  fr.onload = () => { try { const h = fr.contentDocument.querySelector('.box').offsetHeight + 4; fr.height = h; ta.value = code(h + 30); } catch (_) {} };
+  dlg.querySelector('.close').onclick = () => dlg.close();
+  dlg.querySelector('.copy').onclick = ev => { ta.select(); navigator.clipboard.writeText(ta.value).then(() => { ev.target.textContent = 'Copied ✓'; }); };
+  dlg.showModal();
+}, true);
 // "Share": the phone's share sheet when there is one, else copy the link (the page it points to has its own preview image)
 document.addEventListener('click', e => {
   const a = e.target.closest('a.share'); if (!a) return;
@@ -649,7 +670,7 @@ function renderDecision(d) {
       <h1 class="hl${d.headline.length > 120 ? ' xlong' : d.headline.length > 75 ? ' long' : ''}">${esc(d.headline)}</h1>
       ${endedNote(d)}
       <p class="dek">${esc(dek(d))}</p>
-      <div class="meta"><span>Adopted ${dLong(d.date)}</span><span>·</span><span>Tracked by ${esc(D.site.name)}</span><span>·</span><a class="share" href="decision/${encodeURIComponent(d.id)}.html" data-share="${esc(d.headline)}">Share ↗</a></div>
+      <div class="meta"><span>Adopted ${dLong(d.date)}</span><span>·</span><span>Tracked by ${esc(D.site.name)}</span><span>·</span><a class="share" href="decision/${encodeURIComponent(d.id)}.html" data-share="${esc(d.headline)}">Share ↗</a><span>·</span><a class="share embed-btn" href="decision/${encodeURIComponent(d.id)}-embed.html">Embed &lt;/&gt;</a></div>
       ${euSummary(d)}
       <figure class="art-fig">${img(p)}${credit(p)}</figure>
       <div class="official"><b>Official title</b>${esc(d.title)}</div>

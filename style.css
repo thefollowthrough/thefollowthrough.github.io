@@ -374,3 +374,19 @@ nav.sections .nav-secs a { font-size: 12px; padding: 9px 8px; }
 .cty-chips a:hover { border-color: var(--eu); color: var(--eu); }
 .cty-chips a.on { background: var(--eu); border-color: var(--eu); color: #fff; }
 @media (max-width: 700px) { .cty-bar select { display: block; } .cty-chips { display: none; } }
+
+/* ---------- footer: method link, embed dialog ---------- */
+.method-link { display: block; margin: 16px 0 14px; padding: 14px 16px; border: 2px solid var(--ink, #141414); background: #fff; text-decoration: none; color: inherit; transition: background .15s; }
+.method-link b { display: block; font: 700 22px/1.15 var(--serif-d); margin-bottom: 4px; }
+.method-link span { font: 500 14px/1.4 var(--sans); color: var(--ink2); }
+.method-link:hover { background: #f2eee4; }
+.embed-dlg { border: 0; padding: 0; max-width: min(760px, 94vw); width: 100%; border-top: 4px solid #141414; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.embed-dlg::backdrop { background: rgba(20,20,20,.55); }
+.embed-dlg .in { padding: 22px 24px 20px; }
+.embed-dlg h3 { font: 700 24px/1.2 var(--serif-d); margin: 0 0 6px; }
+.embed-dlg p { margin: 0 0 14px; font-size: 15px; color: var(--ink2); }
+.embed-dlg iframe { width: 100%; border: 0; display: block; margin-bottom: 14px; background: #fff; }
+.embed-dlg textarea { width: 100%; height: 74px; font: 12.5px/1.4 ui-monospace, Menlo, monospace; padding: 8px; border: 1px solid var(--rule); resize: none; }
+.embed-dlg .btns { display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px; }
+.embed-dlg button { font: 700 14px/1 var(--sans); padding: 11px 16px; border: 2px solid #141414; background: #fff; cursor: pointer; }
+.embed-dlg button.pri { background: #141414; color: #fff; }

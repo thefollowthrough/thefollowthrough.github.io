@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Demonstration: a tracking box inside a news article | The Follow-Through</title>
+<style>
+body{margin:0;background:#fff;color:#1a1a1a;font:18px/1.6 Georgia,"Times New Roman",serif}
+.bar{background:#141414;color:#fff;font:600 13px/1.4 -apple-system,Arial,sans-serif;padding:10px 16px;text-align:center}
+.bar a{color:#f2c230}
+.mast{border-bottom:1px solid #ddd;padding:18px 16px;text-align:center;font:900 34px/1 Georgia,serif;letter-spacing:-.5px;color:#555}
+.mast small{display:block;font:600 11px/1.6 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#999;margin-top:6px}
+article{max-width:680px;margin:0 auto;padding:30px 18px 60px}
+.kick{font:800 12px/1 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b3261e}
+h1{font:700 38px/1.15 Georgia,serif;margin:10px 0 12px}
+.lede{font-size:21px;color:#444;margin:0 0 18px}
+.by{font:13px/1.4 Arial,sans-serif;color:#888;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:10px 0;margin-bottom:24px}
+.note{font:600 13px/1.4 Arial,sans-serif;color:#1f3a93;background:#eef2fb;border-left:3px solid #1f3a93;padding:10px 12px;margin:28px 0 10px}
+iframe{border:0;width:100%;display:block}
+</style></head><body>
+<div class="bar">DEMONSTRATION: what a news article looks like with a live tracking box from <a href="/">The Follow-Through</a>. The newspaper below is fictional and the article is a sample.</div>
+<div class="mast">The Daily Example<small>Sample news site</small></div>
+<article>
+<div class="kick">Europe · Work</div>
+<h1>Equal pay: the EU's transparency law is now due everywhere. Where does each country stand?</h1>
+<p class="lede">Since 7 June 2026, every EU country should have written the Pay Transparency Directive into its national law. Some have; others have not yet.</p>
+<div class="by">Sample article · Europe desk</div>
+<p>Adopted on 10 May 2023, the directive sets minimum rules to make the principle of equal pay for men and women enforceable in practice: job seekers can learn the pay range before an interview, employers can no longer ask about a candidate's previous salary, and larger companies must report the gap between what they pay women and men.</p>
+<p>Like every directive, it does not apply on its own. Each of the 27 countries has to adopt its own law to put it into effect, and tell the European Commission that it has done so. Countries that miss the deadline can face infringement proceedings, which can end before the EU Court of Justice.</p>
+<p>The box below is not written by the newsroom: it comes from The Follow-Through and updates itself every morning from the EU's official journal. If a country notifies its national law next month, this article will show it, without anyone editing the page.</p>
+<div class="note">↓ Live tracking box, embedded with one line of code</div>
+<iframe src="/decision/32023L0970-embed.html" title="The Follow-Through: where is this decision now?" height="330" loading="lazy"></iframe>
+<p>For readers, the box answers the question most articles about Brussels leave open: what happened next? For the newsroom, it turns a one-day story into a page that stays accurate for years.</p>
+</article>
+<script>
+// the demo resizes its box to fit; a news site can simply use the height given by the Embed button
+document.querySelectorAll('iframe').forEach(f => f.onload = () => { try { f.height = f.contentDocument.querySelector('.box').offsetHeight + 4; } catch (_) {} });
+</script>
+</body></html>

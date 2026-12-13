@@ -108,7 +108,7 @@ def img_url(p):
 HERO = None   # hemicycle photo of the day, set in build()
 
 
-def page(cfg, *, title, description, path, body, image=None, og_type="website", jsonld=None, css_v="21"):
+def page(cfg, *, title, description, path, body, image=None, og_type="website", jsonld=None, css_v="22"):
     site = cfg["site"]
     base = site["url"].rstrip("/")
     url = f"{base}/{path}" if path else f"{base}/"
@@ -169,6 +169,7 @@ def page(cfg, *, title, description, path, body, image=None, og_type="website", 
 </main>
 <footer class="foot"><div class="wrap"><div class="brand small">{e(site['name'])}</div>
 <p>An independent tracker of EU decisions, built from the EU's official journal (EUR-Lex) and Eurostat statistics. Not affiliated with the European Union.</p>
+<a class="method-link" href="/methodology.html"><b>Our method</b><span>Where every number comes from, how scores are calculated, and their limits →</span></a>
 <p><a href="/about.html" style="text-decoration:underline">About, sources and legal notice</a> · <a href="{ISSUES}" style="text-decoration:underline" rel="noopener">Report an error</a> · <a href="/feed.xml" style="text-decoration:underline">RSS feed</a> · Texts: CC BY-NC 4.0</p></div></footer>
 </body>
 </html>
@@ -390,6 +391,106 @@ def rss(data, cfg, today, limit=60):
 """
 
 
+def embed_page(d, data, cfg, today):
+    """A small self-contained box that news sites can show in an article (iframe). Rebuilt every day by the robot."""
+    targets = {t["id"]: t for t in data["targets"]}
+    base = cfg["site"]["url"].rstrip("/")
+    pct, label, why = score(d, targets, today)
+    big = f"{pct}%" if pct is not None else label
+    ring = ""
+    if pct is not None:
+        c = 2 * 3.14159 * 34
+        ring = (f'<svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="#e6e1d5" stroke-width="9"/>'
+                f'<circle cx="42" cy="42" r="34" fill="none" stroke="#1f3a93" stroke-width="9" stroke-dasharray="{c * pct / 100:.1f} {c:.1f}" transform="rotate(-90 42 42)"/>'
+                f'<text x="42" y="48" text-anchor="middle" font-size="19" font-weight="800" fill="#141414">{pct}%</text></svg>')
+    else:
+        ring = f'<div class="st">{e(label)}</div>'
+    nat = ""
+    if d.get("nat") is not None:
+        cs = d["nat"].get("countries") or {}
+        due = d["nat"].get("due")
+        past = bool(due and due <= today)
+        open_c = {x["c"] for x in d.get("infr") or [] if x["open"]}
+        chips = "".join(f'<span class="c {"ok" if c in cs else "late" if past else "no"}{" case" if c in open_c else ""}" title="{e(EU27[c])}">{c}</span>'
+                        for c in sorted(EU27))
+        nat = (f'<div class="nat"><b>{len(cs)} of 27</b> countries have reported their national laws'
+               + (f' · deadline {"was" if past else "is"} {dlong(due)}' if due else "") + f'</div><div class="chips">{chips}</div>'
+               '<div class="key"><span class="c ok"></span>reported <span class="c ' + ("late" if past else "no") + '"></span>' + ("not reported, late" if past else "not yet")
+               + (' <span class="c no case"></span>infringement case open' if open_c else "") + '</div>')
+    url = f"{base}/#/decision/{d['id']}"
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>{e(d['headline'])} | {e(cfg['site']['name'])}</title><base target="_blank">
+<style>
+*{{box-sizing:border-box}}body{{margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif;color:#141414;background:transparent}}
+.box{{border:1px solid #d9d3c4;border-top:4px solid #141414;background:#faf8f3;padding:16px 18px 14px;max-width:680px}}
+.top{{display:flex;justify-content:space-between;gap:10px;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#6f6a60}}
+.top a{{color:#141414;text-decoration:none}}
+h1{{font:700 20px/1.22 Georgia,"Times New Roman",serif;margin:8px 0 12px}} h1 a{{color:inherit;text-decoration:none}} h1 a:hover{{text-decoration:underline}}
+.row{{display:flex;gap:16px;align-items:center}} .row svg{{flex:0 0 84px}} .why{{margin:0;font-size:14.5px}}
+.st{{flex:0 0 auto;font:800 15px/1.1 Georgia,serif;border:2px solid #1f3a93;color:#1f3a93;padding:10px 12px;border-radius:4px;max-width:120px;text-align:center}}
+.nat{{margin:14px 0 6px;font-size:14px}} .chips{{display:flex;flex-wrap:wrap;gap:3px}}
+.c{{display:inline-block;min-width:27px;padding:3px 0;text-align:center;font:700 10.5px/1 Arial,sans-serif;border-radius:2px;color:#fff}}
+.c.ok{{background:#1e7d4f}}.c.late{{background:#b3261e}}.c.no{{background:#b8b2a4}}.c.case{{outline:2px solid #141414;outline-offset:-2px}}
+.key{{margin-top:6px;font-size:11.5px;color:#6f6a60}} .key .c{{min-width:12px;height:10px;padding:0;margin:0 3px 0 8px;vertical-align:-1px}} .key .c:first-child{{margin-left:0}}
+.foot{{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:9px;border-top:1px solid #d9d3c4;font-size:12px;color:#6f6a60}}
+.foot a{{color:#1f3a93;font-weight:700;text-decoration:none}} .foot a:hover{{text-decoration:underline}}
+</style></head><body><div class="box">
+<div class="top"><span>Where is this decision now?</span><a href="{base}/">The Follow-Through</a></div>
+<h1><a href="{e(url)}">{e(d['headline'])}</a></h1>
+<div class="row">{ring}<p class="why">{e(why)}</p></div>
+{nat}
+<div class="foot"><span>{e(re.sub(r' of the .*$', '', d['ref']))} · updated {dlong(data['updated'])} from EUR-Lex</span><a href="{e(url)}">Full tracking →</a></div>
+</div></body></html>
+"""
+
+
+def methodology_page(data, cfg):
+    body = f"""<div class="crumbs"><a href="/">Front page</a> › Our method</div>
+<h1 class="hl">Our method</h1>
+<p class="dek">Where every number on this site comes from, how it is calculated, and what it does not tell you.</p>
+
+<h2>1. What we track</h2>
+<p>We follow <b>every main EU decision</b> adopted since 1 December 2019, the start of the current Commission's first term: laws passed by the European Parliament and the Council, regulations, directives and decisions adopted by the Council alone, and foreign-policy decisions (sanctions, civilian and military missions, military aid). Foreign-policy updates are kept for two years. Purely administrative acts (appointments, positions for international bodies, auditors) are left out.</p>
+
+<h2>2. Where the data comes from</h2>
+<ul class="links">
+<li><b>The decisions, their dates and their links</b> (what they amend, what came after them): the EU's Publications Office database behind EUR-Lex, read every morning.</li>
+<li><b>National laws</b>: the measures each country has officially notified to the Commission to transpose a directive, as published on EUR-Lex.</li>
+<li><b>Infringement cases</b>: the European Commission's public register of infringement decisions.</li>
+<li><b>Goals</b>: Eurostat statistics for each numbered EU target (emissions, renewables, energy savings, employment and others).</li>
+<li><b>Summaries</b>: the EU's own plain-language summaries when they exist; otherwise Article 1 or the stated aim of the act, quoted from its text.</li>
+<li><b>Laws in negotiation</b> (“Coming up”): the European Parliament's open data.</li>
+</ul>
+<p>Nothing is typed in by hand. A program gathers everything once a day, around 6 a.m. Brussels time, and the whole site is rebuilt from scratch.</p>
+
+<h2>3. The scores</h2>
+<p><b>Goal progress.</b> When a decision serves a numbered EU target, we show how much of the distance between the starting year and the target Europe has already covered, according to the latest Eurostat figure. We then compare the average yearly pace of the last ten years with the yearly pace needed to reach the target on time: <i>On track</i> if the real pace is at least the pace needed, <i>Slightly behind</i> if it is at least 70% of it, <i>Off track</i> below that.</p>
+<p><b>Rollout.</b> Otherwise, when a decision has at least three legal milestones (adoption, entry into force, application dates, deadlines for national laws, reviews or reports), the percentage is the share of those milestones whose date has passed. It measures whether a decision is <i>in effect</i>, not whether it <i>works</i>.</p>
+<p><b>Status.</b> For decisions with fewer than three milestones, and for foreign-policy updates, a percentage would mean nothing: we simply say whether the decision is adopted, in force, not yet in force or no longer in force.</p>
+
+<h2>4. Countries</h2>
+<p>Directives must be written into national law by a deadline. For each country, the <b>rate</b> is the share of directives whose deadline has passed for which the country has notified at least one national measure. Countries are ranked by this rate. A notification shows that a country has acted; it does not prove that the national law is complete or correct. That is what the Commission's infringement cases are for, and we list them separately, by stage: letter of formal notice, reasoned opinion, referral to the Court of Justice.</p>
+
+<h2>5. Headlines, topics and photos</h2>
+<p>Official titles are long and technical. Our headlines are written <b>by fixed rules</b> from the official title (for example, “Council Decision … concerning restrictive measures in view of Russia's actions” becomes “Sanctions update: Russia”). The official title is always shown under it. Each decision is filed under one topic using the EU's own subject codes. Photographs come from Wikimedia Commons, chosen automatically from the EU's subject keywords for the decision; each is credited under the photo.</p>
+
+<h2>6. Limits</h2>
+<ul class="links">
+<li>EUR-Lex can take days or weeks to record a national measure or a new link between acts. Our figures are as fresh as theirs, never fresher.</li>
+<li>Some dates are missing or provisional in the official database; when a date is clearly a placeholder, we leave it out.</li>
+<li>Automatic headlines and topics can be imperfect. The official text on EUR-Lex, linked from every page, is the only authentic version.</li>
+<li>This site informs; it is not legal advice.</li>
+</ul>
+
+<h2>7. Corrections and reuse</h2>
+<p>Spotted an error? Open an issue on <a href="{ISSUES}" rel="noopener">our public GitHub page</a>. The code that builds the site is public on the same page, so anyone can check how each figure is produced. Our texts are under the <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener">CC BY-NC 4.0</a> licence; news organisations can also show any decision's live tracking box in their articles with the “Embed” button on its page.</p>
+<p><a href="/about.html">About, sources and legal notice →</a></p>"""
+    return page(cfg, title=f"Our method | {cfg['site']['name']}",
+                description="Where every number on The Follow-Through comes from, how scores and country rankings are calculated, and their limits.",
+                path="methodology.html", body=body)
+
+
 def build(data=None, cfg=None):
     data = data or json.load(open(os.path.join(HERE, "data.json"), encoding="utf-8"))
     cfg = cfg or json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8"))
@@ -412,6 +513,9 @@ def build(data=None, cfg=None):
         keep.add(name)
         with open(os.path.join(HERE, "decision", name), "w", encoding="utf-8") as f:
             f.write(decision_page(d, data, cfg, by_topic, today))
+        keep.add(f"{d['id']}-embed.html")
+        with open(os.path.join(HERE, "decision", f"{d['id']}-embed.html"), "w", encoding="utf-8") as f:
+            f.write(embed_page(d, data, cfg, today))
     for name in os.listdir(os.path.join(HERE, "decision")):   # decisions older than two years drop out
         if name.endswith(".html") and name not in keep:
             os.remove(os.path.join(HERE, "decision", name))
@@ -424,10 +528,12 @@ def build(data=None, cfg=None):
         f.write(coming_page(data, cfg))
     with open(os.path.join(HERE, "about.html"), "w", encoding="utf-8") as f:
         f.write(about_page(data, cfg))
+    with open(os.path.join(HERE, "methodology.html"), "w", encoding="utf-8") as f:
+        f.write(methodology_page(data, cfg))
 
     urls = [(f"{base}/", data["updated"], "daily", "1.0"), (f"{base}/goals.html", data["updated"], "daily", "0.8"),
             (f"{base}/coming.html", data["updated"], "daily", "0.8"),
-            (f"{base}/about.html", data["updated"], "monthly", "0.4")]
+            (f"{base}/about.html", data["updated"], "monthly", "0.4"), (f"{base}/methodology.html", data["updated"], "monthly", "0.5")]
     urls += [(f"{base}/section/{s['id']}.html", data["updated"], "daily", "0.7") for s in cfg["sections"]]
     urls += [(f"{base}/decision/{d['id']}.html", d["date"], "weekly", "0.6") for d in data["decisions"] if f"{d['id']}.html" in keep]
     with open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8") as f:
@@ -438,7 +544,7 @@ def build(data=None, cfg=None):
         f.write(rss(data, cfg, today))
     with open(os.path.join(HERE, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n")
-    print(f"Pages: {len(keep)} decisions, {len(cfg['sections'])} sections, sitemap with {len(urls)} URLs")
+    print(f"Pages: {len(keep) // 2} decisions (+ embed boxes), {len(cfg['sections'])} sections, sitemap with {len(urls)} URLs")
 
 
 if __name__ == "__main__":
