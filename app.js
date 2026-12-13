@@ -38,7 +38,8 @@ function photoFor(d) {
   return p;
 }
 const img = (p, alt = '', cls = '') => p ? `<img class="${cls}" src="${esc(p.url.replace("/1920px-", "/1280px-"))}" alt="${alt === null ? '' : esc(alt || p.title)}" loading="lazy">` : '';
-const credit = p => p ? `<div class="caption">Photo: ${esc(p.author)} / <a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.licence)}</a></div>` : '';
+// newspaper-style caption: what the photo shows, then who took it (the photo illustrates the subject, it is not news coverage)
+const credit = p => p ? `<div class="caption">${p.caption ? `<span class="cap-txt">${esc(p.caption)}</span> ` : ''}<span class="cap-by">Photo: ${esc(p.author)} / <a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.licence)}</a></span></div>` : '';
 
 // ---------------------------------------------------------------- scoring
 function milestones(d) {

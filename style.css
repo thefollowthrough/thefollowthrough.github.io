@@ -390,3 +390,7 @@ nav.sections .nav-secs a { font-size: 12px; padding: 9px 8px; }
 .embed-dlg .btns { display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px; }
 .embed-dlg button { font: 700 14px/1 var(--sans); padding: 11px 16px; border: 2px solid #141414; background: #fff; cursor: pointer; }
 .embed-dlg button.pri { background: #141414; color: #fff; }
+/* photo captions: a short sentence on what the photo shows, then the credit */
+.caption .cap-txt { color: var(--ink2); font-weight: 500; }
+.caption .cap-by { color: var(--muted); }
+.art-fig .caption, .lead .caption { font-size: 12.5px; }

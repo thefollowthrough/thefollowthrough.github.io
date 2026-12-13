@@ -943,7 +943,7 @@ def follow_through(decisions, cache):
         photo_match.assign(sorted(decisions, key=lambda d: d["date"], reverse=True), ev, cache, limit=200)
         for d in decisions:
             if cache.get(f"photo:{d['id']}"):
-                d["photo"] = {k: v for k, v in cache[f"photo:{d['id']}"].items() if k != "q"}
+                d["photo"] = {k: v for k, v in cache[f"photo:{d['id']}"].items() if k not in ("q", "qi")}
     except Exception as e:
         print("  photos skipped:", e)
     print("Commission: infringement cases")

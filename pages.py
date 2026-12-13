@@ -101,6 +101,10 @@ def photo_for(d, photos, section_fallback=True):
     return pool[h % len(pool)]
 
 
+def cap_txt(p):
+    return f'<span class="cap-txt">{e(p["caption"])}</span> ' if p.get("caption") else ""
+
+
 def img_url(p):
     return p["url"].replace("/1920px-", "/1280px-")
 
@@ -108,7 +112,7 @@ def img_url(p):
 HERO = None   # hemicycle photo of the day, set in build()
 
 
-def page(cfg, *, title, description, path, body, image=None, og_type="website", jsonld=None, css_v="22"):
+def page(cfg, *, title, description, path, body, image=None, og_type="website", jsonld=None, css_v="23"):
     site = cfg["site"]
     base = site["url"].rstrip("/")
     url = f"{base}/{path}" if path else f"{base}/"
@@ -223,7 +227,7 @@ def decision_page(d, data, cfg, by_topic, today):
     related = ("<h2>Related decisions</h2><div class=\"row-list\">" + "".join(
         f'<a href="/decision/{x["id"]}.html"><span class="kicker">{e(dlong(x["date"]))}</span><div class="hl">{e(x["headline"])}</div></a>' for x in same) + "</div>") if same else ""
     photo_html = (f'<img src="{e(img_url(p))}" alt="{e(p["title"])}" style="aspect-ratio:16/6;max-height:300px;width:100%;object-fit:cover;margin:18px 0 0">'
-                  f'<div class="caption">Photo: {e(p["author"])} / <a href="{e(p["source"])}" rel="noopener">{e(p["licence"])}</a>, via Wikimedia Commons</div>') if p else ""
+                  f'<div class="caption">{cap_txt(p)}<span class="cap-by">Photo: {e(p["author"])} / <a href="{e(p["source"])}" rel="noopener">{e(p["licence"])}</a>, via Wikimedia Commons</span></div>') if p else ""
     base = cfg["site"]["url"].rstrip("/")
     body = f"""<div class="crumbs"><a href="/">Front page</a> › <a href="/section/{sec['id']}.html">{e(sec['name'])}</a></div>
 <span class="kicker">{e(sec['name'])}<span class="k2">{e(d['kind'])} · {e(d['ref'])}</span></span>

@@ -116,10 +116,12 @@ ABSTRACT = re.compile(r"\b(policy|law|legislation|cooperation|measure|informatio
                       r"production|supply|provision|services|goods)\b", re.I)
 
 
-def commons(q, offset=0, n=50):
+def commons(q, offset=0, n=50, qi=False):
+    """qi: only Commons 'Quality images' (photos reviewed by other photographers for sharpness, light and framing)."""
     u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(
-        action="query", format="json", generator="search", gsrsearch="filetype:bitmap " + q, gsrnamespace=6, gsrlimit=n,
-        gsroffset=offset, prop="imageinfo", iiprop="url|extmetadata|size", iiurlwidth=1280))
+        action="query", format="json", generator="search", gsrnamespace=6, gsrlimit=n, gsroffset=offset,
+        gsrsearch="filetype:bitmap " + ("incategory:Quality_images " if qi else "") + q,
+        prop="imageinfo", iiprop="url|extmetadata|size", iiurlwidth=1280, iiextmetadatalanguage="en"))
     for attempt in range(4):
         try:
             with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40) as r:
@@ -138,6 +140,38 @@ def _clean(h):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h or "")).strip()
 
 
+JUNK = re.compile(r"\s*(-\s*geograph\.org\.uk\s*-\s*\d+|\(\d{6,}\)|\b(DSC|IMG|DSCF|P\d{3})[_ -]?\d+\b|\b\d{8}\b|\b\d{4}-\d{2}-\d{2}\b|\b\d{2,}-\d+\b|[_]+)", re.I)
+
+
+def caption(desc, title):
+    """One short sentence saying what the photo shows, from its Commons description or, failing that, its title."""
+    def ok(t):
+        return (len(t) >= 12 and sum(c.isupper() for c in t) < 0.4 * sum(c.isalpha() for c in t) and "..." not in t and sum(c.isascii() for c in t) > 0.9 * len(t) and len(re.findall(r"\d+", t)) < 3
+                and not re.search(r"https?:|\{|\}|uploaded|camera|exif|heritage site|identified by|\bID\b", t, re.I))
+    d = re.sub(r"^(English|en)\s*:\s*", "", desc or "").strip()
+    d = re.sub(r"^(this|the) (photograph|photo|picture|image)( is intended to illustrate| shows| depicts| of)?\s*|^here is an? (hdr )?(photograph|photo|picture|image)( taken)?( from| of)?\s*|^(a )?(photo|picture|view) of (a |an |the )?(?=[a-z])", "", d, flags=re.I)
+    d = re.sub(r"^\d+\s+", "", d)
+    d = re.split(r"(?<=[a-z0-9)])\.\s|\s\|\s|\n", d)[0].strip(" .;:-")
+    if not ok(d) or len(d) > 160:
+        d = JUNK.sub(" ", title)
+        d = re.sub(r"\s+", " ", re.sub(r"\s*[-–,]\s*$", "", d)).strip(" .-,")
+        d = re.sub(r"\s+\d+$", "", re.sub(r"^\d+\s+", "", d))
+        d = re.sub(r"\s*\(\d+\)|\b(?=\w*\d)(?=\w*[A-Za-z])\w{4,}\b|\s+[A-Z]{2}$", "", d).strip(" .-,")
+    if not ok(d):
+        return ""
+    if len(d) > 100:     # a caption is one short line: cut at a comma if possible, else at a word
+        cut = d[:100].rfind(", ")
+        d = d[:cut] if cut > 45 else d[:100].rsplit(" ", 1)[0] + "…"
+    return d[0].upper() + d[1:] + ("" if d.endswith(("…", ".", "!", "?")) else ".")
+
+
+def author_name(a):
+    """'Photo by Kim Hansen. Postprocessing (crop…) by X' -> 'Kim Hansen'."""
+    a = re.sub(r"^(photo(graph)?|picture|image)\s+(by|:)\s*", "", a or "", flags=re.I)
+    a = re.split(r"\.\s|\s\(|;|\s-\s|,\s(?=[a-z])|\s/\s", a)[0].strip(" .,")
+    return a[:45] or "Wikimedia Commons"
+
+
 def _words(q):
     return [w.lower()[:5] for w in re.findall(r"[A-Za-zÀ-ž]{4,}", q)]
 
@@ -145,32 +179,36 @@ def _words(q):
 class Finder:
     def __init__(self, used):
         self.used = set(used)       # Commons pages already given to a decision
+        self.caps = set()           # captions already used: the same scene shot twice counts as a repeat
         self.pool = {}              # query -> [photos], loaded lazily, page by page
         self.offset = {}
         self.calls = 0
 
     def _more(self, q, max_off=200):
-        off = self.offset.get(q, 0)
-        if off is None or off >= max_off:
+        """Loads the next page of results: Commons 'Quality images' first, then other large photos."""
+        tier = "qi" if self.offset.get((q, "qi"), 0) is not None and self.offset.get((q, "qi"), 0) < 500 else "all"
+        off = self.offset.get((q, tier), 0)
+        if tier == "all" and (off is None or off >= max_off):
             return False
-        res = commons(q, off)
+        res = commons(q, off, qi=(tier == "qi"))
         self.calls += 1
         time.sleep(1.0)
-        self.offset[q] = off + 50 if len(res) == 50 else None
+        self.offset[(q, tier)] = off + 50 if len(res) == 50 else None
         for p in res:
             ii = (p.get("imageinfo") or [{}])[0]
             m = ii.get("extmetadata", {})
             lic = _clean(m.get("LicenseShortName", {}).get("value"))
             title = p["title"].replace("File:", "").rsplit(".", 1)[0]
-            desc = _clean(m.get("ImageDescription", {}).get("value"))[:300]
-            if not ii.get("thumburl") or ii.get("width", 0) < 1200 or ii["width"] < ii.get("height", 1) * 1.25:
+            desc = _clean(m.get("ImageDescription", {}).get("value"))[:400]
+            min_w = 1200 if tier == "qi" else 2000      # outside reviewed photos, insist on a large original
+            if not ii.get("thumburl") or ii.get("width", 0) < min_w or ii["width"] < ii.get("height", 1) * 1.25:
                 continue
-            if not lic.startswith(OK_LICENCES) or BAD.search(title) or BAD.search(desc[:120]):
+            if not lic.startswith(OK_LICENCES) or BAD.search(title) or BAD.search(desc[:160]):
                 continue
             self.pool.setdefault(q, []).append({
-                "url": ii["thumburl"].split("?")[0], "title": title,
-                "author": _clean(m.get("Artist", {}).get("value"))[:80] or "Wikimedia Commons",
-                "licence": lic, "source": ii["descriptionurl"], "q": q, "_text": (title + " " + desc).lower()})
+                "url": ii["thumburl"].split("?")[0], "title": title, "caption": caption(desc, title),
+                "author": author_name(_clean(m.get("Artist", {}).get("value"))),
+                "licence": lic, "source": ii["descriptionurl"], "q": q, "qi": tier == "qi", "_text": (title + " " + desc).lower()})
         return True
 
     def take(self, q, strict=False):
@@ -180,11 +218,13 @@ class Finder:
             for p in self.pool.get(q, []):
                 if p["source"] in self.used:
                     continue
-                if strict and ws and not any(w in p["_text"] for w in ws):
+                if ws and not any(w in p["_text"] for w in ws):     # the photo must be about what was searched
                     continue
-                self.used.add(p["source"])
+                if p["caption"] and p["caption"][:25] in self.caps:
+                    continue
+                self.used.add(p["source"]); self.caps.add(p["caption"][:25])
                 return {k: v for k, v in p.items() if k != "_text"}
-            if not self._more(q, 50 if strict else 250):   # loose keyword searches: first page only
+            if not self._more(q, 50 if strict else 150):
                 return None
 
 
