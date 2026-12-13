@@ -130,10 +130,12 @@ function endedNote(d) {
 }
 
 function euSummary(d) {
-  const s = d.eu_summary;
-  if (!s) return '';
-  return `<div class="eu-sum"><div class="lbl">Summary</div><p>${esc(s.aim)}</p>
+  const s = d.eu_summary, g = d.gist;
+  if (s) return `<div class="eu-sum"><div class="lbl">Summary</div><p>${esc(s.aim)}</p>
     <a href="${esc(s.url)}" target="_blank" rel="noopener">Full summary on EUR-Lex ↗</a></div>`;
+  if (g && g.text) return `<div class="eu-sum"><div class="lbl">Summary</div><p>${esc(g.text)}</p>
+    <a href="${eurlex(d.id)}" target="_blank" rel="noopener">${g.src === 'art1' ? 'From Article 1 of the act' : 'From the act\'s recitals'} · full text on EUR-Lex ↗</a></div>`;
+  return '';
 }
 
 const natCount = d => d.nat ? Object.keys(d.nat.countries || {}).length : null;
@@ -223,10 +225,12 @@ function route() {
   usedPhotos.clear();
   const hp = heroPhoto(); if (hp) usedPhotos.set(hp.url, hp);
   const h = location.hash.replace(/^#\/?/, '').split('/');
-  document.querySelectorAll('nav.sections a').forEach(a => a.classList.toggle('on', (h[0] === 'section' && a.dataset.id === h[1]) || (h[0] === 'goals' && a.dataset.id === 'goals') || (h[0] === 'coming' && a.dataset.id === 'coming') || (h[0] === 'search' && a.dataset.id === 'search')));
+  document.querySelectorAll('nav.sections a').forEach(a => a.classList.toggle('on', (h[0] === 'section' && a.dataset.id === h[1]) || (h[0] === 'goals' && a.dataset.id === 'goals') || (h[0] === 'coming' && a.dataset.id === 'coming') || (h[0] === 'country' && a.dataset.id === 'country') || (h[0] === 'search' && a.dataset.id === 'search')));
   if (h[0] === 'section' && SEC[h[1]]) renderSection(SEC[h[1]]);
   else if (h[0] === 'decision' && BY_ID[decodeURIComponent(h[1])]) renderDecision(BY_ID[decodeURIComponent(h[1])]);
   else if (h[0] === 'goals') renderGoals();
+  else if (h[0] === 'country' && EU27[h[1]]) renderCountry(h[1]);
+  else if (h[0] === 'country') renderCountries();
   else if (h[0] === 'coming') renderComing(h[1]);
   else if (h[0] === 'search') renderSearch(decodeURIComponent(h.slice(1).join('/') || ''));
   else renderFront();
@@ -238,6 +242,121 @@ function route() {
 function renderCredits() {
   document.getElementById('credits').innerHTML = [...usedPhotos.values()].map(p =>
     `<li>${esc(p.title)}: ${esc(p.author)}, <a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.licence)}</a>, via Wikimedia Commons</li>`).join('');
+}
+
+// ---------------------------------------------------------------- countries
+const NAMED = { AT: 'Austria|Austrian', BE: 'Belgium|Belgian', BG: 'Bulgaria', HR: 'Croatia', CY: 'Cyprus', CZ: 'Czechia|Czech Republic',
+  DK: 'Denmark|Danish', EE: 'Estonia', FI: 'Finland|Finnish', FR: 'France|French Republic', DE: 'Germany|Federal Republic of Germany',
+  EL: 'Greece|Hellenic Republic', HU: 'Hungary', IE: 'Ireland', IT: 'Italy|Italian Republic', LV: 'Latvia', LT: 'Lithuania',
+  LU: 'Luxembourg', MT: 'Malta', NL: 'Netherlands', PL: 'Poland|Republic of Poland', PT: 'Portugal|Portuguese Republic',
+  RO: 'Romania', SK: 'Slovakia|Slovak Republic', SI: 'Slovenia', ES: 'Spain|Kingdom of Spain', SE: 'Sweden' };
+let CSTATS = null;
+function countryStats() {
+  if (CSTATS) return CSTATS;
+  const dirs = D.decisions.filter(d => d.nat && !d.ended), overdue = dirs.filter(d => d.nat.due && d.nat.due <= TODAY);
+  CSTATS = {};
+  Object.keys(EU27).forEach(cc => {
+    const has = d => !!(d.nat.countries || {})[cc];
+    const re = new RegExp(`\\b(?:${NAMED[cc]})\\b`);
+    const cases = D.decisions.flatMap(d => (d.infr || []).filter(x => x.c === cc).map(x => ({ ...x, d })));
+    CSTATS[cc] = {
+      overdue: overdue.length, notified: overdue.filter(has).length,
+      late: overdue.filter(d => !has(d)).sort((a, b) => a.nat.due.localeCompare(b.nat.due)),
+      upcoming: dirs.filter(d => d.nat.due && d.nat.due > TODAY).sort((a, b) => a.nat.due.localeCompare(b.nat.due)).map(d => ({ d, done: has(d) })),
+      open: cases.filter(x => x.open).sort((a, b) => (STAGE_RANK[b.stage] || 0) - (STAGE_RANK[a.stage] || 0) || a.since.localeCompare(b.since)),
+      closed: cases.filter(x => !x.open).length,
+      named: D.decisions.filter(d => re.test(d.title)).sort((a, b) => b.date.localeCompare(a.date)),
+    };
+    CSTATS[cc].rate = CSTATS[cc].overdue ? Math.round(CSTATS[cc].notified / CSTATS[cc].overdue * 100) : null;
+  });
+  const order = Object.keys(EU27).sort((a, b) => CSTATS[b].rate - CSTATS[a].rate);
+  order.forEach(cc => { CSTATS[cc].rank = 1 + order.filter(x => CSTATS[x].rate > CSTATS[cc].rate).length; });
+  return CSTATS;
+}
+const rateCls = r => r >= 90 ? 'r5' : r >= 80 ? 'r4' : r >= 70 ? 'r3' : r >= 60 ? 'r2' : 'r1';
+const ordinal = n => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
+
+function countryBar(cur) {
+  const codes = Object.keys(EU27).sort((a, b) => EU27[a].localeCompare(EU27[b]));
+  return `<div class="cty-bar"><label for="cty-sel">Choose your country</label>
+    <select id="cty-sel" onchange="if(this.value)location.hash='#/country/'+this.value"><option value="">Select a country…</option>${codes.map(c => `<option value="${c}"${c === cur ? ' selected' : ''}>${esc(EU27[c])}</option>`).join('')}</select>
+    <div class="cty-chips">${codes.map(c => `<a href="#/country/${c}"${c === cur ? ' class="on" aria-current="page"' : ''}>${esc(EU27[c])}</a>`).join('')}</div></div>`;
+}
+
+function renderCountries() {
+  document.title = `Your country · ${D.site.name}`;
+  const st = countryStats(), codes = Object.keys(EU27).sort((a, b) => EU27[a].localeCompare(EU27[b]));
+  $app.innerHTML = `
+    <div class="crumbs"><a href="#/">Front page</a> › Your country</div>
+    <div class="section-title"><h1>Your country</h1></div>
+    ${countryBar(null)}
+    <p class="dek cty-dek">EU laws are agreed together, but many only take effect once each country writes them into its own law. Pick a country to see what it has done, what it still owes, and the EU decisions that concern it directly.</p>
+    <div class="cty-pick">
+      <div id="cty-map" class="cty-mapbox"><p class="c-note">Loading the map…</p></div>
+      <div>
+        <div class="c-legend cty-legend"><b>Directives past their deadline with national laws notified</b>
+          <span class="r5">90% or more</span><span class="r4">80–89%</span><span class="r3">70–79%</span><span class="r2">60–69%</span><span class="r1">Under 60%</span></div>
+        <ul class="cty-list">${codes.map(cc => `<li><a href="#/country/${cc}"><span>${esc(EU27[cc])}</span><b class="${rateCls(st[cc].rate)}">${st[cc].rate}%</b>${st[cc].open.length ? `<em>${st[cc].open.length} open case${st[cc].open.length > 1 ? 's' : ''}</em>` : '<em></em>'}</a></li>`).join('')}</ul>
+      </div>
+    </div>
+    <p class="c-source">Based on ${st.FR.overdue} directives tracked on this site whose deadline has passed. "Notified" means the country has reported national measures to the European Commission, which does not always mean the directive is fully in place. Sources: EUR-Lex national transposition data, European Commission infringement register.</p>`;
+  loadMap().then(m => {
+    const el = document.getElementById('cty-map'); if (!el) return;
+    const tip = cc => `${EU27[cc]}: ${st[cc].rate}% notified, ${st[cc].open.length} open infringement case${st[cc].open.length === 1 ? '' : 's'}`;
+    el.innerHTML = `<svg class="c-svg cty-svg" viewBox="0 0 ${m.w} ${m.h}" role="img" aria-label="Map of the EU: click a country">
+      <path class="o" d="${m.other}"/>${codes.map(cc => `<a href="#/country/${cc}" aria-label="${esc(EU27[cc])}"><path class="${rateCls(st[cc].rate)}" d="${m.eu[cc]}"><title>${esc(tip(cc))}</title></path></a>`).join('')}
+      ${['MT', 'LU'].filter(c => m.c[c]).map(cc => `<a href="#/country/${cc}" aria-label="${esc(EU27[cc])}"><circle class="${rateCls(st[cc].rate)}" cx="${m.c[cc][0]}" cy="${m.c[cc][1]}" r="8"><title>${esc(tip(cc))}</title></circle></a>`).join('')}</svg>`;
+  }).catch(() => {});
+}
+
+function renderCountry(cc) {
+  const st = countryStats(), c = st[cc], name = EU27[cc];
+  document.title = `${name} · ${D.site.name}`;
+  const year = new Date(Date.parse(TODAY) + 365 * 864e5).toISOString().slice(0, 10);
+  const soon = c.upcoming.filter(x => x.d.nat.due <= year);
+  const lateDays = d => Math.round((Date.parse(TODAY) - Date.parse(d.nat.due)) / 864e5);
+  const ago = n => n >= 730 ? `${Math.floor(n / 365)} years late` : n >= 60 ? `${Math.round(n / 30.4)} months late` : `${n} days late`;
+  const row = (d, right, note) => `<li><a href="#/decision/${encodeURIComponent(d.id)}">${esc(d.headline)}</a><span>${right}</span>${note ? `<em>${note}</em>` : ''}</li>`;
+  const tabs = [['glance', 'At a glance'], ['late', `Overdue (${c.late.length})`], ['cases', `Infringement cases (${c.open.length})`], ['soon', `Coming deadlines (${soon.length})`], ['named', `Concerning ${name} (${c.named.length})`]];
+  $app.innerHTML = `
+    <div class="crumbs"><a href="#/">Front page</a> › <a href="#/country">Your country</a> › ${esc(name)}</div>
+    ${countryBar(cc)}
+    <div class="section-title"><h1>${esc(name)} and EU decisions</h1></div>
+    <nav class="cty-tabs" aria-label="Sections of this page">${tabs.map(([id, t]) => `<button data-jump="cty-${id}">${esc(t)}</button>`).join('')}</nav>
+
+    <section id="cty-glance" class="cty-sec">
+      <div class="cty-tiles">
+        <div class="cty-tile"><b class="${rateCls(c.rate)}">${c.rate}%</b><span>of directives past their deadline have national laws notified</span><em>${ordinal(c.rank)} of 27 countries</em></div>
+        <div class="cty-tile"><b>${c.late.length}</b><span>directives overdue with no national law notified</span><em>${c.late[0] ? `oldest: ${ago(lateDays(c.late[0]))}` : 'none overdue'}</em></div>
+        <div class="cty-tile"><b>${c.open.length}</b><span>open infringement case${c.open.length === 1 ? '' : 's'} brought by the Commission</span><em>${c.closed} earlier case${c.closed === 1 ? '' : 's'} closed</em></div>
+        <div class="cty-tile"><b>${soon.length}</b><span>directive deadline${soon.length === 1 ? '' : 's'} in the next 12 months</span><em>${soon.filter(x => x.done).length} already notified</em></div>
+      </div>
+      <div class="cty-compare">${Object.keys(EU27).sort((a, b) => st[b].rate - st[a].rate).map(x => `<a href="#/country/${x}" class="${x === cc ? 'me' : ''}" title="${esc(EU27[x])}: ${st[x].rate}%"><i class="${rateCls(st[x].rate)}" style="height:${Math.max((st[x].rate - 40) / 60 * 100, 3)}%"></i><b>${st[x].rate}</b><span>${x}</span></a>`).join('')}</div>
+      <p class="c-source">How ${esc(name)} compares: share of the ${c.overdue} overdue directives tracked here for which each country has notified national measures (%, scale starts at 40%).</p>
+    </section>
+
+    <section id="cty-late" class="cty-sec"><h2>Overdue: no national law notified yet</h2>
+      <p class="sub">The deadline to write these directives into ${esc(name)}'s law has passed, and no national measure has been reported to the Commission.</p>
+      ${c.late.length ? `<ul class="cty-rows">${c.late.map(d => row(d, `Due ${dShort(d.nat.due)}`, ago(lateDays(d)))).join('')}</ul>` : `<p>${esc(name)} has notified national measures for every overdue directive tracked here.</p>`}
+    </section>
+
+    <section id="cty-cases" class="cty-sec"><h2>Open infringement cases</h2>
+      <p class="sub">Formal proceedings opened by the European Commission. They go from a letter of formal notice, to a reasoned opinion, to a referral to the EU Court of Justice.</p>
+      ${c.open.length ? `<ul class="cty-rows">${c.open.map(x => row(x.d, esc(x.stage), `${x.type === 'late' ? 'National law not notified in time' : 'Rules not applied correctly'} · since ${dShort(x.since)}${x.no ? ` · case ${esc(x.no)}` : ''}`)).join('')}</ul>` : `<p>No open case against ${esc(name)} on the directives tracked here.</p>`}
+    </section>
+
+    <section id="cty-soon" class="cty-sec"><h2>Coming deadlines</h2>
+      <p class="sub">Directives that ${esc(name)} must write into national law within the next 12 months.</p>
+      ${soon.length ? `<ul class="cty-rows">${soon.map(x => row(x.d, `Due ${dShort(x.d.nat.due)}`, x.done ? '<span class="ok-t">National measures already notified</span>' : 'Nothing notified yet')).join('')}</ul>` : '<p>No deadline in the next 12 months.</p>'}
+    </section>
+
+    <section id="cty-named" class="cty-sec"><h2>EU decisions that name ${esc(name)}</h2>
+      <p class="sub">Decisions whose official title mentions ${esc(name)}: funding, authorisations, agreements and exceptions.</p>
+      ${c.named.length ? `<ul class="cty-rows">${c.named.slice(0, 40).map(d => row(d, dShort(d.date), esc(d.kind))).join('')}</ul>` : `<p>No decision tracked here names ${esc(name)} in its title.</p>`}
+      <p class="c-note">Regulations, the other main kind of EU law, apply in ${esc(name)} directly, the same day as everywhere else in the EU, with no national law needed.</p>
+    </section>
+    <p class="c-source">"Notified" means ${esc(name)} has reported national measures to the European Commission; the Commission may still judge them incomplete. Sources: EUR-Lex, European Commission infringement register.</p>`;
+  document.querySelector('.cty-tabs').onclick = e => { const b = e.target.closest('[data-jump]'); if (b) document.getElementById(b.dataset.jump).scrollIntoView({ behavior: 'smooth' }); };
 }
 
 // ---------------------------------------------------------------- front page
@@ -526,12 +645,12 @@ function renderDecision(d) {
   <div class="article">
     <article>
       <span class="kicker">${esc(s.name)}<span class="k2">${esc(d.kind)} · ${esc(d.ref)}</span>${isNew(d) ? '<span class="tag new">New</span>' : ''}</span>
-      <h1 class="hl">${esc(d.headline)}</h1>
+      <h1 class="hl${d.headline.length > 120 ? ' xlong' : d.headline.length > 75 ? ' long' : ''}">${esc(d.headline)}</h1>
       ${endedNote(d)}
       <p class="dek">${esc(dek(d))}</p>
       <div class="meta"><span>Adopted ${dLong(d.date)}</span><span>·</span><span>Tracked by ${esc(D.site.name)}</span><span>·</span><a class="share" href="decision/${encodeURIComponent(d.id)}.html" data-share="${esc(d.headline)}">Share ↗</a></div>
-      <figure>${img(p)}${credit(p)}</figure>
       ${euSummary(d)}
+      <figure class="art-fig">${img(p)}${credit(p)}</figure>
       <div class="official"><b>Official title</b>${esc(d.title)}</div>
     </article>
     <aside><div class="scorebox">
@@ -667,20 +786,50 @@ function rolloutChart(d) {
   const ms = milestones(d);
   const first = Date.parse(ms[0].date), last = Date.parse(ms[ms.length - 1].date), now = Date.parse(TODAY);
   const end = Math.max(last, now) + 864e5 * 30, start = first - 864e5 * 15;
-  const W = 860, H = 150, X = t => 30 + (t - start) / (end - start) * (W - 60);
-  const items = ms.map((m, i) => { const t = Date.parse(m.date), past = m.date <= TODAY;
-    return `<circle cx="${X(t)}" cy="70" r="9" fill="${past ? 'var(--eu)' : '#fff'}" stroke="var(--eu)" stroke-width="3"/>
-      <text x="${X(t)}" y="${i % 2 ? 108 : 42}" text-anchor="middle" font-size="12" font-weight="700" fill="#141414">${dShort(m.date)}</text>
-      <text x="${X(t)}" y="${i % 2 ? 124 : 26}" text-anchor="middle" font-size="11.5" fill="#6f6a60">${esc(m.what.split(' (')[0])}</text>`; }).join('');
+  const W = 860, X = t => 30 + (t - start) / (end - start) * (W - 60);
+  // milestones too close to tell apart share one dot
+  const groups = [];
+  ms.forEach(m => { const x = X(Date.parse(m.date)), g = groups[groups.length - 1];
+    if (g && x - g.x1 < 16) { g.ms.push(m); g.x1 = x; } else groups.push({ ms: [m], x0: x, x1: x }); });
+  const items = groups.map(g => {
+    const a = g.ms[0], z = g.ms[g.ms.length - 1], whats = [...new Set(g.ms.map(m => m.what.split(' (')[0]))];
+    const date = g.ms.length > 1 ? `${dShort(a.date)} – ${dShort(z.date)}` : dShort(a.date);
+    const what = whats.length > 2 ? `${g.ms.length} milestones` : whats.join(' + ');
+    const w = Math.max(date.length * 7.2, what.length * 6.4) + 14;
+    return { x: (g.x0 + g.x1) / 2, date, what, w, past: z.date <= TODAY, part: a.date <= TODAY && z.date > TODAY };
+  });
+  items.push({ x: X(now), today: true, w: 52 });
+  items.sort((p, q) => p.x - q.x);
+  // each label goes to the first row (above, below, further above, further below…) where it does not overlap
+  const ends = [];
+  items.forEach(it => {
+    it.left = Math.min(Math.max(it.x - it.w / 2, 2), W - 2 - it.w);
+    let r = 0; while (ends[r] != null && it.left < ends[r] + 8) r++;
+    if (it.today && r % 2 === 0) { r++; while (ends[r] != null && it.left < ends[r] + 8) r++; }   // "today" sits below the line
+    ends[r] = it.left + it.w; it.row = r;
+  });
+  const up = Math.ceil((ends.length) / 2), down = Math.floor((ends.length) / 2) || 1;
+  const lineY = 22 + up * 36, H = lineY + 22 + down * 36;
+  const rowY = r => r % 2 === 0 ? lineY - 18 - (r / 2) * 36 : lineY + 30 + ((r - 1) / 2) * 36;
+  const leads = items.filter(it => it.row > 1).map(it => { const y = rowY(it.row), above = it.row % 2 === 0;
+    return `<line x1="${it.x}" x2="${it.x}" y1="${above ? y + 6 : lineY + 12}" y2="${above ? lineY - 12 : y - 14}" stroke="#d9d3c7" stroke-width="1"/>`; }).join('');
+  const svgItems = leads + items.map(it => {
+    const y = rowY(it.row), cx = it.left + it.w / 2, above = it.row % 2 === 0;
+    const lead = '';
+    if (it.today) return `${lead}<text x="${cx}" y="${y}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bad)">TODAY</text>`;
+    return `${lead}<circle cx="${it.x}" cy="${lineY}" r="9" fill="${it.past ? 'var(--eu)' : it.part ? 'url(#half)' : '#fff'}" stroke="var(--eu)" stroke-width="3"><title>${esc(it.date)}: ${esc(it.what)}</title></circle>
+      <text x="${cx}" y="${above ? y : y}" text-anchor="middle" font-size="12" font-weight="700" fill="#141414" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(it.date)}</text>
+      <text x="${cx}" y="${above ? y - 15 : y + 15}" text-anchor="middle" font-size="11.5" fill="#6f6a60" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(it.what)}</text>`;
+  }).join('');
   const sc0 = score(d);
   return `<h3>${sc0.pct == null ? `Legal milestones: ${sc0.verdict.toLowerCase()}` : `Rollout: ${sc0.pct}% of milestones reached`}</h3>
     <p class="sub">This decision has no single number to track yet, so we follow its legal milestones. Filled = done, hollow = still to come.</p>
-    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">
-      <line x1="30" x2="${W - 30}" y1="70" y2="70" stroke="#d9d3c7" stroke-width="4"/>
-      <line x1="${X(start)}" x2="${X(Math.min(now, end))}" y1="70" y2="70" stroke="var(--eu)" stroke-width="4"/>
-      ${items}
-      <line x1="${X(now)}" x2="${X(now)}" y1="52" y2="88" stroke="var(--bad)" stroke-width="2"/>
-      <text x="${X(now)}" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bad)">TODAY</text>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Timeline of legal milestones">
+      <defs><linearGradient id="half"><stop offset="50%" stop-color="var(--eu)"/><stop offset="50%" stop-color="#fff"/></linearGradient></defs>
+      <line x1="30" x2="${W - 30}" y1="${lineY}" y2="${lineY}" stroke="#d9d3c7" stroke-width="4"/>
+      <line x1="${X(start)}" x2="${X(Math.min(now, end))}" y1="${lineY}" y2="${lineY}" stroke="var(--eu)" stroke-width="4"/>
+      ${svgItems}
+      <line x1="${X(now)}" x2="${X(now)}" y1="${lineY - 18}" y2="${lineY + 18}" stroke="var(--bad)" stroke-width="2"/>
     </svg>
     <p style="margin:12px 0 0">${nl(d, 'based_on') ? `Since adoption, <b>${nl(d, 'based_on')} follow-up act${nl(d, 'based_on') > 1 ? 's and reports' : ' or report'}</b> have built on this decision. Open the decision map to see them.` : 'No follow-up acts have been published yet.'}</p>`;
 }
@@ -762,6 +911,7 @@ function drawTimeline(d) {
 // ---------------------------------------------------------------- boot
 fetch('data.json?d=' + new Date().toISOString().slice(0, 13))   /* new copy every hour, never a stale one */.then(r => r.json()).then(data => {
   D = data;
+  D.decisions.forEach(d => { if (d.nat && d.nat.due && d.nat.due < '1950') d.nat.due = null; });   // 1001-01-01 = no date
   BY_ID = Object.fromEntries(D.decisions.map(d => [d.id, d]));
   SEC = Object.fromEntries(D.sections.map(s => [s.id, s]));
   TGT = Object.fromEntries(D.targets.map(t => [t.id, t]));
@@ -774,7 +924,8 @@ fetch('data.json?d=' + new Date().toISOString().slice(0, 13))   /* new copy ever
   document.getElementById('today').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   document.getElementById('tracking').textContent = `Tracking ${D.decisions.length} EU decisions since ${dShort(D.since)}`;
   document.getElementById('updated').textContent = `Updated ${dShort(D.updated)} from EUR-Lex & Eurostat`;
-  document.getElementById('nav').innerHTML = `<div class="wrap"><a href="#/">Front page</a><a href="#/goals" data-id="goals">Scorecard</a><a href="#/coming" data-id="coming">Coming up</a><a href="#/search" data-id="search">Search</a>${D.sections.map(s => `<a href="#/section/${s.id}" data-id="${s.id}">${esc(s.name)}</a>`).join('')}</div>`;
+  document.getElementById('nav').innerHTML = `<div class="wrap nav-tools"><a href="#/">Front page</a><a href="#/country" data-id="country" class="tool">Your country</a><a href="#/goals" data-id="goals" class="tool">Scorecard</a><a href="#/coming" data-id="coming" class="tool">Coming up</a><a href="#/search" data-id="search" class="tool">Search</a></div>
+    <div class="wrap nav-secs"><span class="nav-lbl">Topics</span>${D.sections.map(s => `<a href="#/section/${s.id}" data-id="${s.id}">${esc(s.name)}</a>`).join('')}</div>`;
   window.addEventListener('hashchange', route);
   route();
 }).catch(e => { $app.innerHTML = `<p class="loading">Could not load data.json (${esc(e.message)}). Serve this folder with a local web server.</p>`; });

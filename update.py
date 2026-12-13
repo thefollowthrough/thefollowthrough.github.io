@@ -12,6 +12,7 @@ and picks the section for each new decision (cached in ai_cache.json, so each co
 
 Run:  python3 update.py
 """
+import html
 import json
 import os
 import re
@@ -66,7 +67,9 @@ WHERE {{
     CONTAINS(SUBSTR(?title, 1, 130), "of the European Parliament and of the Council")
     || STRSTARTS(?title, "Council Regulation (EU)") || STRSTARTS(?title, "Council Directive (EU)")
     || STRSTARTS(?title, "Council Decision (CFSP)")
+    || STRSTARTS(?title, "Council Decision (EU)") || STRSTARTS(?title, "Council Decision (Euratom)")
   )
+  FILTER(!REGEX(SUBSTR(?title, 1, 260), "position to be (taken|adopted)|appointing |replacing (a|an|the) |nominated by|external auditors|alternate member", "i"))
   FILTER(!CONTAINS(?title, "Corrigendum"))
   OPTIONAL {{ ?w cdm:resource_legal_is_about_concept_directory-code ?dc }}
   OPTIONAL {{ ?w cdm:resource_legal_date_entry-into-force ?eif }}
@@ -126,8 +129,15 @@ def tidy(s, n=105):
     s = re.sub(r"\s+", " ", s).strip(" ,;")
     s = re.split(r",? and (?:amending|repealing|correcting) |,? amending (?:Council )?(?:Regulation|Directive|Decision)s? ", s)[0]
     s = re.sub(r"^(?:the|a|an) ", "", s)
+    s = re.split(r",? and (?:establishing|laying down|repealing|on the|setting up|providing for) |, establishing |, laying down ", s)[0]
+    s = re.sub(r"(?<!European )(?<!Customs )(?<!Banking )(?<!Energy )(?<!Markets )\bUnion\b(?= [a-z])", "EU", s)
     if len(s) > n:
-        s = s[:n].rsplit(" ", 1)[0] + "…"
+        # cut at a natural break rather than mid-sentence; only very long subjects get an ellipsis
+        k = max(s.rfind(", ", 0, n + 30), s.rfind(" for the purposes of", 0, n + 30))
+        if k > n * 0.55:
+            s = s[:k]
+        elif len(s) > 230:
+            s = s[:220].rsplit(" ", 1)[0] + "…"
     return s[0].upper() + s[1:] if s else s
 
 
@@ -219,8 +229,11 @@ def headline(title):
         (r"^appointing (?:the )?(.*)", lambda m: f"EU names new {tidy(m.group(1), 80)}"),
         (r"^in support of (.*)", lambda m: f"EU backs {tidy(m.group(1), 90)}"),
         (r"^(?:on )?(?:a |an |the )?(European Union .*?mission.*)", lambda m: f"EU launches {tidy(m.group(1), 90)}"),
-        (r"^(?:on )?(?:the )?conclusion(?:, on behalf of the (?:European )?Union,)? of (?:the )?(.*)", lambda m: f"EU seals {tidy(m.group(1), 90)}"),
-        (r"^(?:on )?(?:the )?signing(?:, on behalf of the (?:European )?Union,)? of (?:the )?(.*)", lambda m: f"EU signs {tidy(m.group(1), 90)}"),
+        (r"^(?:on )?(?:the )?conclusion(?:,? on behalf of the (?:European )?Union,?)? of (?:the )?(.*)", lambda m: f"EU seals {agreement(m.group(1))}"),
+        (r"^(?:on )?(?:the )?signing(?:,? on behalf of the (?:European )?Union,?)?(?: and provisional application)?(?:,? on behalf of the (?:European )?Union,?)? of (?:the )?(.*)", lambda m: f"EU signs {agreement(m.group(1))}"),
+        (r"^authorising (?:the )?(?:opening of|participation in the) negotiations(?: on behalf of the (?:European )?Union)? (?:for|on|with a view to) (?:the conclusion of )?(?:an? |the )?(.*)", lambda m: f"EU opens talks on {agreement(m.group(1))}"),
+        (r"^on the existence of an excessive deficit in (\w+)", lambda m: f"EU finds excessive public deficit in {m.group(1)}"),
+        (r"^abrogating .*?excessive deficit in (\w+)", lambda m: f"{m.group(1)} no longer under EU excessive deficit procedure"),
     ]
     for pat, fn in rules:
         m = re.search(pat, s, re.I)
@@ -239,11 +252,34 @@ def headline(title):
         return "EU creates " + lower1(tidy(m.group(1), 95))
     m = re.match(r"^laying down (.*)", s, re.I)
     if m:
-        return "EU sets " + lower1(tidy(m.group(1), 95))
+        rest = tidy(m.group(1), 95)
+        return ("New EU rules: " + lower1(rest[3:])) if rest.startswith("EU ") else "EU sets " + lower1(rest)
     m = re.match(r"^(?:on|concerning|relating to) (?:the |a |an )?(.*)", s, re.I)
     if m:
         return ("New EU law: " if kind_of(title) == "EU law" else "EU decides: ") + lower1(tidy(m.group(1), 95))
     return tidy(s)
+
+
+SHORT_NAMES = [("United Kingdom of Great Britain and Northern Ireland", "the United Kingdom"), ("Swiss Confederation", "Switzerland"),
+               ("People’s Democratic Republic of Algeria", "Algeria"), ("People's Republic of China", "China"), ("People’s Republic of China", "China"),
+               ("United Mexican States", "Mexico"), ("Republic of Korea", "South Korea"), ("Government of Japan", "Japan"),
+               ("Arab Republic of Egypt", "Egypt"), ("Lebanese Republic", "Lebanon"), ("Russian Federation", "Russia"),
+               ("Argentine Republic", "Argentina"), ("Federative Republic of Brazil", "Brazil"), ("Islamic Republic of Pakistan", "Pakistan"),
+               ("Oriental Republic of Uruguay", "Uruguay"), ("Republic of Paraguay", "Paraguay"), ("Commonwealth of Australia", "Australia"),
+               ("Hashemite Kingdom of Jordan", "Jordan"), ("Common Market of the South", "Mercosur")]
+
+
+def agreement(s):
+    """'Agreement between the European Union and the Kingdom of Norway on X' -> 'agreement with Norway on X'."""
+    for a, b in SHORT_NAMES:
+        s = s.replace("the " + a, b).replace(a, b)
+    s = re.sub(r"\b(?:the )?(?:Democratic |Socialist |Federal |Plurinational |Bolivarian )?(?:Kingdom|Republic|Principality|Grand Duchy|State) of (?=[A-Z])", "", s)
+    s = re.sub(r",? of the (?:one|other|first|second) part,?", "", s)
+    s = re.sub(r"^((?:[A-Z][\w-]* ){0,4}Agreement(?: on [A-Z]\w+)?)(?:,? in the form of an Exchange of Letters,?)? between the European Union(?: and its Member States)?(?:,? of the one part,?)? and (?:the )?(.+?)(?:,? of the other part)?(?=,| on | regarding | concerning | laying down | pursuant | amending |$)",
+               lambda m: f"{m.group(1)[0].lower() + m.group(1)[1:]} with {m.group(2)}", s)
+    s = re.sub(r"^((?:\w+ )?Agreement) between (?:the )?(.+?) and the European Union", lambda m: f"{m.group(1)[0].lower() + m.group(1)[1:]} with {m.group(2)}", s)
+    s = re.sub(r" with (United Kingdom|Netherlands|United States|Holy See)\b", r" with the \1", s)
+    return lower1(tidy(s, 100))
 
 
 def lower1(s):
@@ -268,6 +304,10 @@ def classify(title, codes, cfg):
     if not hits:
         return None, []
     ordered = [p for p in cfg["priority"] if p in hits]
+    # a few words leave no doubt about the subject, whatever the codes say
+    low = subject_of(title).lower()
+    if any(k in low for k in ("medicinal product", "pharmaceutical", "medical device", "tobacco", "cosmetic product")) and "health" in secs:
+        return "health", ["health"] + [p for p in ordered if p != "health"]
     # if the title clearly names a section, prefer it
     low = subject_of(title).lower()
     for p in ordered:
@@ -664,6 +704,7 @@ def transposition_dates(celexes):
     q = f"""SELECT ?parent (MIN(?t) AS ?due) WHERE {{
   VALUES ?parent {{ {_values(celexes)} }}
   ?p cdm:resource_legal_id_celex ?parent ; cdm:directive_date_transposition ?t .
+  FILTER(STR(?t) > "1950")   # EUR-Lex uses 1001-01-01 for "no date"
 }} GROUP BY ?parent"""
     return {r["parent"]: r["due"][:10] for r in sparql(q)}
 
@@ -710,6 +751,63 @@ def summary_aim(manifestation):
     paras = [re.sub(r"\s+([,.;:)])", r"\1", re.sub(r"\(\s+", "(", x)) for x in paras if x]
     text = " ".join(paras)
     return text[:900].rsplit(" ", 1)[0] + "…" if len(text) > 900 else text or None
+
+
+def act_manifestations(celexes):
+    """English XHTML version of each act (the text itself), to read what the act does."""
+    q = f"""SELECT ?parent (SAMPLE(?m) AS ?m) WHERE {{
+  VALUES ?parent {{ {_values(celexes)} }}
+  ?p cdm:resource_legal_id_celex ?parent .
+  ?e cdm:expression_belongs_to_work ?p ; cdm:expression_uses_language {ENG} .
+  ?m cdm:manifestation_manifests_expression ?e ; cdm:manifestation_type ?mt . FILTER(STR(?mt) = "xhtml")
+}} GROUP BY ?parent"""
+    return {r["parent"]: r["m"] for r in sparql(q)}
+
+
+AMENDS = re.compile(r"is (?:hereby )?amended|(?:is|are) replaced by|(?:is|are) inserted|(?:is|are) deleted|shall be replaced|"
+                    r"(?:is|are) added|is corrected|(?:is|are) amended in accordance", re.I)
+
+
+def _text_lines(h):
+    h = re.sub(r"(?is)<(script|style|head)\b.*?</\1>", "", h)
+    h = re.sub(r"(?is)<sup\b.*?</sup>", "", h)
+    h = re.sub(r"(?i)</?(?:p|div|tr|td|h\d|li|br|table)\b[^>]*>", "\n", h)
+    h = html.unescape(re.sub(r"<[^>]+>", "", h)).replace("\xa0", " ")
+    return [re.sub(r"\s+", " ", x).strip() for x in h.split("\n") if x.strip()]
+
+
+def _clip(t, n=650):
+    if len(t) <= n:
+        return t
+    cut = t[:n]
+    k = max(cut.rfind(". "), cut.rfind("; "))
+    return cut[:k + 1] if k > 250 else cut.rsplit(" ", 1)[0] + "…"
+
+
+def act_gist(manifestation):
+    """What the act does, in its own words: Article 1 ("Subject matter") or, for acts that only
+    amend others, the aim stated in the recitals ("Since the objective of this Regulation, namely to ...")."""
+    req = urllib.request.Request(manifestation + "/DOC_1", headers={"User-Agent": "TheFollowThrough/0.3 (EU decisions tracker)"})
+    with urllib.request.urlopen(req, timeout=90) as r:
+        lines = _text_lines(r.read().decode("utf-8", "ignore"))
+    start = next((i for i, x in enumerate(lines) if re.search(r"(?:HAVE|HAS) ADOPTED TH", x)), 0)
+    a = next((i for i in range(start, len(lines)) if lines[i] == "Article 1"), None)
+    if a is not None:
+        b = next((i for i in range(a + 1, len(lines)) if re.fullmatch(r"Article 2|ANNEX.*|Done at .*", lines[i])), min(a + 40, len(lines)))
+        body = lines[a + 1:b]
+        if body and not re.search(r"[.:;]$", body[0]) and len(body[0]) < 90:
+            body = body[1:]          # the article's own heading
+        paras = [re.sub(r"^\d+\.\s+", "", x) for x in body
+                 if not re.fullmatch(r"\(?\d+\)?\.?|\([a-z]+\)", x)
+                 and not re.match(r"(?:This|These) .{0,40}shall not (?:affect|apply|prejudice)", x)]
+        text = re.sub(r"\s*\((?:the )?[‘'][^)]{1,40}[’']\)", "", " ".join(paras))
+        if text and len(text) > 60 and not AMENDS.search(text):
+            return {"text": _clip(text), "src": "art1"}
+    m = re.search(r"objectives? of this (?:Regulation|Directive|Decision),? namely,? (.{10,400}?),? (?:cannot|can not|could not)", " ".join(lines))
+    if m:
+        aim = m.group(1).strip(" ,")
+        return {"text": "Its aim: " + aim + ("" if aim.endswith(".") else "."), "src": "aim"}
+    return {}
 
 
 def infringements(celex):
@@ -795,6 +893,31 @@ def follow_through(decisions, cache):
                                    "url": f"https://eur-lex.europa.eu/legal-content/EN/LSU/?uri=CELEX:{r['parent']}"}
                 found += 1
     print(f"  {found} official summaries")
+    # every other act: what it does, read from its own text (Article 1, or its stated aim); cached for good
+    todo = [c for c in acts if "eu_summary" not in by_id[c] and f"gist:{c}" not in cache]
+    todo.sort(key=lambda c: by_id[c]["date"], reverse=True)
+    todo = todo[:150]   # spread the first fill over a few days
+    for i in range(0, len(todo), 40):
+        try:
+            man = act_manifestations(todo[i:i + 40])
+        except Exception as e:
+            print("  act texts skipped", e)
+            continue
+        for c in todo[i:i + 40]:
+            if c not in man:
+                continue
+            try:
+                cache[f"gist:{c}"] = act_gist(man[c])
+            except Exception as e:
+                print("  act text skipped", c, e)
+            time.sleep(0.3)
+    g = 0
+    for c in acts:
+        x = cache.get(f"gist:{c}")
+        if "eu_summary" not in by_id[c] and x and x.get("text"):
+            by_id[c]["gist"] = x
+            g += 1
+    print(f"  {g} summaries from the acts' own text")
     print("Commission: infringement cases")
     old = {}
     try:
