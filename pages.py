@@ -90,6 +90,8 @@ def dek(d, today):
 
 
 def photo_for(d, photos, section_fallback=True):
+    if d.get("photo"):
+        return d["photo"]
     pool = (photos.get("topics") or {}).get(d.get("topic")) or (photos.get(d["section"]) if section_fallback else None) or []
     if not pool:
         return None
@@ -106,7 +108,7 @@ def img_url(p):
 HERO = None   # hemicycle photo of the day, set in build()
 
 
-def page(cfg, *, title, description, path, body, image=None, og_type="website", jsonld=None, css_v="20"):
+def page(cfg, *, title, description, path, body, image=None, og_type="website", jsonld=None, css_v="21"):
     site = cfg["site"]
     base = site["url"].rstrip("/")
     url = f"{base}/{path}" if path else f"{base}/"
@@ -219,7 +221,7 @@ def decision_page(d, data, cfg, by_topic, today):
     same = [x for x in by_topic.get(d.get("topic"), []) if x["id"] != d["id"]][:5] if d.get("topic") else []
     related = ("<h2>Related decisions</h2><div class=\"row-list\">" + "".join(
         f'<a href="/decision/{x["id"]}.html"><span class="kicker">{e(dlong(x["date"]))}</span><div class="hl">{e(x["headline"])}</div></a>' for x in same) + "</div>") if same else ""
-    photo_html = (f'<img src="{e(img_url(p))}" alt="{e(p["title"])}" style="aspect-ratio:16/9;margin:18px 0 0">'
+    photo_html = (f'<img src="{e(img_url(p))}" alt="{e(p["title"])}" style="aspect-ratio:16/6;max-height:300px;width:100%;object-fit:cover;margin:18px 0 0">'
                   f'<div class="caption">Photo: {e(p["author"])} / <a href="{e(p["source"])}" rel="noopener">{e(p["licence"])}</a>, via Wikimedia Commons</div>') if p else ""
     base = cfg["site"]["url"].rstrip("/")
     body = f"""<div class="crumbs"><a href="/">Front page</a> › <a href="/section/{sec['id']}.html">{e(sec['name'])}</a></div>

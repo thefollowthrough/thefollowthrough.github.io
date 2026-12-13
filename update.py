@@ -753,6 +753,17 @@ def summary_aim(manifestation):
     return text[:900].rsplit(" ", 1)[0] + "…" if len(text) > 900 else text or None
 
 
+def eurovoc(celexes):
+    """Official subject keywords (EuroVoc thesaurus) of each act, in English."""
+    q = f"""PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?parent ?l WHERE {{
+  VALUES ?parent {{ {_values(celexes)} }}
+  ?p cdm:resource_legal_id_celex ?parent ; cdm:work_is_about_concept_eurovoc ?c .
+  ?c skos:prefLabel ?l . FILTER(lang(?l) = "en")
+}}"""
+    return sparql(q)
+
+
 def act_manifestations(celexes):
     """English XHTML version of each act (the text itself), to read what the act does."""
     q = f"""SELECT ?parent (SAMPLE(?m) AS ?m) WHERE {{
@@ -918,6 +929,23 @@ def follow_through(decisions, cache):
             by_id[c]["gist"] = x
             g += 1
     print(f"  {g} summaries from the acts' own text")
+    # every decision gets its own photo, picked from its official subject keywords (EuroVoc)
+    try:
+        import photo_match
+        need = [c for c in by_id if f"ev:{c}" not in cache]
+        for i in range(0, len(need), 40):
+            got = {}
+            for r in eurovoc(need[i:i + 40]):
+                got.setdefault(r["parent"], []).append(r["l"])
+            for c in need[i:i + 40]:
+                cache[f"ev:{c}"] = sorted(set(got.get(c, [])))
+        ev = {c: cache.get(f"ev:{c}", []) for c in by_id}
+        photo_match.assign(sorted(decisions, key=lambda d: d["date"], reverse=True), ev, cache, limit=200)
+        for d in decisions:
+            if cache.get(f"photo:{d['id']}"):
+                d["photo"] = {k: v for k, v in cache[f"photo:{d['id']}"].items() if k != "q"}
+    except Exception as e:
+        print("  photos skipped:", e)
     print("Commission: infringement cases")
     old = {}
     try:
@@ -969,7 +997,8 @@ def main():
         section, also = classify(r["title"], codes, cfg)
         d = {"id": c, "date": r["date"], "title": r["title"], "ref": reference(r["title"]), "kind": kind_of(r["title"]),
              "headline": headline(r["title"]), "summary": None, "section": section, "also": also,
-             "in_force": sorted(set(r.get("eifs", "").split())), "deadlines": sorted(set(r.get("deadlines", "").split()))}
+             "in_force": sorted(x for x in set(r.get("eifs", "").split()) if x >= "1950"),     # 1001-01-01 = unknown
+             "deadlines": sorted(x for x in set(r.get("deadlines", "").split()) if x >= "1950")}
         if c not in cache:
             ai = ai_enrich(d, cfg)
             if ai:

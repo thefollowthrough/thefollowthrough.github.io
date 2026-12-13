@@ -28,6 +28,7 @@ function photo(key, seed = '') {
 }
 // photo matching what a decision is about (its topic, set by update.py), else one from its section
 function photoFor(d) {
+  if (d.photo && !usedPhotos.has(d.photo.url)) { usedPhotos.set(d.photo.url, d.photo); return d.photo; }   // its own photo
   const pool = (D.photos.topics || {})[d.topic] || [];
   if (!pool.length) return photo(d.section, d.id);
   const start = hash(d.id) % pool.length;
@@ -45,7 +46,7 @@ function milestones(d) {
   set.set(d.date, 'Adopted');
   d.in_force.forEach((x, i) => { if (!set.has(x)) set.set(x, i === 0 ? 'Enters into force' : 'Next stage starts to apply'); });
   d.deadlines.forEach(x => { if (!set.has(x)) set.set(x, 'Deadline (transposition, review or report)'); });
-  return [...set].map(([date, what]) => ({ date, what })).filter(m => m.date < '9999').sort((a, b) => a.date.localeCompare(b.date));
+  return [...set].map(([date, what]) => ({ date, what })).filter(m => m.date < '9999' && m.date >= '1950').sort((a, b) => a.date.localeCompare(b.date));
 }
 
 function paceVerdict(t) {
@@ -838,13 +839,22 @@ function rolloutChart(d) {
 function wrap(txt, max) {
   const out = []; let cur = '';
   txt.split(' ').forEach(w => { if ((cur + ' ' + w).trim().length > max && cur) { out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); });
-  out.push(cur); return out.slice(0, 4);
+  out.push(cur); return out;
+}
+// at most n lines; the last one ends with … when text had to be cut
+function wrapN(txt, max, n) {
+  const ls = wrap(txt, max);
+  if (ls.length <= n) return ls;
+  const out = ls.slice(0, n), last = out[n - 1];
+  out[n - 1] = (last.length > max - 1 ? last.slice(0, max - 1).replace(/\s+\S*$/, '') : last) + '…';
+  return out;
 }
 function svgText(lines, x, y, anchor, size, weight, fill = '#141414') {
   const lh = size * 1.18, y0 = y - (lines.length - 1) * lh / 2 + size * 0.35;
   return `<text x="${x}" y="${y0}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}">${lines.map((l, i) => `<tspan x="${x}" dy="${i ? lh : 0}">${esc(l)}</tspan>`).join('')}</text>`;
 }
 
+const tidyDoc = s => s.replace(/^(?:Proposal for an? |Report from the Commission to the )/i, '').replace(/\b[A-Z]{3,}\b/g, w => /^(EU|EEA|CFSP|ECB|NATO|UN|OJ)$/.test(w) ? w : w[0] + w.slice(1).toLowerCase());
 function drawMap(d, sc) {
   const link = id => BY_ID[id] ? `#/decision/${encodeURIComponent(id)}` : eurlex(id);
   const leaf = x => ({ label: x.label || x.ref, sub: dShort(x.date), href: link(x.id), ext: !BY_ID[x.id] });
@@ -853,12 +863,12 @@ function drawMap(d, sc) {
   if (sc.target) branches.push({ name: 'The goal', color: '#1e7d4f', items: [{ label: sc.target.short, sub: `${sc.target.progress}% there`, href: null }] });
   branches.push({ name: 'Milestones', color: '#1f3a93', items: milestones(d).map(m => ({ label: m.what.split(' (')[0], sub: dShort(m.date) + (m.date > TODAY ? ' (upcoming)' : ''), href: null })) });
   if (acts.length) branches.push({ name: 'Follow-up rules', color: '#c27c0e', items: acts.map(leaf) });
-  if (docs.length) branches.push({ name: 'Reports & votes', color: '#8a5cc2', items: docs.map(x => ({ ...leaf(x), label: (x.id.includes('IP') ? 'Parliament vote' : x.id.includes('DC') ? 'Commission report' : x.id.includes('PC') ? 'Proposal' : 'Document') + ': ' + (x.label || x.ref) })) });
+  if (docs.length) branches.push({ name: 'Reports & votes', color: '#8a5cc2', items: docs.map(x => ({ ...leaf(x), label: (x.id.includes('IP') ? 'Parliament vote' : x.id.includes('DC') ? 'Commission report' : x.id.includes('PC') ? 'Proposal' : 'Document') + ': ' + tidyDoc(x.label || x.ref) })) });
   if (nl(d, 'changes')) branches.push({ name: 'Laws it changes', color: '#5f6b7a', items: d.links.changes.map(leaf) });
   if (nl(d, 'amended_by')) branches.push({ name: 'Later amended by', color: '#b3261e', items: d.links.amended_by.map(leaf) });
 
   // two columns of branches around the centre; leaves stacked beside each branch
-  const W = 1000, cx = W / 2, LEAF_H = 48, GAP = 34;
+  const W = 1160, cx = W / 2, LEAF_H = 48, GAP = 34;
   const sides = [[], []];
   branches.forEach((b, i) => {
     const shown = b.items.slice(0, 5), extra = b.items.length - shown.length;
@@ -878,7 +888,7 @@ function drawMap(d, sc) {
       b.leaves.forEach((l, j) => {
         const ly = by + (j - (b.leaves.length - 1) / 2) * LEAF_H;
         const anchor = dir > 0 ? 'start' : 'end', tx = lx + dir * 11;
-        const ls = wrap(l.label, 34).slice(0, 2);
+        const ls = wrapN(l.label, 34, 2);
         lines += `<path d="M${bx},${by} C${bx + dir * 50},${by} ${lx - dir * 50},${ly} ${lx},${ly}" stroke="${b.color}" stroke-width="1.4" fill="none" opacity=".4"/>`;
         const label = svgText(ls, tx, ly - (l.sub ? 6 : 0), anchor, 12, 600);
         const sub = l.sub ? `<text x="${tx}" y="${ly + (ls.length > 1 ? 18 : 11)}" text-anchor="${anchor}" font-size="10.5" fill="#6f6a60">${esc(l.sub)}</text>` : '';
@@ -892,7 +902,7 @@ function drawMap(d, sc) {
     });
   });
   const short = d.headline.length > 80 ? d.headline.slice(0, 80).replace(/\s+\S*$/, '') + '…' : d.headline;
-  const center = `<circle cx="${cx}" cy="${cy}" r="96" fill="#141414"/>${svgText(wrap(short, 20).slice(0, 5), cx, cy - 10, 'middle', 13, 700, '#faf8f3')}
+  const center = `<circle cx="${cx}" cy="${cy}" r="96" fill="#141414"/>${svgText(wrapN(short, 20, 5), cx, cy - 10, 'middle', 13, 700, '#faf8f3')}
     <text x="${cx}" y="${cy + 62}" text-anchor="middle" font-size="11" fill="#f2c230" font-weight="700">${esc(d.ref)}</text>`;
   return `<h3>Decision map</h3><p class="sub">The decision at the centre; around it, its milestones, the rules and reports that followed, and the laws it touches. Click a node to open it.</p>
     <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${lines}${nodes}${center}</svg>`;
@@ -911,7 +921,10 @@ function drawTimeline(d) {
 // ---------------------------------------------------------------- boot
 fetch('data.json?d=' + new Date().toISOString().slice(0, 13))   /* new copy every hour, never a stale one */.then(r => r.json()).then(data => {
   D = data;
-  D.decisions.forEach(d => { if (d.nat && d.nat.due && d.nat.due < '1950') d.nat.due = null; });   // 1001-01-01 = no date
+  D.decisions.forEach(d => {   // EUR-Lex writes 1001-01-01 when a date is unknown
+    if (d.nat && d.nat.due && d.nat.due < '1950') d.nat.due = null;
+    d.in_force = (d.in_force || []).filter(x => x >= '1950'); d.deadlines = (d.deadlines || []).filter(x => x >= '1950');
+  });
   BY_ID = Object.fromEntries(D.decisions.map(d => [d.id, d]));
   SEC = Object.fromEntries(D.sections.map(s => [s.id, s]));
   TGT = Object.fromEntries(D.targets.map(t => [t.id, t]));
