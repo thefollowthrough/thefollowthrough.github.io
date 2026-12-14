@@ -193,19 +193,46 @@ function weight(d) {
   return w;
 }
 
-// The lead story changes every day. It rotates between Security & Defence, Migration and Trade
-// (the sections readers care most about), picking among each one's strongest recent decisions
-// that have a proper front-page headline (lead_hl, written by update.py).
+// The lead story changes every day. Candidates are the recent decisions that have a proper
+// front-page headline (lead_hl, written by update.py), scored on how strong a story they are:
+// hand-written headlines and EU laws first, fresher first. The 7 best rotate, one a day, so the
+// front page never shows the same lead two days running, and two days in a row never share a section.
+// A big law adopted in the last 3 days always leads.
 const DAY = Math.floor(Date.now() / 864e5);
+function leadScore(d) {
+  return (d.lead_pri === 2 ? 6 : 2) + (d.kind === 'EU law' ? 3 : 0) + Math.min(1, (d.targets || []).length)
+    - (d.kind === 'Foreign policy update' ? 3 : 0) - daysAgo(d.date) / 30;
+}
 function pickLead(ranked) {
-  const order = ['defence', 'justice', 'world'];
-  const fresh = d => d.lead_hl && d.kind !== 'Foreign policy update' && daysAgo(d.date) <= 150;
-  for (let i = 0; i < order.length; i++) {
-    const sec = order[(DAY + i) % order.length];
-    const pool = ranked.filter(d => d.section === sec && fresh(d)).slice(0, 4);
-    if (pool.length) return pool[Math.floor(DAY / order.length) % pool.length];
+  const seen = new Set(), per = {};   // no repeated headline, at most 2 stories per section
+  const pool = D.decisions.filter(d => d.lead_hl && daysAgo(d.date) <= 120)
+    .sort((a, b) => leadScore(b) - leadScore(a))
+    .filter(d => !seen.has(d.lead_hl) && seen.add(d.lead_hl) && (per[d.section] = (per[d.section] || 0) + 1) <= 2)
+    .slice(0, 7);
+  if (!pool.length) return ranked[0];
+  const brandNew = pool.find(d => d.lead_pri === 2 && daysAgo(d.date) <= 3);
+  if (brandNew) return brandNew;
+  // order the week so that neighbouring days come from different sections
+  const order = [], left = [...pool], n = sec => left.filter(d => d.section === sec).length;
+  while (left.length) {
+    const last = order.length ? order[order.length - 1].section : null;
+    const ok = left.filter(d => d.section !== last);
+    const next = (ok.length ? ok : left).reduce((a, b) => n(b.section) > n(a.section) ? b : a);
+    order.push(...left.splice(left.indexOf(next), 1));
   }
-  return ranked[0];
+  return order[DAY % order.length];
+}
+
+// The 4 goals on the front page change every day: first the goals the lead story feeds into,
+// then the next 4 of a list where each section's goals are spread evenly, so every goal comes
+// round every few days and the cards of one day mostly come from different sections.
+function dayGoals(lead) {
+  const linked = (lead.targets || []).map(id => D.targets.find(t => t.id === id)).filter(Boolean);
+  const pos = t => { const g = D.targets.filter(x => x.section === t.section); return (g.indexOf(t) + 0.5) / g.length; };
+  const ring = [...D.targets].sort((a, b) => pos(a) - pos(b));
+  const k = (DAY * 4) % ring.length, order = [...linked, ...ring.slice(k), ...ring.slice(0, k)], out = [];
+  for (const t of order) if (out.length < 4 && !out.includes(t)) out.push(t);
+  return out;
 }
 
 // The hemicycle photo of the day, behind the title and the menu
@@ -411,7 +438,7 @@ function renderFront() {
       </div>
       <div class="lead-goals">
         <h2 class="h-small">The Scorecard</h2>
-        <div class="lead-goals-grid">${D.targets.slice(0, 4).map(t => scoreCard(t, true)).join('')}</div>
+        <div class="lead-goals-grid">${dayGoals(lead).map(t => scoreCard(t, true)).join('')}</div>
         ${D.targets.length > 4 ? `<a class="more-goals" href="#/goals">All ${D.targets.length} goals we track →</a>` : ''}
       </div>
     </article>

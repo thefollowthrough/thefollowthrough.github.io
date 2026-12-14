@@ -112,7 +112,7 @@ def img_url(p):
 HERO = None   # hemicycle photo of the day, set in build()
 
 
-def page(cfg, *, title, description, path, body, image=None, og_type="website", jsonld=None, css_v="23"):
+def page(cfg, *, title, description, path, body, image=None, og_type="website", jsonld=None, css_v="24"):
     site = cfg["site"]
     base = site["url"].rstrip("/")
     url = f"{base}/{path}" if path else f"{base}/"
@@ -282,7 +282,7 @@ def goals_page(data, cfg):
 <p class="dek">The EU has set itself numbers to hit by 2030. We check each one against the latest official statistics from Eurostat, every day. <a href="/#/goals">See the charts →</a></p>
 <ul class="facts">{''.join(cards)}</ul>"""
     return page(cfg, title=f"The Scorecard: is the EU on track for its 2030 goals? | {cfg['site']['name']}",
-                description="Ten EU targets for 2030, from emissions to road deaths, checked daily against Eurostat data.",
+                description=f"{len(data['targets'])} EU targets for 2030, from emissions to road deaths and schooling, checked daily against Eurostat data.",
                 path="goals.html", body=body)
 
 

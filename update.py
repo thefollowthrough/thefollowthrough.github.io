@@ -388,7 +388,62 @@ LEAD_FIXED = [  # (pattern in the official subject, headline, explanation)
      "Lower tariffs for poorer countries' exports, tied to respect for human and labour rights."),
     (r"Growth Facility for the Republic of Moldova", "EU launches a reform and growth fund for Moldova",
      "EU money for Moldova, an EU candidate country, paid out as it carries out reforms."),
+    # other sections: big laws that deserve the front page
+    (r"Union code relating to medicinal products", "EU rewrites its medicines rulebook, replacing laws from 2001",
+     "A new EU code replaces the 2001 rules on how medicines for human use are approved, made and sold in Europe."),
+    (r"authorisation and supervision of medicinal products", "EU redraws how new medicines are approved",
+     "New EU procedures for approving and supervising medicines, and new rules for the European Medicines Agency."),
+    (r"enforcement of passenger rights", "EU gives more teeth to passenger rights on planes, trains, buses and ships",
+     "Five EU laws are changed so that passengers' rights to help and compensation are better enforced in every country."),
+    (r"compensation and assistance to passengers", "EU rewrites the rules on compensation for cancelled and delayed flights",
+     "Changes to the 2004 law that sets what airlines owe passengers when a flight is cancelled, delayed or overbooked."),
+    (r"charges for heavy-duty vehicles based on their CO2", "Lorry tolls will depend on how much CO2 trucks emit",
+     "Road charges for heavy goods vehicles will vary with their CO2 emissions, under changes to the EU road-charging law."),
+    (r"exposure to carcinogens", "EU tightens protection of workers from cancer-causing substances",
+     "Updated EU rules on exposure at work to substances that can cause cancer, damage genes or harm fertility."),
+    (r"market stability reserve for buildings, road transport", "EU sets a safety valve for the new carbon price on heating and fuel",
+     "Rules for the reserve that steadies the price of emission allowances in the new carbon market for buildings and road transport."),
+    (r"declaration of the posting of workers", "EU creates one online portal to declare workers sent abroad",
+     "Companies posting staff to another EU country will declare them through a single EU interface."),
+    (r"coordination of social security systems", "EU updates social security rules for people who work in another country",
+     "Changes to how EU countries coordinate benefits such as pensions, health cover and unemployment pay for people who move."),
+    (r"trade-liberalisation measures applicable to certain products originating in the Republic of Armenia",
+     "EU opens its market further to products from Armenia", "Temporary trade measures for certain products from Armenia."),
+    (r"number-independent interpersonal communications", "EU lets messaging services keep detecting child sexual abuse",
+     "A temporary exception to EU privacy rules allows messaging and email services to detect child sexual abuse online."),
+    (r"implementation of harmonised rules on artificial intelligence", "EU simplifies how its AI Act will be applied",
+     "Changes to the AI Act and related laws to simplify how the rules on artificial intelligence are put into practice."),
+    (r"end-of-life vehicles", "EU sets rules to make cars easier to recycle",
+     "New requirements for car design and for handling vehicles when they are scrapped."),
+    (r"export of mixed municipal waste", "EU changes its rules on exporting household rubbish",
+     "Changes to the ban on exporting mixed municipal waste outside the EU for recovery."),
+    (r"position of farmers in the food supply chain", "EU strengthens farmers' hand in the food supply chain",
+     "Changes to EU farm rules meant to give farmers more weight when they sell to buyers."),
+    (r"customs duties on imports of certain goods originating in the United States", "EU adjusts tariffs on American goods",
+     "Changes to customs duties on certain goods from the United States, and new tariff quotas."),
+    (r"new genomic techniques", "EU sets rules for gene-edited plants",
+     "New rules for plants obtained with new genomic techniques and the food and products made from them."),
+    (r"screening of foreign investments", "EU overhauls how it screens foreign investments",
+     "A new law replaces the 2019 rules on checking foreign investments in Europe for security risks."),
+    (r"welfare of dogs and cats", "EU sets common rules for the welfare of dogs and cats",
+     "EU-wide welfare standards for dogs and cats that are bred and sold, and rules to trace them."),
+    (r"railway infrastructure capacity", "EU reorganises how train paths are shared out across Europe",
+     "New rules on how rail network capacity is allocated to train operators."),
+    (r"protection of travellers more effective", "EU strengthens protection for package holiday travellers",
+     "Changes to the package travel law to make travellers' protection more effective."),
+    (r"harmonising certain aspects of insolvency law", "EU brings national bankruptcy rules closer together",
+     "Common EU rules on some aspects of insolvency proceedings."),
+    (r"scope of deposit protection", "EU updates the protection of bank savings",
+     "Changes to the scope of deposit protection and to how deposit guarantee funds can be used."),
+    (r"intermediate climate target for 2040", "EU writes its 2040 climate target into law",
+     "An intermediate climate target for 2040 is added to the European Climate Law."),
+    (r"greenhouse gas emissions accounting of transport services", "EU sets one method to count the emissions of a journey",
+     "A common way to calculate the greenhouse gas emissions of transport services for passengers and goods."),
 ]
+
+
+LEAD_MINOR = (r"posting of workers|Armenia|insolvency|railway infrastructure|accounting of transport|municipal waste"
+              r"|intra-EU transfers")
 
 
 def context_for(text):
@@ -399,9 +454,11 @@ def lead_text(d):
     """(headline, explanation) for the front page, or (None, None) when no template fits."""
     s = subject_of(d["title"])
     for pat, hl, why in LEAD_FIXED:
-        if re.search(pat, s, re.I):
+        if re.search(pat, s, re.I) or re.search(pat, d["title"], re.I):
+            # hand-written headline: preferred for the front page, unless the subject is a technical one
+            d["lead_pri"] = 1 if re.search(LEAD_MINOR, pat) else 2
             return hl, why
-    if d["kind"] == "Foreign policy update":
+    if d["section"] not in ("defence", "justice", "world") or d["kind"] == "Foreign policy update":
         return None, None
     m = re.search(r"European Peace Facility (?:to support|to strengthen the capacities of|for the supply to) (?:the )?(.*?)(?: with | in the | through |,|$)", s)
     if m:
@@ -487,7 +544,7 @@ def eurostat(dataset, **params):
             for i, c in enumerate(codes)}
 
 
-EU27 = ["BE", "BG", "CZ", "DK", "DE", "EE", "IE", "EL", "ES", "FR", "HR", "IT", "CY", "LV", "LT", "LU",
+EU27_GEO = ["BE", "BG", "CZ", "DK", "DE", "EE", "IE", "EL", "ES", "FR", "HR", "IT", "CY", "LV", "LT", "LU",
         "HU", "MT", "NL", "AT", "PL", "PT", "RO", "SI", "SK", "FI", "SE"]
 
 
@@ -510,7 +567,7 @@ def organic_share():
     """Eurostat stopped publishing the EU total after 2020, so we rebuild it from the 27 countries:
     organic hectares / farmland hectares (farmland = organic ha / organic share). A country missing
     a year keeps its latest known figures."""
-    ids, cube = eurostat_cube("org_cropar", geo=EU27, crops="UAAXK0000", agprdmet="TOTAL", unit=["HA", "PC_UAA"])
+    ids, cube = eurostat_cube("org_cropar", geo=EU27_GEO, crops="UAAXK0000", agprdmet="TOTAL", unit=["HA", "PC_UAA"])
     gi, ui, ti = ids.index("geo"), ids.index("unit"), ids.index("time")
     data = {}
     for key, v in cube.items():
@@ -518,11 +575,11 @@ def organic_share():
     years = sorted({y for g in data.values() for y in g})
     out, last = {}, {}
     for y in years:
-        for g in EU27:
+        for g in EU27_GEO:
             row = data.get(g, {}).get(y, {})
             if row.get("HA") and row.get("PC_UAA"):
                 last[g] = (row["HA"], row["HA"] * 100 / row["PC_UAA"])
-        fresh = sum(1 for g in EU27 if data.get(g, {}).get(y, {}).get("HA"))
+        fresh = sum(1 for g in EU27_GEO if data.get(g, {}).get(y, {}).get("HA"))
         if len(last) == 27 and fresh >= 24:   # only years most countries have reported
             out[y] = round(sum(a for a, _ in last.values()) / sum(b for _, b in last.values()) * 100, 2)
     return out
@@ -553,6 +610,9 @@ def target_data(cfg_targets):
                 sectors = {name: gge[c] for c, name in (("CRF1A1", "Power plants"), ("CRF1A3", "Transport"), ("CRF1A4", "Buildings"),
                                                          ("CRF2", "Industry"), ("CRF3", "Farming"), ("CRF5", "Waste")) if c in gge}
                 source = "Eurostat env_air_gge"
+            elif spec.get("calc") == "childcare":   # share of under-3s in formal childcare = 100% minus those with 0 hours
+                none = next(iter(eurostat("ilc_caindformal", geo="EU27_2020", age="Y_LT3", duration="H0", unit="PC").values()))
+                series, source = {y: round(100 - v, 1) for y, v in none.items()}, "Eurostat ilc_caindformal"
             elif spec.get("calc") == "organic":
                 series, source = organic_share(), "Eurostat org_cropar (EU total computed from the 27 countries)"
             else:
@@ -944,6 +1004,11 @@ def follow_through(decisions, cache):
         for d in decisions:
             if cache.get(f"photo:{d['id']}"):
                 d["photo"] = {k: v for k, v in cache[f"photo:{d['id']}"].items() if k not in ("q", "qi")}
+        # hand-picked photos (photos.json > decisions) for the stories that can lead the front page
+        picked = json.load(open(os.path.join(HERE, "photos.json"))).get("decisions", {})
+        for d in decisions:
+            if d["id"] in picked:
+                d["photo"] = picked[d["id"]]
     except Exception as e:
         print("  photos skipped:", e)
     print("Commission: infringement cases")
@@ -1009,8 +1074,9 @@ def main():
             if cache[c].get("section") in {s["id"] for s in cfg["sections"]}:
                 d["section"] = cache[c]["section"]
         d["topic"] = topic_of(d["headline"], d["title"], cfg)
-        if d["section"] in ("defence", "justice", "world"):
-            d["lead_hl"], d["lead_dek"] = lead_text(d)
+        d["lead_hl"], d["lead_dek"] = lead_text(d)
+        if not d["lead_hl"]:
+            del d["lead_hl"], d["lead_dek"]
         if d["section"] and d["date"] >= since[d["section"]] and not (
                 d["kind"].startswith("Foreign policy") and d["date"] < start.isoformat()):
             decisions.append(d)
@@ -1059,6 +1125,7 @@ def main():
         old = os.path.join(HERE, "data.json")
         coming = json.load(open(old)).get("coming", []) if os.path.exists(old) else []
     photos = json.load(open(os.path.join(HERE, "photos.json"))) if os.path.exists(os.path.join(HERE, "photos.json")) else {}
+    photos.pop("decisions", None)   # already applied to each decision
     out = {"site": cfg["site"], "updated": TODAY.isoformat(), "since": first.isoformat(),
            "sections": [{k: s[k] for k in ("id", "name", "kicker", "about", "since") if k in s} for s in cfg["sections"]],
            "targets": targets, "decisions": decisions, "photos": photos, "coming": coming}

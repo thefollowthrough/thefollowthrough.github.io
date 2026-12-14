@@ -548,6 +548,179 @@
     "Agricultural Fund for Rural Development",
     "conditionality"
    ]
+  },
+  {
+   "id": "tertiary2030",
+   "section": "social",
+   "title": "Get 45% of 25–34-year-olds through higher education by 2030",
+   "short": "45% graduates by 2030",
+   "law": null,
+   "basis": "Council Resolution on the European Education Area towards 2030 (2021/C 66/01)",
+   "label": "People aged 25–34 with a higher-education degree",
+   "unit": "%",
+   "decimals": 1,
+   "start_year": 2020,
+   "goal": 45,
+   "data": {
+    "dataset": "edat_lfse_03",
+    "filters": {
+     "sex": "T",
+     "age": "Y25-34",
+     "isced11": "ED5-8",
+     "unit": "PC"
+    }
+   },
+   "keywords": [
+    "university",
+    "universities",
+    "student",
+    "Erasmus",
+    "higher education",
+    "European Education Area"
+   ]
+  },
+  {
+   "id": "esl2030",
+   "section": "social",
+   "title": "Bring early school leaving below 9% by 2030",
+   "short": "Under 9% early school leavers",
+   "law": null,
+   "basis": "Council Resolution on the European Education Area towards 2030 (2021/C 66/01)",
+   "label": "18–24-year-olds who left school early and are not in training",
+   "unit": "%",
+   "decimals": 1,
+   "start_year": 2020,
+   "goal": 9,
+   "data": {
+    "dataset": "edat_lfse_14",
+    "filters": {
+     "sex": "T",
+     "wstatus": "POP",
+     "unit": "PC"
+    }
+   },
+   "keywords": [
+    "school",
+    "education",
+    "pupil",
+    "young people",
+    "youth",
+    "training"
+   ]
+  },
+  {
+   "id": "neet2030",
+   "section": "social",
+   "title": "Cut the share of young people with no job, school or training to 9% by 2030",
+   "short": "Under 9% of young people idle",
+   "law": null,
+   "basis": "European Pillar of Social Rights Action Plan (2021), endorsed by EU leaders at the Porto Social Summit",
+   "label": "15–29-year-olds not in employment, education or training",
+   "unit": "%",
+   "decimals": 1,
+   "start_year": 2019,
+   "goal": 9,
+   "data": {
+    "dataset": "edat_lfse_20",
+    "filters": {
+     "sex": "T",
+     "age": "Y15-29",
+     "unit": "PC",
+     "wstatus": "NEMP",
+     "training": "NO_FE_NO_NFE"
+    }
+   },
+   "keywords": [
+    "youth",
+    "young people",
+    "apprentice",
+    "traineeship",
+    "Youth Guarantee",
+    "unemploy"
+   ]
+  },
+  {
+   "id": "gender2030",
+   "section": "social",
+   "title": "Halve the gap between men's and women's employment by 2030",
+   "short": "Gender job gap halved",
+   "law": null,
+   "basis": "European Pillar of Social Rights Action Plan (2021), endorsed by EU leaders at the Porto Social Summit",
+   "label": "Employment rate of men minus that of women, ages 20–64 (percentage points)",
+   "unit": "points",
+   "decimals": 1,
+   "start_year": 2019,
+   "goal_change": -50,
+   "data": {
+    "dataset": "sdg_05_30",
+    "filters": {
+     "wstatus": "EMP",
+     "unit": "PC_PNT",
+     "age": "Y20-64"
+    }
+   },
+   "keywords": [
+    "women",
+    "gender",
+    "equal pay",
+    "pay transparency",
+    "work-life balance",
+    "carers",
+    "parental"
+   ]
+  },
+  {
+   "id": "childcare2030",
+   "section": "social",
+   "title": "Put 45% of children under 3 in childcare by 2030",
+   "short": "45% of under-3s in childcare",
+   "law": null,
+   "basis": "Council Recommendation on early childhood education and care (the 'Barcelona targets', 2022/C 484/01)",
+   "label": "Children under 3 in formal childcare",
+   "unit": "%",
+   "decimals": 1,
+   "start_year": 2021,
+   "goal": 45,
+   "data": {
+    "calc": "childcare"
+   },
+   "keywords": [
+    "childcare",
+    "early childhood",
+    "children",
+    "parental",
+    "famil"
+   ]
+  },
+  {
+   "id": "circular2030",
+   "section": "climate",
+   "title": "Double the share of recycled materials in Europe's economy by 2030",
+   "short": "Recycled materials share doubled",
+   "law": null,
+   "basis": "Circular Economy Action Plan, COM(2020) 98",
+   "label": "Circular material use rate (share of materials that come from recycling)",
+   "unit": "%",
+   "decimals": 1,
+   "start_year": 2020,
+   "goal_change": 100,
+   "data": {
+    "dataset": "cei_srm030",
+    "filters": {
+     "unit": "PC"
+    }
+   },
+   "keywords": [
+    "circular",
+    "recycl",
+    "waste",
+    "packaging",
+    "ecodesign",
+    "end-of-life",
+    "raw material",
+    "reuse",
+    "repair"
+   ]
   }
  ],
  "photo_topics": [
