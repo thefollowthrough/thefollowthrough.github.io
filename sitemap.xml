@@ -76,12 +76,12 @@
   <url><loc>https://thefollowthrough.github.io/decision/32026R2446.html</loc><lastmod>2026-10-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32026D2373.html</loc><lastmod>2026-10-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32026R2387.html</loc><lastmod>2026-10-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://thefollowthrough.github.io/decision/32026R2534.html</loc><lastmod>2026-10-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32026D2494.html</loc><lastmod>2026-10-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32026D2493.html</loc><lastmod>2026-10-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32026R2381.html</loc><lastmod>2026-10-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32026L2450.html</loc><lastmod>2026-10-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32026L2383.html</loc><lastmod>2026-10-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://thefollowthrough.github.io/decision/32026R2534.html</loc><lastmod>2026-10-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32026R2382.html</loc><lastmod>2026-10-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32026R2473.html</loc><lastmod>2026-10-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32026D2402.html</loc><lastmod>2026-10-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -156,8 +156,8 @@
   <url><loc>https://thefollowthrough.github.io/decision/32026D1767.html</loc><lastmod>2026-07-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32026D1780.html</loc><lastmod>2026-07-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32026D1804.html</loc><lastmod>2026-07-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://thefollowthrough.github.io/decision/32026D2670.html</loc><lastmod>2026-07-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32026R1805.html</loc><lastmod>2026-07-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://thefollowthrough.github.io/decision/32026D2670.html</loc><lastmod>2026-07-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32026D1769.html</loc><lastmod>2026-07-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32026R1768.html</loc><lastmod>2026-07-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32026D1790.html</loc><lastmod>2026-07-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -312,8 +312,8 @@
   <url><loc>https://thefollowthrough.github.io/decision/32026D0763.html</loc><lastmod>2026-03-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32026L0799.html</loc><lastmod>2026-03-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32026D0779.html</loc><lastmod>2026-03-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://thefollowthrough.github.io/decision/32026D0761.html</loc><lastmod>2026-03-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32026L0804.html</loc><lastmod>2026-03-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://thefollowthrough.github.io/decision/32026D0761.html</loc><lastmod>2026-03-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32026R0786.html</loc><lastmod>2026-03-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32026D0878.html</loc><lastmod>2026-03-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32026R0759.html</loc><lastmod>2026-03-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -1770,9 +1770,9 @@
   <url><loc>https://thefollowthrough.github.io/decision/32020L0262.html</loc><lastmod>2019-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32020D0013.html</loc><lastmod>2019-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32019D2229.html</loc><lastmod>2019-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://thefollowthrough.github.io/decision/32019L2177.html</loc><lastmod>2019-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32019R2176.html</loc><lastmod>2019-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32019R2175.html</loc><lastmod>2019-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://thefollowthrough.github.io/decision/32019L2177.html</loc><lastmod>2019-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32019L2235.html</loc><lastmod>2019-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32019R2236.html</loc><lastmod>2019-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://thefollowthrough.github.io/decision/32019D2145.html</loc><lastmod>2019-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
