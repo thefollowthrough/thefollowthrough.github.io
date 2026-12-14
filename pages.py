@@ -52,7 +52,7 @@ def score(d, targets, today):
                                             + (f" It was replaced by {x['by_ref']}." if x.get("by") else ""))
     if d.get("targets") and d["targets"][0] in targets:
         t = targets[d["targets"][0]]
-        return t["progress"], "Goal progress", f"Europe is {t['progress']}% of the way to the goal this decision serves: “{t['short']}”."
+        return t["progress"], "Goal progress", f"This decision is one of the EU's tools for the goal “{t['short']}”. Europe is {t['progress']}% of the way there."
     ms = milestones(d)
     passed = sum(1 for k, _ in ms if k <= today)
     if len(ms) < 3 or d["kind"] == "Foreign policy update":   # a percentage would mean nothing: give a status
@@ -112,7 +112,7 @@ def img_url(p):
 HERO = None   # hemicycle photo of the day, set in build()
 
 
-def page(cfg, *, title, description, path, body, image=None, og_type="website", jsonld=None, css_v="24"):
+def page(cfg, *, title, description, path, body, image=None, og_type="website", jsonld=None, css_v="25"):
     site = cfg["site"]
     base = site["url"].rstrip("/")
     url = f"{base}/{path}" if path else f"{base}/"

@@ -722,10 +722,13 @@ def targets_for(d, cfg, available):
     Returns (goal ids, the keyword that made the link, shown to readers as "why this goal")."""
     if d["kind"].startswith("Foreign policy"):
         return [], None   # sanctions, missions and military aid are not tools for these targets
-    low = subject_of(d["title"]).lower()
+    low = subject_of(d["title"])
+    if cfg.get("goal_skip") and re.search(cfg["goal_skip"], low, re.I):
+        return [], None   # mandates to negotiate and positions in international bodies do not move these figures
     hits = []
     for i, t in enumerate(cfg["targets"]):
-        found = [k for k in t["keywords"] if k.lower() in low]
+        # keywords are regular expressions, matched at the start of a word ("waste" must not match "wastewater")
+        found = [m.group(0) for m in (re.search(r"\b" + k, low, re.I) for k in t["keywords"]) if m]
         if found and d["section"] == t["section"] and t["id"] in available:
             hits.append((-len(found), i, t["id"], found[0]))
     hits.sort()

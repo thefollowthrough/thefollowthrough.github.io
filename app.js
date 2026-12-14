@@ -67,7 +67,7 @@ function score(d) {
   if (d.targets && d.targets.length) {
     const t = TGT[d.targets[0]], v = paceVerdict(t);
     return { pct: t.progress, kind: 'goal', label: 'Goal progress', cls: v.cls, verdict: v.text, target: t,
-      why: `Europe is ${t.progress}% of the way to the goal this decision serves: “${t.short}”.` };
+      why: `This decision is one of the EU's tools for the goal “${t.short}”. Europe is ${t.progress}% of the way there.` };
   }
   const ms = milestones(d), passed = ms.filter(m => m.date <= TODAY).length;
   // A percentage only means something when a decision has several legal steps spread over time.
@@ -798,14 +798,16 @@ function drawChart(d, sc) {
 }
 
 // "Why this goal?": the words in the decision's title that tie it to the target, in plain English
-const GLOSS = { 'market stability reserve': 'the EU carbon market, which makes polluters pay for each tonne of CO₂',
+const GLOSS = { 'climate': 'EU climate policy, whose yardstick is greenhouse gas emissions', 'climate neutrality': 'reaching net-zero greenhouse gas emissions',
+  'emission': 'greenhouse gas emissions', 'emissions': 'greenhouse gas emissions', '2018/841': 'the carbon absorbed by forests and land, which counts towards the emissions goal',
+  'market stability reserve': 'the EU carbon market, which makes polluters pay for each tonne of CO₂',
   'ETS': 'the EU carbon market', 'allowance': 'carbon-market allowances', 'carbon': 'carbon emissions',
   'Globalisation Adjustment Fund': 'EU support to help laid-off workers find new jobs', 'Common Agricultural Policy': 'EU farm subsidies',
   'conditionality': 'the environmental conditions attached to EU farm subsidies', 'strategic plans': 'national plans for EU farm subsidies' };
 function whyGoal(d, t) {
-  const kw = d.target_why;
+  const kw = d.target_why, g = kw && (GLOSS[kw] || GLOSS[kw.toLowerCase()] || Object.entries(GLOSS).find(([k]) => k.toLowerCase() === kw.toLowerCase())?.[1]);
   if (!kw) return '<p class="sub">This decision is one of the tools meant to get there.</p>';
-  return `<p class="why-goal"><b>Why this goal?</b> This decision deals with “${esc(kw)}”${GLOSS[kw] ? ` (${esc(GLOSS[kw])})` : ''}, one of the levers for this target.${t.sectors && affected(d).length ? ` Sectors it covers are highlighted below.` : ''}</p>`;
+  return `<p class="why-goal"><b>Why this goal?</b> This decision deals with “${esc(kw)}”${g ? ` (${esc(g)})` : ''}, one of the levers for this target.${t.sectors && affected(d).length ? ` Sectors it covers are highlighted below.` : ''}</p>`;
 }
 // sectors of the emissions chart that a decision's title names
 function affected(d) {

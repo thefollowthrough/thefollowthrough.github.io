@@ -1,1182 +1,1172 @@
 {
- "site": {
-  "name": "The Follow-Through",
-  "tagline": "Europe decided. Did it deliver?",
-  "years_back": 2,
-  "url": "https://thefollowthrough.github.io"
- },
- "sections": [
-  {
-   "id": "climate",
-   "name": "Climate & Energy",
-   "kicker": "Planet",
-   "codes": [
-    "12",
-    "1510"
-   ],
-   "keywords": [
-    "climate",
-    "emission",
-    "renewable",
-    "energy",
-    "carbon",
-    "greenhouse",
-    "environment",
-    "nature",
-    "water",
-    "waste",
-    "pollution",
-    "packaging"
-   ],
-   "about": "Laws and targets to cut emissions, switch to clean energy, deal with waste and protect nature.",
-   "since": "2019-12-01"
+  "site": {
+    "name": "The Follow-Through",
+    "tagline": "Europe decided. Did it deliver?",
+    "years_back": 2,
+    "url": "https://thefollowthrough.github.io"
   },
-  {
-   "id": "economy",
-   "name": "Economy & Money",
-   "kicker": "Money",
-   "codes": [
-    "01",
-    "08",
-    "09",
-    "10",
-    "17"
-   ],
-   "keywords": [
-    "budget",
-    "tax",
-    "bank",
-    "financial",
-    "euro",
-    "capital",
-    "competition",
-    "insolvency",
-    "company law",
-    "payment",
-    "fiscal"
-   ],
-   "about": "The euro, banks, taxes, the EU budget and the rules companies have to follow.",
-   "since": "2019-12-01"
-  },
-  {
-   "id": "digital",
-   "name": "Tech & Industry",
-   "kicker": "Tech",
-   "codes": [
-    "13",
-    "16"
-   ],
-   "keywords": [
-    "digital",
-    "artificial intelligence",
-    "data",
-    "cyber",
-    "semiconductor",
-    "industrial",
-    "internal market",
-    "product",
-    "space",
-    "research",
-    "telecom"
-   ],
-   "about": "Data, artificial intelligence, cybersecurity, online platforms and Europe's industry.",
-   "since": "2019-12-01"
-  },
-  {
-   "id": "defence",
-   "name": "Security & Defence",
-   "kicker": "Security",
-   "codes": [
-    "18"
-   ],
-   "keywords": [
-    "defence",
-    "military",
-    "security and defence",
-    "restrictive measures",
-    "CFSP",
-    "ammunition",
-    "Ukraine"
-   ],
-   "about": "Sanctions, military aid to partner armies, EU missions abroad and Europe's push to rearm."
-  },
-  {
-   "id": "world",
-   "name": "Trade & World",
-   "kicker": "World",
-   "codes": [
-    "02",
-    "11"
-   ],
-   "keywords": [
-    "trade",
-    "tariff",
-    "customs",
-    "agreement between",
-    "third countries",
-    "import",
-    "export",
-    "anti-dumping"
-   ],
-   "about": "Trade deals, customs duties, and EU loans and partnerships beyond its borders.",
-   "since": "2019-12-01"
-  },
-  {
-   "id": "justice",
-   "name": "Migration & Rights",
-   "kicker": "Rights",
-   "codes": [
-    "19",
-    "20"
-   ],
-   "keywords": [
-    "asylum",
-    "migration",
-    "border",
-    "visa",
-    "criminal",
-    "judicial",
-    "police",
-    "victims",
-    "Schengen",
-    "citizens"
-   ],
-   "about": "Asylum and borders, police and courts, and the rights of people living in the EU.",
-   "since": "2019-12-01"
-  },
-  {
-   "id": "health",
-   "name": "Health & Consumers",
-   "kicker": "Health",
-   "codes": [
-    "152",
-    "153",
-    "154",
-    "155"
-   ],
-   "keywords": [
-    "health",
-    "medicinal",
-    "medical",
-    "pharmaceutical",
-    "consumer",
-    "food safety",
-    "tobacco",
-    "cosmetic"
-   ],
-   "about": "Medicines, health data, product safety and consumer rights.",
-   "since": "2019-12-01"
-  },
-  {
-   "id": "farming",
-   "name": "Food & Farming",
-   "kicker": "Farming",
-   "codes": [
-    "03",
-    "04"
-   ],
-   "keywords": [
-    "agricultur",
-    "farm",
-    "fisheries",
-    "fishing",
-    "plant",
-    "seed",
-    "animal",
-    "forest",
-    "wine"
-   ],
-   "about": "Farm subsidies, fishing quotas, food rules and the countryside.",
-   "since": "2019-12-01"
-  },
-  {
-   "id": "transport",
-   "name": "Transport",
-   "kicker": "On the move",
-   "codes": [
-    "07"
-   ],
-   "keywords": [
-    "transport",
-    "vehicle",
-    "aviation",
-    "maritime",
-    "rail",
-    "road",
-    "driving",
-    "airport"
-   ],
-   "about": "Roads, rail, ships and planes: safety, pollution and how people and goods move.",
-   "since": "2019-12-01"
-  },
-  {
-   "id": "social",
-   "name": "Jobs & Society",
-   "kicker": "Society",
-   "codes": [
-    "05",
-    "06",
-    "14"
-   ],
-   "keywords": [
-    "worker",
-    "employment",
-    "social",
-    "pay",
-    "education",
-    "regional",
-    "cohesion",
-    "disabilit",
-    "equality",
-    "platform work"
-   ],
-   "about": "Jobs, workers' rights, EU funds for regions and help after natural disasters.",
-   "since": "2019-12-01"
-  }
- ],
- "priority": [
-  "defence",
-  "climate",
-  "health",
-  "digital",
-  "justice",
-  "transport",
-  "farming",
-  "world",
-  "social",
-  "economy"
- ],
- "targets": [
-  {
-   "id": "ghg2030",
-   "section": "climate",
-   "title": "Cut net greenhouse gas emissions by 55% by 2030",
-   "short": "Emissions −55% by 2030",
-   "law": "32021R1119",
-   "basis": "European Climate Law, Regulation (EU) 2021/1119",
-   "unit": "Mt CO₂e",
-   "decimals": 0,
-   "start_year": 1990,
-   "goal_change": -55,
-   "display": "change",
-   "data": {
-    "calc": "ghg_net"
-   },
-   "keywords": [
-    "climate",
-    "emission",
-    "greenhouse",
-    "carbon",
-    "CO2",
-    "methane",
-    "fluorinated",
-    "market stability reserve",
-    "allowance",
-    "ETS",
-    "2040",
-    "alternative fuels",
-    "low-carbon fuels",
-    "climate neutrality"
-   ],
-   "label": "EU net greenhouse gas emissions"
-  },
-  {
-   "id": "ren2030",
-   "section": "climate",
-   "title": "Get 42.5% of Europe's energy from renewables by 2030",
-   "short": "42.5% renewables by 2030",
-   "law": "32023L2413",
-   "basis": "Renewable Energy Directive, (EU) 2023/2413",
-   "unit": "%",
-   "decimals": 1,
-   "start_year": 2005,
-   "goal": 42.5,
-   "data": {
-    "dataset": "nrg_ind_ren",
-    "filters": {
-     "nrg_bal": "REN",
-     "unit": "PC"
-    }
-   },
-   "keywords": [
-    "renewable",
-    "solar",
-    "wind",
-    "hydrogen",
-    "electricity market",
-    "heat pump"
-   ],
-   "label": "Share of renewables in EU energy use"
-  },
-  {
-   "id": "emp2030",
-   "section": "social",
-   "title": "Get 78% of 20–64-year-olds into work by 2030",
-   "short": "78% in work by 2030",
-   "law": null,
-   "basis": "European Pillar of Social Rights Action Plan (2021), endorsed by EU leaders at the Porto Social Summit",
-   "label": "Employment rate, people aged 20–64",
-   "unit": "%",
-   "decimals": 1,
-   "start_year": 2019,
-   "goal": 78,
-   "data": {
-    "dataset": "lfsi_emp_a",
-    "filters": {
-     "indic_em": "EMP_LFS",
-     "sex": "T",
-     "age": "Y20-64",
-     "unit": "PC_POP"
-    }
-   },
-   "keywords": [
-    "Globalisation Adjustment Fund",
-    "employment services",
-    "youth employment",
-    "unemployment",
-    "labour market",
-    "traineeship",
-    "pay transparency",
-    "platform work"
-   ]
-  },
-  {
-   "id": "road2030",
-   "section": "transport",
-   "title": "Halve the number of people killed on EU roads by 2030",
-   "short": "Road deaths halved by 2030",
-   "law": null,
-   "basis": "EU Road Safety Policy Framework 2021–2030, based on the Valletta Declaration endorsed by EU transport ministers (2017)",
-   "label": "People killed in road crashes in the EU",
-   "unit": "deaths",
-   "decimals": 0,
-   "start_year": 2019,
-   "goal_change": -50,
-   "data": {
-    "dataset": "sdg_11_40",
-    "filters": {
-     "unit": "NR",
-     "tra_infr": "TOTAL"
-    }
-   },
-   "keywords": [
-    "driving licen",
-    "disqualification",
-    "road safety",
-    "road-safety",
-    "roadworthiness",
-    "general safety",
-    "speed limit",
-    "alcohol interlock"
-   ]
-  },
-  {
-   "id": "ict2030",
-   "section": "digital",
-   "title": "Have 20 million ICT specialists at work in the EU by 2030",
-   "short": "20 million tech experts by 2030",
-   "law": "32022D2481",
-   "basis": "Digital Decade Policy Programme 2030, Decision (EU) 2022/2481",
-   "label": "ICT specialists in employment in the EU",
-   "unit": "million people",
-   "decimals": 1,
-   "start_year": 2021,
-   "goal": 20,
-   "data": {
-    "dataset": "isoc_sks_itspt",
-    "filters": {
-     "unit": "THS_PER"
-    },
-    "scale": 0.001
-   },
-   "keywords": [
-    "ICT",
-    "artificial intelligence",
-    "chips",
-    "semiconductor",
-    "High Performance Computing",
-    "quantum"
-   ]
-  },
-  {
-   "id": "eff2030",
-   "section": "climate",
-   "title": "Cut Europe's final energy use to 763 Mtoe by 2030",
-   "short": "Energy use under 763 Mtoe by 2030",
-   "law": "32023L1791",
-   "basis": "Energy Efficiency Directive, (EU) 2023/1791",
-   "label": "Final energy consumption in the EU",
-   "unit": "Mtoe",
-   "decimals": 0,
-   "start_year": 2005,
-   "goal": 763,
-   "data": {
-    "dataset": "nrg_ind_eff",
-    "filters": {
-     "nrg_bal": "FEC_EED",
-     "unit": "MTOE"
-    }
-   },
-   "keywords": [
-    "energy efficiency",
-    "energy performance",
-    "ecodesign",
-    "energy label",
-    "heating",
-    "buildings"
-   ]
-  },
-  {
-   "id": "recycle2030",
-   "section": "climate",
-   "title": "Recycle 60% of household waste by 2030",
-   "short": "60% of waste recycled by 2030",
-   "law": "32018L0851",
-   "basis": "Waste Framework Directive, as amended by Directive (EU) 2018/851",
-   "label": "Recycling rate of municipal waste in the EU",
-   "unit": "%",
-   "decimals": 1,
-   "start_year": 2018,
-   "goal": 60,
-   "later": [
+  "sections": [
     {
-     "year": 2035,
-     "value": 65,
-     "label": "65% (2035)"
-    }
-   ],
-   "data": {
-    "dataset": "cei_wm011",
-    "filters": {}
-   },
-   "keywords": [
-    "on waste",
-    "municipal waste",
-    "waste shipment",
-    "packaging",
-    "recycl",
-    "plastic",
-    "landfill",
-    "circular",
-    "textile waste",
-    "end-of-life"
-   ]
-  },
-  {
-   "id": "skills2030",
-   "section": "digital",
-   "title": "Give 80% of adults at least basic digital skills by 2030",
-   "short": "80% digitally skilled by 2030",
-   "law": "32022D2481",
-   "basis": "Digital Decade Policy Programme 2030, Decision (EU) 2022/2481",
-   "label": "Adults (16–74) with at least basic digital skills",
-   "unit": "%",
-   "decimals": 1,
-   "start_year": 2021,
-   "goal": 80,
-   "data": {
-    "dataset": "isoc_sk_dskl_i21",
-    "filters": {
-     "indic_is": "I_DSK2_BAB",
-     "ind_type": "IND_TOTAL",
-     "unit": "PC_IND"
-    }
-   },
-   "keywords": [
-    "digital skills",
-    "digital education",
-    "Year of Skills",
-    "European Digital Identity",
-    "digital identity"
-   ]
-  },
-  {
-   "id": "pov2030",
-   "section": "social",
-   "title": "Lift 15 million people out of poverty or social exclusion by 2030",
-   "short": "15 million fewer at risk of poverty",
-   "law": null,
-   "basis": "European Pillar of Social Rights Action Plan (2021), endorsed by EU leaders at the Porto Social Summit",
-   "label": "People at risk of poverty or social exclusion in the EU",
-   "unit": "million people",
-   "decimals": 1,
-   "start_year": 2019,
-   "goal_delta": -15,
-   "data": {
-    "dataset": "ilc_peps01n",
-    "filters": {
-     "age": "TOTAL",
-     "sex": "T",
-     "unit": "THS_PER"
+      "id": "climate",
+      "name": "Climate & Energy",
+      "kicker": "Planet",
+      "codes": [
+        "12",
+        "1510"
+      ],
+      "keywords": [
+        "climate",
+        "emission",
+        "renewable",
+        "energy",
+        "carbon",
+        "greenhouse",
+        "environment",
+        "nature",
+        "water",
+        "waste",
+        "pollution",
+        "packaging"
+      ],
+      "about": "Laws and targets to cut emissions, switch to clean energy, deal with waste and protect nature.",
+      "since": "2019-12-01"
     },
-    "scale": 0.001
-   },
-   "keywords": [
-    "poverty",
-    "social inclusion",
-    "child guarantee",
-    "minimum income",
-    "homeless",
-    "European Social Fund",
-    "most deprived",
-    "food aid"
-   ]
-  },
-  {
-   "id": "organic2030",
-   "section": "farming",
-   "title": "Farm 25% of EU farmland organically by 2030",
-   "short": "25% organic farmland by 2030",
-   "law": null,
-   "basis": "Farm to Fork Strategy (2020) and the EU action plan for organic production (2021)",
-   "label": "Share of farmland under organic farming (EU, computed from national data)",
-   "unit": "%",
-   "decimals": 1,
-   "start_year": 2020,
-   "goal": 25,
-   "data": {
-    "calc": "organic"
-   },
-   "keywords": [
-    "organic",
-    "pesticide",
-    "plant protection",
-    "fertilis",
-    "Common Agricultural Policy",
-    "strategic plans",
-    "good agricultural and environmental condition",
-    "Agricultural Fund for Rural Development",
-    "conditionality"
-   ]
-  },
-  {
-   "id": "tertiary2030",
-   "section": "social",
-   "title": "Get 45% of 25–34-year-olds through higher education by 2030",
-   "short": "45% graduates by 2030",
-   "law": null,
-   "basis": "Council Resolution on the European Education Area towards 2030 (2021/C 66/01)",
-   "label": "People aged 25–34 with a higher-education degree",
-   "unit": "%",
-   "decimals": 1,
-   "start_year": 2020,
-   "goal": 45,
-   "data": {
-    "dataset": "edat_lfse_03",
-    "filters": {
-     "sex": "T",
-     "age": "Y25-34",
-     "isced11": "ED5-8",
-     "unit": "PC"
+    {
+      "id": "economy",
+      "name": "Economy & Money",
+      "kicker": "Money",
+      "codes": [
+        "01",
+        "08",
+        "09",
+        "10",
+        "17"
+      ],
+      "keywords": [
+        "budget",
+        "tax",
+        "bank",
+        "financial",
+        "euro",
+        "capital",
+        "competition",
+        "insolvency",
+        "company law",
+        "payment",
+        "fiscal"
+      ],
+      "about": "The euro, banks, taxes, the EU budget and the rules companies have to follow.",
+      "since": "2019-12-01"
+    },
+    {
+      "id": "digital",
+      "name": "Tech & Industry",
+      "kicker": "Tech",
+      "codes": [
+        "13",
+        "16"
+      ],
+      "keywords": [
+        "digital",
+        "artificial intelligence",
+        "data",
+        "cyber",
+        "semiconductor",
+        "industrial",
+        "internal market",
+        "product",
+        "space",
+        "research",
+        "telecom"
+      ],
+      "about": "Data, artificial intelligence, cybersecurity, online platforms and Europe's industry.",
+      "since": "2019-12-01"
+    },
+    {
+      "id": "defence",
+      "name": "Security & Defence",
+      "kicker": "Security",
+      "codes": [
+        "18"
+      ],
+      "keywords": [
+        "defence",
+        "military",
+        "security and defence",
+        "restrictive measures",
+        "CFSP",
+        "ammunition",
+        "Ukraine"
+      ],
+      "about": "Sanctions, military aid to partner armies, EU missions abroad and Europe's push to rearm."
+    },
+    {
+      "id": "world",
+      "name": "Trade & World",
+      "kicker": "World",
+      "codes": [
+        "02",
+        "11"
+      ],
+      "keywords": [
+        "trade",
+        "tariff",
+        "customs",
+        "agreement between",
+        "third countries",
+        "import",
+        "export",
+        "anti-dumping"
+      ],
+      "about": "Trade deals, customs duties, and EU loans and partnerships beyond its borders.",
+      "since": "2019-12-01"
+    },
+    {
+      "id": "justice",
+      "name": "Migration & Rights",
+      "kicker": "Rights",
+      "codes": [
+        "19",
+        "20"
+      ],
+      "keywords": [
+        "asylum",
+        "migration",
+        "border",
+        "visa",
+        "criminal",
+        "judicial",
+        "police",
+        "victims",
+        "Schengen",
+        "citizens"
+      ],
+      "about": "Asylum and borders, police and courts, and the rights of people living in the EU.",
+      "since": "2019-12-01"
+    },
+    {
+      "id": "health",
+      "name": "Health & Consumers",
+      "kicker": "Health",
+      "codes": [
+        "152",
+        "153",
+        "154",
+        "155"
+      ],
+      "keywords": [
+        "health",
+        "medicinal",
+        "medical",
+        "pharmaceutical",
+        "consumer",
+        "food safety",
+        "tobacco",
+        "cosmetic"
+      ],
+      "about": "Medicines, health data, product safety and consumer rights.",
+      "since": "2019-12-01"
+    },
+    {
+      "id": "farming",
+      "name": "Food & Farming",
+      "kicker": "Farming",
+      "codes": [
+        "03",
+        "04"
+      ],
+      "keywords": [
+        "agricultur",
+        "farm",
+        "fisheries",
+        "fishing",
+        "plant",
+        "seed",
+        "animal",
+        "forest",
+        "wine"
+      ],
+      "about": "Farm subsidies, fishing quotas, food rules and the countryside.",
+      "since": "2019-12-01"
+    },
+    {
+      "id": "transport",
+      "name": "Transport",
+      "kicker": "On the move",
+      "codes": [
+        "07"
+      ],
+      "keywords": [
+        "transport",
+        "vehicle",
+        "aviation",
+        "maritime",
+        "rail",
+        "road",
+        "driving",
+        "airport"
+      ],
+      "about": "Roads, rail, ships and planes: safety, pollution and how people and goods move.",
+      "since": "2019-12-01"
+    },
+    {
+      "id": "social",
+      "name": "Jobs & Society",
+      "kicker": "Society",
+      "codes": [
+        "05",
+        "06",
+        "14"
+      ],
+      "keywords": [
+        "worker",
+        "employment",
+        "social",
+        "pay",
+        "education",
+        "regional",
+        "cohesion",
+        "disabilit",
+        "equality",
+        "platform work"
+      ],
+      "about": "Jobs, workers' rights, EU funds for regions and help after natural disasters.",
+      "since": "2019-12-01"
     }
-   },
-   "keywords": [
-    "university",
-    "universities",
-    "student",
-    "Erasmus",
-    "higher education",
-    "European Education Area"
-   ]
-  },
-  {
-   "id": "esl2030",
-   "section": "social",
-   "title": "Bring early school leaving below 9% by 2030",
-   "short": "Under 9% early school leavers",
-   "law": null,
-   "basis": "Council Resolution on the European Education Area towards 2030 (2021/C 66/01)",
-   "label": "18–24-year-olds who left school early and are not in training",
-   "unit": "%",
-   "decimals": 1,
-   "start_year": 2020,
-   "goal": 9,
-   "data": {
-    "dataset": "edat_lfse_14",
-    "filters": {
-     "sex": "T",
-     "wstatus": "POP",
-     "unit": "PC"
+  ],
+  "priority": [
+    "defence",
+    "climate",
+    "health",
+    "digital",
+    "justice",
+    "transport",
+    "farming",
+    "world",
+    "social",
+    "economy"
+  ],
+  "targets": [
+    {
+      "id": "ghg2030",
+      "section": "climate",
+      "title": "Cut net greenhouse gas emissions by 55% by 2030",
+      "short": "Emissions −55% by 2030",
+      "law": "32021R1119",
+      "basis": "European Climate Law, Regulation (EU) 2021/1119",
+      "unit": "Mt CO₂e",
+      "decimals": 0,
+      "start_year": 1990,
+      "goal_change": -55,
+      "display": "change",
+      "data": {
+        "calc": "ghg_net"
+      },
+      "keywords": [
+        "climate",
+        "emissions?\\b",
+        "greenhouse",
+        "carbon",
+        "CO2",
+        "methane",
+        "fluorinated",
+        "market stability reserve",
+        "allowances?\\b",
+        "ETS\\b",
+        "alternative fuels",
+        "low-carbon fuels",
+        "climate neutrality",
+        "2018/841"
+      ],
+      "label": "EU net greenhouse gas emissions"
+    },
+    {
+      "id": "ren2030",
+      "section": "climate",
+      "title": "Get 42.5% of Europe's energy from renewables by 2030",
+      "short": "42.5% renewables by 2030",
+      "law": "32023L2413",
+      "basis": "Renewable Energy Directive, (EU) 2023/2413",
+      "unit": "%",
+      "decimals": 1,
+      "start_year": 2005,
+      "goal": 42.5,
+      "data": {
+        "dataset": "nrg_ind_ren",
+        "filters": {
+          "nrg_bal": "REN",
+          "unit": "PC"
+        }
+      },
+      "keywords": [
+        "renewable",
+        "solar",
+        "wind",
+        "hydrogen",
+        "electricity market",
+        "heat pump"
+      ],
+      "label": "Share of renewables in EU energy use"
+    },
+    {
+      "id": "emp2030",
+      "section": "social",
+      "title": "Get 78% of 20–64-year-olds into work by 2030",
+      "short": "78% in work by 2030",
+      "law": null,
+      "basis": "European Pillar of Social Rights Action Plan (2021), endorsed by EU leaders at the Porto Social Summit",
+      "label": "Employment rate, people aged 20–64",
+      "unit": "%",
+      "decimals": 1,
+      "start_year": 2019,
+      "goal": 78,
+      "data": {
+        "dataset": "lfsi_emp_a",
+        "filters": {
+          "indic_em": "EMP_LFS",
+          "sex": "T",
+          "age": "Y20-64",
+          "unit": "PC_POP"
+        }
+      },
+      "keywords": [
+        "Globalisation Adjustment Fund",
+        "employment services",
+        "youth employment",
+        "unemployment",
+        "labour market",
+        "traineeship",
+        "pay transparency",
+        "platform work"
+      ]
+    },
+    {
+      "id": "road2030",
+      "section": "transport",
+      "title": "Halve the number of people killed on EU roads by 2030",
+      "short": "Road deaths halved by 2030",
+      "law": null,
+      "basis": "EU Road Safety Policy Framework 2021–2030, based on the Valletta Declaration endorsed by EU transport ministers (2017)",
+      "label": "People killed in road crashes in the EU",
+      "unit": "deaths",
+      "decimals": 0,
+      "start_year": 2019,
+      "goal_change": -50,
+      "data": {
+        "dataset": "sdg_11_40",
+        "filters": {
+          "unit": "NR",
+          "tra_infr": "TOTAL"
+        }
+      },
+      "keywords": [
+        "driving licen",
+        "disqualification",
+        "road safety",
+        "road-safety",
+        "roadworthiness",
+        "general safety",
+        "speed limit",
+        "alcohol interlock"
+      ]
+    },
+    {
+      "id": "ict2030",
+      "section": "digital",
+      "title": "Have 20 million ICT specialists at work in the EU by 2030",
+      "short": "20 million tech experts by 2030",
+      "law": "32022D2481",
+      "basis": "Digital Decade Policy Programme 2030, Decision (EU) 2022/2481",
+      "label": "ICT specialists in employment in the EU",
+      "unit": "million people",
+      "decimals": 1,
+      "start_year": 2021,
+      "goal": 20,
+      "data": {
+        "dataset": "isoc_sks_itspt",
+        "filters": {
+          "unit": "THS_PER"
+        },
+        "scale": 0.001
+      },
+      "keywords": [
+        "ICT\\b",
+        "chips?\\b",
+        "semiconductor",
+        "High Performance Computing",
+        "quantum"
+      ]
+    },
+    {
+      "id": "eff2030",
+      "section": "climate",
+      "title": "Cut Europe's final energy use to 763 Mtoe by 2030",
+      "short": "Energy use under 763 Mtoe by 2030",
+      "law": "32023L1791",
+      "basis": "Energy Efficiency Directive, (EU) 2023/1791",
+      "label": "Final energy consumption in the EU",
+      "unit": "Mtoe",
+      "decimals": 0,
+      "start_year": 2005,
+      "goal": 763,
+      "data": {
+        "dataset": "nrg_ind_eff",
+        "filters": {
+          "nrg_bal": "FEC_EED",
+          "unit": "MTOE"
+        }
+      },
+      "keywords": [
+        "energy efficiency",
+        "energy performance",
+        "ecodesign",
+        "energy label",
+        "heating",
+        "buildings"
+      ]
+    },
+    {
+      "id": "recycle2030",
+      "section": "climate",
+      "title": "Recycle 60% of household waste by 2030",
+      "short": "60% of waste recycled by 2030",
+      "law": "32018L0851",
+      "basis": "Waste Framework Directive, as amended by Directive (EU) 2018/851",
+      "label": "Recycling rate of municipal waste in the EU",
+      "unit": "%",
+      "decimals": 1,
+      "start_year": 2018,
+      "goal": 60,
+      "later": [
+        {
+          "year": 2035,
+          "value": 65,
+          "label": "65% (2035)"
+        }
+      ],
+      "data": {
+        "dataset": "cei_wm011",
+        "filters": {}
+      },
+      "keywords": [
+        "on waste\\b",
+        "municipal waste",
+        "waste shipment",
+        "packaging",
+        "recycl",
+        "landfill",
+        "circular",
+        "textile waste",
+        "end-of-life"
+      ]
+    },
+    {
+      "id": "skills2030",
+      "section": "digital",
+      "title": "Give 80% of adults at least basic digital skills by 2030",
+      "short": "80% digitally skilled by 2030",
+      "law": "32022D2481",
+      "basis": "Digital Decade Policy Programme 2030, Decision (EU) 2022/2481",
+      "label": "Adults (16–74) with at least basic digital skills",
+      "unit": "%",
+      "decimals": 1,
+      "start_year": 2021,
+      "goal": 80,
+      "data": {
+        "dataset": "isoc_sk_dskl_i21",
+        "filters": {
+          "indic_is": "I_DSK2_BAB",
+          "ind_type": "IND_TOTAL",
+          "unit": "PC_IND"
+        }
+      },
+      "keywords": [
+        "digital skills",
+        "digital education",
+        "Year of Skills"
+      ]
+    },
+    {
+      "id": "pov2030",
+      "section": "social",
+      "title": "Lift 15 million people out of poverty or social exclusion by 2030",
+      "short": "15 million fewer at risk of poverty",
+      "law": null,
+      "basis": "European Pillar of Social Rights Action Plan (2021), endorsed by EU leaders at the Porto Social Summit",
+      "label": "People at risk of poverty or social exclusion in the EU",
+      "unit": "million people",
+      "decimals": 1,
+      "start_year": 2019,
+      "goal_delta": -15,
+      "data": {
+        "dataset": "ilc_peps01n",
+        "filters": {
+          "age": "TOTAL",
+          "sex": "T",
+          "unit": "THS_PER"
+        },
+        "scale": 0.001
+      },
+      "keywords": [
+        "poverty",
+        "social inclusion",
+        "child guarantee",
+        "minimum income",
+        "homeless",
+        "European Social Fund",
+        "most deprived",
+        "food aid"
+      ]
+    },
+    {
+      "id": "organic2030",
+      "section": "farming",
+      "title": "Farm 25% of EU farmland organically by 2030",
+      "short": "25% organic farmland by 2030",
+      "law": null,
+      "basis": "Farm to Fork Strategy (2020) and the EU action plan for organic production (2021)",
+      "label": "Share of farmland under organic farming (EU, computed from national data)",
+      "unit": "%",
+      "decimals": 1,
+      "start_year": 2020,
+      "goal": 25,
+      "data": {
+        "calc": "organic"
+      },
+      "keywords": [
+        "organic production",
+        "organic farming",
+        "organic products",
+        "Common Agricultural Policy",
+        "strategic plans",
+        "good agricultural and environmental condition",
+        "conditionality"
+      ]
+    },
+    {
+      "id": "tertiary2030",
+      "section": "social",
+      "title": "Get 45% of 25–34-year-olds through higher education by 2030",
+      "short": "45% graduates by 2030",
+      "law": null,
+      "basis": "Council Resolution on the European Education Area towards 2030 (2021/C 66/01)",
+      "label": "People aged 25–34 with a higher-education degree",
+      "unit": "%",
+      "decimals": 1,
+      "start_year": 2020,
+      "goal": 45,
+      "data": {
+        "dataset": "edat_lfse_03",
+        "filters": {
+          "sex": "T",
+          "age": "Y25-34",
+          "isced11": "ED5-8",
+          "unit": "PC"
+        }
+      },
+      "keywords": [
+        "university",
+        "universities",
+        "student",
+        "Erasmus",
+        "higher education",
+        "European Education Area"
+      ]
+    },
+    {
+      "id": "esl2030",
+      "section": "social",
+      "title": "Bring early school leaving below 9% by 2030",
+      "short": "Under 9% early school leavers",
+      "law": null,
+      "basis": "Council Resolution on the European Education Area towards 2030 (2021/C 66/01)",
+      "label": "18–24-year-olds who left school early and are not in training",
+      "unit": "%",
+      "decimals": 1,
+      "start_year": 2020,
+      "goal": 9,
+      "data": {
+        "dataset": "edat_lfse_14",
+        "filters": {
+          "sex": "T",
+          "wstatus": "POP",
+          "unit": "PC"
+        }
+      },
+      "keywords": [
+        "school",
+        "pupil",
+        "early leavers"
+      ]
+    },
+    {
+      "id": "neet2030",
+      "section": "social",
+      "title": "Cut the share of young people with no job, school or training to 9% by 2030",
+      "short": "Under 9% of young people idle",
+      "law": null,
+      "basis": "European Pillar of Social Rights Action Plan (2021), endorsed by EU leaders at the Porto Social Summit",
+      "label": "15–29-year-olds not in employment, education or training",
+      "unit": "%",
+      "decimals": 1,
+      "start_year": 2019,
+      "goal": 9,
+      "data": {
+        "dataset": "edat_lfse_20",
+        "filters": {
+          "sex": "T",
+          "age": "Y15-29",
+          "unit": "PC",
+          "wstatus": "NEMP",
+          "training": "NO_FE_NO_NFE"
+        }
+      },
+      "keywords": [
+        "youth",
+        "young people",
+        "apprentice",
+        "traineeship",
+        "Youth Guarantee"
+      ]
+    },
+    {
+      "id": "gender2030",
+      "section": "social",
+      "title": "Halve the gap between men's and women's employment by 2030",
+      "short": "Gender job gap halved",
+      "law": null,
+      "basis": "European Pillar of Social Rights Action Plan (2021), endorsed by EU leaders at the Porto Social Summit",
+      "label": "Employment rate of men minus that of women, ages 20–64 (percentage points)",
+      "unit": "points",
+      "decimals": 1,
+      "start_year": 2019,
+      "goal_change": -50,
+      "data": {
+        "dataset": "sdg_05_30",
+        "filters": {
+          "wstatus": "EMP",
+          "unit": "PC_PNT",
+          "age": "Y20-64"
+        }
+      },
+      "keywords": [
+        "women",
+        "gender",
+        "equal pay",
+        "pay transparency",
+        "work-life balance",
+        "carers",
+        "parental"
+      ]
+    },
+    {
+      "id": "childcare2030",
+      "section": "social",
+      "title": "Put 45% of children under 3 in childcare by 2030",
+      "short": "45% of under-3s in childcare",
+      "law": null,
+      "basis": "Council Recommendation on early childhood education and care (the 'Barcelona targets', 2022/C 484/01)",
+      "label": "Children under 3 in formal childcare",
+      "unit": "%",
+      "decimals": 1,
+      "start_year": 2021,
+      "goal": 45,
+      "data": {
+        "calc": "childcare"
+      },
+      "keywords": [
+        "childcare",
+        "early childhood",
+        "children",
+        "parental",
+        "famil"
+      ]
+    },
+    {
+      "id": "circular2030",
+      "section": "climate",
+      "title": "Double the share of recycled materials in Europe's economy by 2030",
+      "short": "Recycled materials share doubled",
+      "law": null,
+      "basis": "Circular Economy Action Plan, COM(2020) 98",
+      "label": "Circular material use rate (share of materials that come from recycling)",
+      "unit": "%",
+      "decimals": 1,
+      "start_year": 2020,
+      "goal_change": 100,
+      "data": {
+        "dataset": "cei_srm030",
+        "filters": {
+          "unit": "PC"
+        }
+      },
+      "keywords": [
+        "circular",
+        "recycl",
+        "waste\\b",
+        "packaging",
+        "ecodesign",
+        "end-of-life",
+        "raw materials?\\b",
+        "repair"
+      ]
     }
-   },
-   "keywords": [
-    "school",
-    "education",
-    "pupil",
-    "young people",
-    "youth",
-    "training"
-   ]
-  },
-  {
-   "id": "neet2030",
-   "section": "social",
-   "title": "Cut the share of young people with no job, school or training to 9% by 2030",
-   "short": "Under 9% of young people idle",
-   "law": null,
-   "basis": "European Pillar of Social Rights Action Plan (2021), endorsed by EU leaders at the Porto Social Summit",
-   "label": "15–29-year-olds not in employment, education or training",
-   "unit": "%",
-   "decimals": 1,
-   "start_year": 2019,
-   "goal": 9,
-   "data": {
-    "dataset": "edat_lfse_20",
-    "filters": {
-     "sex": "T",
-     "age": "Y15-29",
-     "unit": "PC",
-     "wstatus": "NEMP",
-     "training": "NO_FE_NO_NFE"
+  ],
+  "photo_topics": [
+    {
+      "id": "covid",
+      "match": "COVID|coronavirus|pandemic",
+      "search": [
+        "COVID-19 vaccination centre Europe",
+        "COVID-19 intensive care unit Europe",
+        "empty street lockdown 2020"
+      ]
+    },
+    {
+      "id": "disaster",
+      "match": "Solidarity Fund|Disaster aid|flood|RESTORE|reconstruction",
+      "search": [
+        "Valencia floods 2024",
+        "2024 Central European floods",
+        "flood damage Germany 2021 Ahr"
+      ]
+    },
+    {
+      "id": "layoffs",
+      "match": "Globalisation Adjustment|laid-off|Displaced Workers|job displacement|Works Councils",
+      "search": [
+        "Volkswagen Wolfsburg production line",
+        "BMW plant assembly line",
+        "Audi Brussels plant",
+        "Van Hool factory Koningshooikt",
+        "Goodyear plant Fulda",
+        "Tupperware Aalst"
+      ]
+    },
+    {
+      "id": "fishing",
+      "match": "fish|Fisheries|vessel",
+      "search": [
+        "fishing trawler harbour",
+        "fishing boats port Brittany",
+        "fishermen nets"
+      ]
+    },
+    {
+      "id": "naval",
+      "match": "EUNAVFOR|ASPIDES|ATALANTA|IRINI|maritime security operation|\\bNavy\\b",
+      "search": [
+        "frigate Atalanta piracy",
+        "German Navy frigate Red Sea",
+        "Italian Navy frigate",
+        "French Navy frigate Mediterranean"
+      ]
+    },
+    {
+      "id": "iran",
+      "match": "\\bIran",
+      "search": [
+        "Tehran skyline Milad tower",
+        "Azadi Tower Tehran"
+      ]
+    },
+    {
+      "id": "belarus",
+      "match": "situation in Belarus|involvement of Belarus|Sanctions update: Belarus|targets Belarus",
+      "search": [
+        "Minsk Independence Square",
+        "Minsk city"
+      ]
+    },
+    {
+      "id": "ukraine_war",
+      "match": "Ukrain\\w* (?:Armed Forces|military)|EUMAM Ukraine|EUAM Ukraine|war in Ukraine|Ukraine Support Loan|Ukraine Facility|ammunition safety risks in Ukraine|territorial integrity|Russian-occupied|Crimea|Sevastopol|occupation or annexation|war of aggression|situation in Ukraine|aggression against Ukraine",
+      "search": [
+        "Russian invasion of Ukraine destroyed building",
+        "Armed Forces of Ukraine soldiers 2023",
+        "Kyiv after Russian missile strike",
+        "Ukrainian artillery"
+      ]
+    },
+    {
+      "id": "russia",
+      "match": "Russia.s (?:destabilising|destabilizing|hybrid)|situation in Russia|Russia over|Kremlin",
+      "search": [
+        "Moscow Kremlin",
+        "Kremlin wall Red Square"
+      ]
+    },
+    {
+      "id": "aid_abroad",
+      "match": "macro-financial|Growth Facility|External Action|humanitarian",
+      "search": [
+        "EU humanitarian aid ECHO",
+        "European Union funded project sign",
+        "EU aid delivery"
+      ]
+    },
+    {
+      "id": "palestine",
+      "match": "Hamas|Palestin|Gaza|Rafah|Middle East Peace",
+      "search": [
+        "Gaza City destruction 2023",
+        "Rafah border crossing"
+      ]
+    },
+    {
+      "id": "lebanon",
+      "match": "Leban|Beirut",
+      "search": [
+        "Beirut skyline"
+      ]
+    },
+    {
+      "id": "syria",
+      "match": "Syria|Damascus",
+      "search": [
+        "Damascus city"
+      ]
+    },
+    {
+      "id": "arms_control",
+      "match": "small arms|ammunition|chemical weapons|biological|non-proliferation|ballistic|mine-free|Ottawa|disarmament|Arms Trade|weapons of mass|OPCW|1540|nuclear|firearms|illicit trafficking|Secretary-General.s Mechanism|Nations Verific|Siem Reap|anti-personnel|protection of civilians",
+      "search": [
+        "weapons destruction ceremony",
+        "demining Ukraine deminers",
+        "OPCW inspectors",
+        "ammunition stockpile"
+      ]
+    },
+    {
+      "id": "africa",
+      "match": "Mauritania|Nigeria|Cabo Verde|Togo|Benin|Senegal|Ivoire|Chad|Congo|Djibouti|Sahel|Mali\\b|Niger\\b|Central African|Mozambique|Rwanda|Somali|African Union|Sudan|Libya|Zimbabwe|Guinea|Burundi|Great Lakes|Horn of Africa|Ghana|Kenya|Yaound|Africa",
+      "search": [
+        "EUTM Mali training soldiers",
+        "EUTM Somalia training",
+        "African Union peacekeepers AMISOM",
+        "EUCAP Sahel"
+      ]
+    },
+    {
+      "id": "moldova",
+      "match": "Moldova|Transnistria|Chisinau",
+      "search": [
+        "Parliament of Moldova building Chisinau"
+      ]
+    },
+    {
+      "id": "georgia",
+      "match": "Georgia\\b",
+      "search": [
+        "EUMM Georgia patrol"
+      ]
+    },
+    {
+      "id": "armenia",
+      "match": "Armenia|South Caucasus",
+      "search": [
+        "Yerevan Republic Square"
+      ]
+    },
+    {
+      "id": "balkans",
+      "match": "Kosovo|Bosnia|Albania|Montenegro|North Macedonia|Serbia|Belgrade|Pristina|Balkan|KFOR|EUFOR",
+      "search": [
+        "KFOR Kosovo",
+        "Sarajevo city"
+      ]
+    },
+    {
+      "id": "haiti",
+      "match": "Haiti",
+      "search": [
+        "Port-au-Prince Haiti"
+      ]
+    },
+    {
+      "id": "venezuela",
+      "match": "Venezuela",
+      "search": [
+        "Caracas Venezuela"
+      ]
+    },
+    {
+      "id": "north_korea",
+      "match": "Korea",
+      "search": [
+        "Pyongyang city"
+      ]
+    },
+    {
+      "id": "myanmar",
+      "match": "Myanmar|Burma",
+      "search": [
+        "Yangon Myanmar city"
+      ]
+    },
+    {
+      "id": "defence_industry",
+      "match": "defence|defense|PESCO|military mobility|(?-i:\\bSAFE\\b)|ReArm|armament|Space Threat|AGILE|Military Committee|Security and Defence College|Peace Facility|\\bmilitary\\b",
+      "search": [
+        "Leopard 2 tank exercise",
+        "Bundeswehr military convoy",
+        "ammunition factory production shells",
+        "military exercise NATO soldiers Europe"
+      ]
+    },
+    {
+      "id": "sanctions",
+      "match": "sanction|restrictive measures|terrorist groups|combat terrorism|ISIL|cyber-attack|human rights|Special Representative|envoy|Diplomatic Academy",
+      "search": [
+        "Europa building Council of the European Union",
+        "Foreign Affairs Council meeting Brussels",
+        "Justus Lipsius building"
+      ]
+    },
+    {
+      "id": "eu_funds",
+      "match": "Recovery and Resilience|Cohesion|Regional Development|Social Fund|Just Transition|Recovery Instrument|Technical Support Instrument|Border Regions|pre-financing|Interreg|REACT-EU",
+      "search": [
+        "EU funded project sign construction",
+        "European Regional Development Fund sign",
+        "road construction European Union funding"
+      ]
+    },
+    {
+      "id": "workers",
+      "match": "workers|carcinogen|labour|social security|Talent Pool|platform work|minimum wages|Employment Services|unemployment risks|Youth Employment",
+      "search": [
+        "industrial worker protective helmet factory Europe",
+        "metal worker workshop",
+        "Arbeiter Fabrik Produktion"
+      ]
+    },
+    {
+      "id": "waste",
+      "match": "waste(?!water)|packaging|plastic|recycl|pellet|detergent|batter|end-of-life vehicles|circular",
+      "search": [
+        "recycling bins Europe",
+        "plastic waste beach",
+        "recycling plant sorting"
+      ]
+    },
+    {
+      "id": "emissions",
+      "match": "emission|carbon|CO2|greenhouse|climate|(?-i:\\bETS\\b)|market stability",
+      "search": [
+        "traffic jam motorway Germany",
+        "cars exhaust traffic city",
+        "steel plant smoke chimney Europe",
+        "airplane contrails sky"
+      ]
+    },
+    {
+      "id": "energy",
+      "match": "\\bgas\\b|\\boil\\b|energy|electricity|Energy Charter|hydrogen|electric vehicle supply",
+      "search": [
+        "LNG terminal ship",
+        "gas pipeline Europe",
+        "wind turbines Europe"
+      ]
+    },
+    {
+      "id": "water_nature",
+      "match": "water|wolf|soil|forest|biodiversity|nature|pollution|air quality|Environment Action",
+      "search": [
+        "European grey wolf",
+        "river Europe clean water",
+        "forest Europe beech"
+      ]
+    },
+    {
+      "id": "farming",
+      "match": "farm|agricultur|crop|seed|plant|genomic|wine|rural|CAP\\b|direct payment|food supply chain|outermost",
+      "search": [
+        "tractor field Europe harvest",
+        "vineyard Europe",
+        "wheat field"
+      ]
+    },
+    {
+      "id": "justice",
+      "match": "Europol|Eurojust|criminal|corruption|victims|police|insolvency|court|judicial|GDPR|2016/679",
+      "search": [
+        "Court of Justice of the European Union Luxembourg",
+        "police officers Europe",
+        "Europol headquarters The Hague"
+      ]
+    },
+    {
+      "id": "migration",
+      "match": "return of third-country|third-country nationals|safe countr|safe third|asylum|migra|visa|external border|Schengen|entry/exit|2017/2226|passenger information|identity cards|Vanuatu|suspension mechanism|international protection|reception of applicants|return border procedure|Schengen Borders Code|movement of persons across borders",
+      "search": [
+        "Frontex border guards",
+        "passport control airport",
+        "migrants boat Mediterranean rescue"
+      ]
+    },
+    {
+      "id": "aviation",
+      "match": "air services|airports?\\b|\\bslots?\\b|aviation|aircraft|Single European Sky|air traffic|airlines?",
+      "search": [
+        "Airbus A320 landing",
+        "airport apron aircraft Europe",
+        "air traffic control tower"
+      ]
+    },
+    {
+      "id": "elections",
+      "match": "vote|elections|political parties",
+      "search": [
+        "ballot box election Europe",
+        "European Parliament election 2024 polling station"
+      ]
+    },
+    {
+      "id": "health",
+      "match": "health|medic|pharma|compulsory licensing|patient|disease|substances of human origin|medical devices|cross-border threats to health",
+      "search": [
+        "hospital nurse patient Europe",
+        "doctor stethoscope hospital",
+        "pharmacy shelves medicines Europe",
+        "vaccine vials"
+      ]
+    },
+    {
+      "id": "pets",
+      "match": "dogs and cats|animal welfare|\\bpets?\\b",
+      "search": [
+        "dog and cat together"
+      ]
+    },
+    {
+      "id": "toys",
+      "match": "\\btoys?\\b",
+      "search": [
+        "toy store shelves"
+      ]
+    },
+    {
+      "id": "consumers",
+      "match": "consumer|travellers|package travel|dispute resolution|product safety|repair of goods|defective products|ecodesign",
+      "search": [
+        "airport departures hall travellers"
+      ]
+    },
+    {
+      "id": "education",
+      "match": "Erasmus|Solidarity Corps|Creative Europe|Capitals? of Culture|European Year|education|\\bskills\\b|\\byouth\\b",
+      "search": [
+        "Erasmus students",
+        "university lecture hall students",
+        "students library Europe"
+      ]
+    },
+    {
+      "id": "media",
+      "match": "\\bmedia\\b|journalis|audiovisual",
+      "search": [
+        "newspaper kiosk Europe",
+        "journalists press conference microphones",
+        "television studio cameras"
+      ]
+    },
+    {
+      "id": "equality",
+      "match": "violence against women|equal treatment|equality bodies|gender|disabilit|pay gap",
+      "search": [
+        "International Women's Day march Europe",
+        "women's rights demonstration",
+        "wheelchair user ramp accessibility"
+      ]
+    },
+    {
+      "id": "space",
+      "match": "space programme|Galileo|satellites?\\b|Copernicus|IRIS",
+      "search": [
+        "Galileo satellite",
+        "Ariane launch Kourou",
+        "Sentinel satellite Copernicus"
+      ]
+    },
+    {
+      "id": "chemicals",
+      "match": "chemicals\\b|Chemicals Agency|ECHA|REACH|substances that deplete|fluorinated",
+      "search": [
+        "chemistry laboratory",
+        "chemical plant Europe"
+      ]
+    },
+    {
+      "id": "finance",
+      "match": "\\bbank|resolution|deposit|insurance|Solvency|supervision|benchmark|central counterpart|securities|settlement cycle|financial services|investment firms|ESG rating|sustainability reporting|capital requirements|foreign investments|money laundering|crypto|\\bpayment|crowdfunding|capital markets|financial instruments|\\bcredit|macro-prudential|transfers of funds",
+      "search": [
+        "Frankfurt skyline banks",
+        "European Central Bank Frankfurt",
+        "stock exchange trading floor"
+      ]
+    },
+    {
+      "id": "tax_euro",
+      "match": "VAT|\\btax|euro in Bulgaria|euro for Bulgaria|Brexit|multiannual financial|EU budget|guarantee|InvestEU|Prosecutor|anti-fraud|excise|general budget of the Union|conditionality|own resources|Flexibility Instrument|budgetary|deficit|economic policies",
+      "search": [
+        "euro banknotes coins",
+        "Bulgarian euro coins",
+        "calculator tax documents"
+      ]
+    },
+    {
+      "id": "ai_data",
+      "match": "artificial intelligence|\\bAI\\b|data|cyber|computing|digital|security services|chips|semiconductor|privacy|online|roaming|gigabit|electronic communications",
+      "search": [
+        "data center servers",
+        "supercomputer",
+        "semiconductor chip wafer"
+      ]
+    },
+    {
+      "id": "rail",
+      "match": "rail|trans-European transport network",
+      "search": [
+        "ICE train Germany",
+        "freight train Europe"
+      ]
+    },
+    {
+      "id": "road",
+      "match": "driving|road|vehicle|heavy-duty|truck|car\\b|machinery|rest periods|minimum breaks|freight transport|tyres",
+      "search": [
+        "highway traffic Europe",
+        "driving school car",
+        "trucks on motorway"
+      ]
+    },
+    {
+      "id": "maritime",
+      "match": "maritime|ship|port State|flag State|inland waterway|river information",
+      "search": [
+        "cargo ship port",
+        "inland waterway barge Rhine",
+        "EMSA ship"
+      ]
+    },
+    {
+      "id": "construction",
+      "match": "construction products|buildings|housing",
+      "search": [
+        "construction site crane Europe",
+        "apartment buildings Europe"
+      ]
+    },
+    {
+      "id": "trade",
+      "match": "customs|tariff|import|export|trade|Mercosur|steel|overcapacity|forced labour|macro-financial|Growth Facility|preferences",
+      "search": [
+        "container ship Port of Rotterdam",
+        "container terminal Antwerp",
+        "steel mill Europe"
+      ]
     }
-   },
-   "keywords": [
-    "youth",
-    "young people",
-    "apprentice",
-    "traineeship",
-    "Youth Guarantee",
-    "unemploy"
-   ]
-  },
-  {
-   "id": "gender2030",
-   "section": "social",
-   "title": "Halve the gap between men's and women's employment by 2030",
-   "short": "Gender job gap halved",
-   "law": null,
-   "basis": "European Pillar of Social Rights Action Plan (2021), endorsed by EU leaders at the Porto Social Summit",
-   "label": "Employment rate of men minus that of women, ages 20–64 (percentage points)",
-   "unit": "points",
-   "decimals": 1,
-   "start_year": 2019,
-   "goal_change": -50,
-   "data": {
-    "dataset": "sdg_05_30",
-    "filters": {
-     "wstatus": "EMP",
-     "unit": "PC_PNT",
-     "age": "Y20-64"
-    }
-   },
-   "keywords": [
-    "women",
-    "gender",
-    "equal pay",
-    "pay transparency",
-    "work-life balance",
-    "carers",
-    "parental"
-   ]
-  },
-  {
-   "id": "childcare2030",
-   "section": "social",
-   "title": "Put 45% of children under 3 in childcare by 2030",
-   "short": "45% of under-3s in childcare",
-   "law": null,
-   "basis": "Council Recommendation on early childhood education and care (the 'Barcelona targets', 2022/C 484/01)",
-   "label": "Children under 3 in formal childcare",
-   "unit": "%",
-   "decimals": 1,
-   "start_year": 2021,
-   "goal": 45,
-   "data": {
-    "calc": "childcare"
-   },
-   "keywords": [
-    "childcare",
-    "early childhood",
-    "children",
-    "parental",
-    "famil"
-   ]
-  },
-  {
-   "id": "circular2030",
-   "section": "climate",
-   "title": "Double the share of recycled materials in Europe's economy by 2030",
-   "short": "Recycled materials share doubled",
-   "law": null,
-   "basis": "Circular Economy Action Plan, COM(2020) 98",
-   "label": "Circular material use rate (share of materials that come from recycling)",
-   "unit": "%",
-   "decimals": 1,
-   "start_year": 2020,
-   "goal_change": 100,
-   "data": {
-    "dataset": "cei_srm030",
-    "filters": {
-     "unit": "PC"
-    }
-   },
-   "keywords": [
-    "circular",
-    "recycl",
-    "waste",
-    "packaging",
-    "ecodesign",
-    "end-of-life",
-    "raw material",
-    "reuse",
-    "repair"
-   ]
-  }
- ],
- "photo_topics": [
-  {
-   "id": "covid",
-   "match": "COVID|coronavirus|pandemic",
-   "search": [
-    "COVID-19 vaccination centre Europe",
-    "COVID-19 intensive care unit Europe",
-    "empty street lockdown 2020"
-   ]
-  },
-  {
-   "id": "disaster",
-   "match": "Solidarity Fund|Disaster aid|flood|RESTORE|reconstruction",
-   "search": [
-    "Valencia floods 2024",
-    "2024 Central European floods",
-    "flood damage Germany 2021 Ahr"
-   ]
-  },
-  {
-   "id": "layoffs",
-   "match": "Globalisation Adjustment|laid-off|Displaced Workers|job displacement|Works Councils",
-   "search": [
-    "Volkswagen Wolfsburg production line",
-    "BMW plant assembly line",
-    "Audi Brussels plant",
-    "Van Hool factory Koningshooikt",
-    "Goodyear plant Fulda",
-    "Tupperware Aalst"
-   ]
-  },
-  {
-   "id": "fishing",
-   "match": "fish|Fisheries|vessel",
-   "search": [
-    "fishing trawler harbour",
-    "fishing boats port Brittany",
-    "fishermen nets"
-   ]
-  },
-  {
-   "id": "naval",
-   "match": "EUNAVFOR|ASPIDES|ATALANTA|IRINI|maritime security operation|\\bNavy\\b",
-   "search": [
-    "frigate Atalanta piracy",
-    "German Navy frigate Red Sea",
-    "Italian Navy frigate",
-    "French Navy frigate Mediterranean"
-   ]
-  },
-  {
-   "id": "iran",
-   "match": "\\bIran",
-   "search": [
-    "Tehran skyline Milad tower",
-    "Azadi Tower Tehran"
-   ]
-  },
-  {
-   "id": "belarus",
-   "match": "situation in Belarus|involvement of Belarus|Sanctions update: Belarus|targets Belarus",
-   "search": [
-    "Minsk Independence Square",
-    "Minsk city"
-   ]
-  },
-  {
-   "id": "ukraine_war",
-   "match": "Ukrain\\w* (?:Armed Forces|military)|EUMAM Ukraine|EUAM Ukraine|war in Ukraine|Ukraine Support Loan|Ukraine Facility|ammunition safety risks in Ukraine|territorial integrity|Russian-occupied|Crimea|Sevastopol|occupation or annexation|war of aggression|situation in Ukraine|aggression against Ukraine",
-   "search": [
-    "Russian invasion of Ukraine destroyed building",
-    "Armed Forces of Ukraine soldiers 2023",
-    "Kyiv after Russian missile strike",
-    "Ukrainian artillery"
-   ]
-  },
-  {
-   "id": "russia",
-   "match": "Russia.s (?:destabilising|destabilizing|hybrid)|situation in Russia|Russia over|Kremlin",
-   "search": [
-    "Moscow Kremlin",
-    "Kremlin wall Red Square"
-   ]
-  },
-  {
-   "id": "aid_abroad",
-   "match": "macro-financial|Growth Facility|External Action|humanitarian",
-   "search": [
-    "EU humanitarian aid ECHO",
-    "European Union funded project sign",
-    "EU aid delivery"
-   ]
-  },
-  {
-   "id": "palestine",
-   "match": "Hamas|Palestin|Gaza|Rafah|Middle East Peace",
-   "search": [
-    "Gaza City destruction 2023",
-    "Rafah border crossing"
-   ]
-  },
-  {
-   "id": "lebanon",
-   "match": "Leban|Beirut",
-   "search": [
-    "Beirut skyline"
-   ]
-  },
-  {
-   "id": "syria",
-   "match": "Syria|Damascus",
-   "search": [
-    "Damascus city"
-   ]
-  },
-  {
-   "id": "arms_control",
-   "match": "small arms|ammunition|chemical weapons|biological|non-proliferation|ballistic|mine-free|Ottawa|disarmament|Arms Trade|weapons of mass|OPCW|1540|nuclear|firearms|illicit trafficking|Secretary-General.s Mechanism|Nations Verific|Siem Reap|anti-personnel|protection of civilians",
-   "search": [
-    "weapons destruction ceremony",
-    "demining Ukraine deminers",
-    "OPCW inspectors",
-    "ammunition stockpile"
-   ]
-  },
-  {
-   "id": "africa",
-   "match": "Mauritania|Nigeria|Cabo Verde|Togo|Benin|Senegal|Ivoire|Chad|Congo|Djibouti|Sahel|Mali\\b|Niger\\b|Central African|Mozambique|Rwanda|Somali|African Union|Sudan|Libya|Zimbabwe|Guinea|Burundi|Great Lakes|Horn of Africa|Ghana|Kenya|Yaound|Africa",
-   "search": [
-    "EUTM Mali training soldiers",
-    "EUTM Somalia training",
-    "African Union peacekeepers AMISOM",
-    "EUCAP Sahel"
-   ]
-  },
-  {
-   "id": "moldova",
-   "match": "Moldova|Transnistria|Chisinau",
-   "search": [
-    "Parliament of Moldova building Chisinau"
-   ]
-  },
-  {
-   "id": "georgia",
-   "match": "Georgia\\b",
-   "search": [
-    "EUMM Georgia patrol"
-   ]
-  },
-  {
-   "id": "armenia",
-   "match": "Armenia|South Caucasus",
-   "search": [
-    "Yerevan Republic Square"
-   ]
-  },
-  {
-   "id": "balkans",
-   "match": "Kosovo|Bosnia|Albania|Montenegro|North Macedonia|Serbia|Belgrade|Pristina|Balkan|KFOR|EUFOR",
-   "search": [
-    "KFOR Kosovo",
-    "Sarajevo city"
-   ]
-  },
-  {
-   "id": "haiti",
-   "match": "Haiti",
-   "search": [
-    "Port-au-Prince Haiti"
-   ]
-  },
-  {
-   "id": "venezuela",
-   "match": "Venezuela",
-   "search": [
-    "Caracas Venezuela"
-   ]
-  },
-  {
-   "id": "north_korea",
-   "match": "Korea",
-   "search": [
-    "Pyongyang city"
-   ]
-  },
-  {
-   "id": "myanmar",
-   "match": "Myanmar|Burma",
-   "search": [
-    "Yangon Myanmar city"
-   ]
-  },
-  {
-   "id": "defence_industry",
-   "match": "defence|defense|PESCO|military mobility|(?-i:\\bSAFE\\b)|ReArm|armament|Space Threat|AGILE|Military Committee|Security and Defence College|Peace Facility|\\bmilitary\\b",
-   "search": [
-    "Leopard 2 tank exercise",
-    "Bundeswehr military convoy",
-    "ammunition factory production shells",
-    "military exercise NATO soldiers Europe"
-   ]
-  },
-  {
-   "id": "sanctions",
-   "match": "sanction|restrictive measures|terrorist groups|combat terrorism|ISIL|cyber-attack|human rights|Special Representative|envoy|Diplomatic Academy",
-   "search": [
-    "Europa building Council of the European Union",
-    "Foreign Affairs Council meeting Brussels",
-    "Justus Lipsius building"
-   ]
-  },
-  {
-   "id": "eu_funds",
-   "match": "Recovery and Resilience|Cohesion|Regional Development|Social Fund|Just Transition|Recovery Instrument|Technical Support Instrument|Border Regions|pre-financing|Interreg|REACT-EU",
-   "search": [
-    "EU funded project sign construction",
-    "European Regional Development Fund sign",
-    "road construction European Union funding"
-   ]
-  },
-  {
-   "id": "workers",
-   "match": "workers|carcinogen|labour|social security|Talent Pool|platform work|minimum wages|Employment Services|unemployment risks|Youth Employment",
-   "search": [
-    "industrial worker protective helmet factory Europe",
-    "metal worker workshop",
-    "Arbeiter Fabrik Produktion"
-   ]
-  },
-  {
-   "id": "waste",
-   "match": "waste(?!water)|packaging|plastic|recycl|pellet|detergent|batter|end-of-life vehicles|circular",
-   "search": [
-    "recycling bins Europe",
-    "plastic waste beach",
-    "recycling plant sorting"
-   ]
-  },
-  {
-   "id": "emissions",
-   "match": "emission|carbon|CO2|greenhouse|climate|(?-i:\\bETS\\b)|market stability",
-   "search": [
-    "traffic jam motorway Germany",
-    "cars exhaust traffic city",
-    "steel plant smoke chimney Europe",
-    "airplane contrails sky"
-   ]
-  },
-  {
-   "id": "energy",
-   "match": "\\bgas\\b|\\boil\\b|energy|electricity|Energy Charter|hydrogen|electric vehicle supply",
-   "search": [
-    "LNG terminal ship",
-    "gas pipeline Europe",
-    "wind turbines Europe"
-   ]
-  },
-  {
-   "id": "water_nature",
-   "match": "water|wolf|soil|forest|biodiversity|nature|pollution|air quality|Environment Action",
-   "search": [
-    "European grey wolf",
-    "river Europe clean water",
-    "forest Europe beech"
-   ]
-  },
-  {
-   "id": "farming",
-   "match": "farm|agricultur|crop|seed|plant|genomic|wine|rural|CAP\\b|direct payment|food supply chain|outermost",
-   "search": [
-    "tractor field Europe harvest",
-    "vineyard Europe",
-    "wheat field"
-   ]
-  },
-  {
-   "id": "justice",
-   "match": "Europol|Eurojust|criminal|corruption|victims|police|insolvency|court|judicial|GDPR|2016/679",
-   "search": [
-    "Court of Justice of the European Union Luxembourg",
-    "police officers Europe",
-    "Europol headquarters The Hague"
-   ]
-  },
-  {
-   "id": "migration",
-   "match": "return of third-country|third-country nationals|safe countr|safe third|asylum|migra|visa|external border|Schengen|entry/exit|2017/2226|passenger information|identity cards|Vanuatu|suspension mechanism|international protection|reception of applicants|return border procedure|Schengen Borders Code|movement of persons across borders",
-   "search": [
-    "Frontex border guards",
-    "passport control airport",
-    "migrants boat Mediterranean rescue"
-   ]
-  },
-  {
-   "id": "aviation",
-   "match": "air services|airports?\\b|\\bslots?\\b|aviation|aircraft|Single European Sky|air traffic|airlines?",
-   "search": [
-    "Airbus A320 landing",
-    "airport apron aircraft Europe",
-    "air traffic control tower"
-   ]
-  },
-  {
-   "id": "elections",
-   "match": "vote|elections|political parties",
-   "search": [
-    "ballot box election Europe",
-    "European Parliament election 2024 polling station"
-   ]
-  },
-  {
-   "id": "health",
-   "match": "health|medic|pharma|compulsory licensing|patient|disease|substances of human origin|medical devices|cross-border threats to health",
-   "search": [
-    "hospital nurse patient Europe",
-    "doctor stethoscope hospital",
-    "pharmacy shelves medicines Europe",
-    "vaccine vials"
-   ]
-  },
-  {
-   "id": "pets",
-   "match": "dogs and cats|animal welfare|\\bpets?\\b",
-   "search": [
-    "dog and cat together"
-   ]
-  },
-  {
-   "id": "toys",
-   "match": "\\btoys?\\b",
-   "search": [
-    "toy store shelves"
-   ]
-  },
-  {
-   "id": "consumers",
-   "match": "consumer|travellers|package travel|dispute resolution|product safety|repair of goods|defective products|ecodesign",
-   "search": [
-    "airport departures hall travellers"
-   ]
-  },
-  {
-   "id": "education",
-   "match": "Erasmus|Solidarity Corps|Creative Europe|Capitals? of Culture|European Year|education|\\bskills\\b|\\byouth\\b",
-   "search": [
-    "Erasmus students",
-    "university lecture hall students",
-    "students library Europe"
-   ]
-  },
-  {
-   "id": "media",
-   "match": "\\bmedia\\b|journalis|audiovisual",
-   "search": [
-    "newspaper kiosk Europe",
-    "journalists press conference microphones",
-    "television studio cameras"
-   ]
-  },
-  {
-   "id": "equality",
-   "match": "violence against women|equal treatment|equality bodies|gender|disabilit|pay gap",
-   "search": [
-    "International Women's Day march Europe",
-    "women's rights demonstration",
-    "wheelchair user ramp accessibility"
-   ]
-  },
-  {
-   "id": "space",
-   "match": "space programme|Galileo|satellites?\\b|Copernicus|IRIS",
-   "search": [
-    "Galileo satellite",
-    "Ariane launch Kourou",
-    "Sentinel satellite Copernicus"
-   ]
-  },
-  {
-   "id": "chemicals",
-   "match": "chemicals\\b|Chemicals Agency|ECHA|REACH|substances that deplete|fluorinated",
-   "search": [
-    "chemistry laboratory",
-    "chemical plant Europe"
-   ]
-  },
-  {
-   "id": "finance",
-   "match": "\\bbank|resolution|deposit|insurance|Solvency|supervision|benchmark|central counterpart|securities|settlement cycle|financial services|investment firms|ESG rating|sustainability reporting|capital requirements|foreign investments|money laundering|crypto|\\bpayment|crowdfunding|capital markets|financial instruments|\\bcredit|macro-prudential|transfers of funds",
-   "search": [
-    "Frankfurt skyline banks",
-    "European Central Bank Frankfurt",
-    "stock exchange trading floor"
-   ]
-  },
-  {
-   "id": "tax_euro",
-   "match": "VAT|\\btax|euro in Bulgaria|euro for Bulgaria|Brexit|multiannual financial|EU budget|guarantee|InvestEU|Prosecutor|anti-fraud|excise|general budget of the Union|conditionality|own resources|Flexibility Instrument|budgetary|deficit|economic policies",
-   "search": [
-    "euro banknotes coins",
-    "Bulgarian euro coins",
-    "calculator tax documents"
-   ]
-  },
-  {
-   "id": "ai_data",
-   "match": "artificial intelligence|\\bAI\\b|data|cyber|computing|digital|security services|chips|semiconductor|privacy|online|roaming|gigabit|electronic communications",
-   "search": [
-    "data center servers",
-    "supercomputer",
-    "semiconductor chip wafer"
-   ]
-  },
-  {
-   "id": "rail",
-   "match": "rail|trans-European transport network",
-   "search": [
-    "ICE train Germany",
-    "freight train Europe"
-   ]
-  },
-  {
-   "id": "road",
-   "match": "driving|road|vehicle|heavy-duty|truck|car\\b|machinery|rest periods|minimum breaks|freight transport|tyres",
-   "search": [
-    "highway traffic Europe",
-    "driving school car",
-    "trucks on motorway"
-   ]
-  },
-  {
-   "id": "maritime",
-   "match": "maritime|ship|port State|flag State|inland waterway|river information",
-   "search": [
-    "cargo ship port",
-    "inland waterway barge Rhine",
-    "EMSA ship"
-   ]
-  },
-  {
-   "id": "construction",
-   "match": "construction products|buildings|housing",
-   "search": [
-    "construction site crane Europe",
-    "apartment buildings Europe"
-   ]
-  },
-  {
-   "id": "trade",
-   "match": "customs|tariff|import|export|trade|Mercosur|steel|overcapacity|forced labour|macro-financial|Growth Facility|preferences",
-   "search": [
-    "container ship Port of Rotterdam",
-    "container terminal Antwerp",
-    "steel mill Europe"
-   ]
-  }
- ]
+  ],
+  "goal_skip": "opening of negotiations|position to be taken|on behalf of the Union"
 }
