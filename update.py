@@ -1000,7 +1000,8 @@ def follow_through(decisions, cache):
             for c in need[i:i + 40]:
                 cache[f"ev:{c}"] = sorted(set(got.get(c, [])))
         ev = {c: cache.get(f"ev:{c}", []) for c in by_id}
-        photo_match.assign(sorted(decisions, key=lambda d: d["date"], reverse=True), ev, cache, limit=200)
+        checked = json.load(open(os.path.join(HERE, "photos.json"))).get("pool")   # photos checked by hand
+        photo_match.assign(sorted(decisions, key=lambda d: d["date"], reverse=True), ev, cache, limit=200, pool=checked)
         for d in decisions:
             if cache.get(f"photo:{d['id']}"):
                 d["photo"] = {k: v for k, v in cache[f"photo:{d['id']}"].items() if k not in ("q", "qi")}
@@ -1126,6 +1127,7 @@ def main():
         coming = json.load(open(old)).get("coming", []) if os.path.exists(old) else []
     photos = json.load(open(os.path.join(HERE, "photos.json"))) if os.path.exists(os.path.join(HERE, "photos.json")) else {}
     photos.pop("decisions", None)   # already applied to each decision
+    photos.pop("pool", None)        # only used to pick photos for new decisions
     out = {"site": cfg["site"], "updated": TODAY.isoformat(), "since": first.isoformat(),
            "sections": [{k: s[k] for k in ("id", "name", "kicker", "about", "since") if k in s} for s in cfg["sections"]],
            "targets": targets, "decisions": decisions, "photos": photos, "coming": coming}

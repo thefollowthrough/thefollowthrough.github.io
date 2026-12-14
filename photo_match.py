@@ -258,12 +258,37 @@ def _h(s):
     return h
 
 
-def assign(decisions, ev, cache, limit=150, log=print, every=None):
-    """Gives each decision without a photo its own photo (cache key 'photo:<id>'). Returns how many were added."""
+def assign(decisions, ev, cache, limit=150, log=print, every=None, pool=None):
+    """Gives each decision without a photo a photo (cache key 'photo:<id>'). Returns how many were added.
+    With pool (photos.json > pool: search -> photos checked by hand), photos only come from that pool:
+    nothing is searched on Commons, so no unchecked picture can reach the site. A pool photo can
+    illustrate several decisions, as agency pictures do in a newspaper; the least used one is taken."""
     freq = {}
     for cs in ev.values():
         for c in set(cs):
             freq[c] = freq.get(c, 0) + 1
+    if pool is not None:
+        uses = {}
+        for k, x in cache.items():
+            if k.startswith("photo:") and x:
+                uses[x["source"]] = uses.get(x["source"], 0) + 1
+        n = 0
+        for d in decisions:
+            key = f"photo:{d['id']}"
+            if cache.get(key) or n >= limit:
+                continue
+            qs = [q for q, _ in queries_for(ev.get(d["id"], []), freq, SECTION_FALLBACK.get(d.get("section"), []) + INSTITUTION)]
+            q = next((q for q in qs if pool.get(q)), None)
+            if not q:
+                continue
+            cands = pool[q]
+            k = _h(d["id"]) % len(cands)
+            p = min(cands[k:] + cands[:k], key=lambda x: uses.get(x["source"], 0))
+            uses[p["source"]] = uses.get(p["source"], 0) + 1
+            cache[key] = {**p, "q": q}
+            n += 1
+        log(f"  photos: {n} new, from the checked pool")
+        return n
     f = Finder(x["source"] for k, x in cache.items() if k.startswith("photo:") and x)
     n = 0
     for d in decisions:
