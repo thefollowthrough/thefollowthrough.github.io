@@ -7,7 +7,7 @@ import json, re, time, urllib.parse, urllib.request
 
 UA = {"User-Agent": "TheFollowThrough/0.4 (EU decisions tracker; photo credits shown on site)"}
 OK_LICENCES = ("CC BY", "CC0", "Public domain", "CC-BY", "PD")
-BAD = re.compile(r"\b(olympique|football|maps|frieze|renaissance|subrealm|ornamental|abandoned|marathon club|negative image|kumquats?|snoopy|ditch|mappatura|theme park|amusement|grave|graves|cemetery|tomb|museum|museo|muzeum|toy|toys|game|rendering|confocal|misericord|stadium|funeral|memorial|exhibition|statue|pony|nude|naked|erotic|sex|porn|corpse|dead body|execution|blood|logo|map|diagram|chart|graph|coat of arms|"
+BAD = re.compile(r"\b(u\.s|dhs|calexico|vacis|secretary of state|ambassador|1st class|2nd class|landing mat|elc after|apachesvspolicebastille|u\.? ?s\.? (customs|soldiers|army|air|navy|marines|military|mission)|cbp|new mexico|ontario|united states|home secretary|task force illini|U S Military|u\.s\. mission|texas|playing the|trumpet|army band|torah|usaraf|army\.mil|u\.s\. army|u\.s\. air|tennis|open 20\d\d|heritage monument|habitat in africa|rights are|make america|march organized|cathedral|church|mosque|monastery|basilica|chapel|temple|nave|zoo|meerkat|heron|fungus|wedding|sandal|protest|demonstration|demonstrators|oregon|national guard|U\.S\.|USS|US Navy|US Army|Marine Corps|corrected version|beach|lounge|ilocos|christchurch|san diego|olympique|football|maps|frieze|renaissance|subrealm|ornamental|abandoned|marathon club|negative image|kumquats?|snoopy|ditch|mappatura|theme park|amusement|grave|graves|cemetery|tomb|museum|museo|muzeum|toy|toys|game|rendering|confocal|misericord|stadium|funeral|memorial|exhibition|statue|pony|nude|naked|erotic|sex|porn|corpse|dead body|execution|blood|logo|map|diagram|chart|graph|coat of arms|"
                  r"seal of|emblem|signature|screenshot|template|icon|poster|stamp|drawing|painting|engraving|illustration|cartoon|"
                  r"plan of|scan|document|timeline|infographic|flowchart|page \d|1[0-8]\d\d|19[0-6]\ds?)\b", re.I)
 
@@ -83,7 +83,7 @@ _add(["transport infrastructure", "trans-European network"], ["railway construct
 _add(["external border of the EU", "border control", "Schengen Agreement", "illegal migration", "EU migration policy", "right of asylum", "asylum seeker",
       "aid to refugees", "return migration", "residence permit", "EU visa policy", "free movement of persons", "stateless person", "removal"],
      ["border guards checkpoint", "migrants boat Mediterranean", "refugee camp", "passport control"])
-_add(["human rights", "rule of law"], ["human rights demonstration", "protest Europe"])
+_add(["human rights", "rule of law"], ["Palais des Nations Geneva", "United Nations Human Rights Council", "European Parliament plenary"])
 _add(["judicial cooperation in criminal matters in the EU", "criminal proceedings", "judicial cooperation in civil matters in the EU", "court of justice"], ["courtroom", "court building"])
 _add(["digital single market", "digitisation", "digital technology", "digital transformation", "Internet", "electronic commerce", "electronic government",
       "artificial intelligence", "telecommunications", "semiconductor"], ["smartphone", "fiber optic", "semiconductor chip", "laptop keyboard"])
