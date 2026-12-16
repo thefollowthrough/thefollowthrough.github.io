@@ -639,6 +639,103 @@ def target_data(cfg_targets):
     return out
 
 
+# ---------------------------------------------------------------- climate: one chart per part of the economy
+# The overall emissions goal is the same for every climate decision. Most of them act on one part of the
+# economy, which has its own EU target (or, when it has none, its own trend). Each view is shaped like a target.
+CLIMATE_VIEWS = [
+    # id, title, label, sources (airpol, src_crf), start year, goal change % (None = no EU target for this part alone), basis
+    ("ets1", "Cut emissions from power plants and heavy industry by 62% by 2030",
+     "Emissions from power plants and heavy industry, the sectors in the EU carbon market (national inventories)",
+     [("GHG", "CRF1A1"), ("GHG", "CRF1A2"), ("GHG", "CRF2")], 2005, -62, "EU Emissions Trading System, Directive 2003/87/EC as amended by Directive (EU) 2023/959"),
+    ("ets2", "Cut emissions from heating and road fuels by 42% by 2030",
+     "Emissions from heating buildings and from road transport, the sectors of the new carbon price (ETS2)",
+     [("GHG", "CRF1A4"), ("GHG", "CRF1A3B")], 2005, -42, "ETS2, Directive (EU) 2023/959"),
+    ("esr", "Cut emissions from transport, buildings, farming and waste by 40% by 2030",
+     "Emissions from transport, buildings, farming and waste (the sectors shared out among EU countries)",
+     [("GHG", "CRF1A3"), ("GHG", "CRF1A4"), ("GHG", "CRF3"), ("GHG", "CRF5")], 2005, -40, "Effort Sharing Regulation (EU) 2018/842 as amended by Regulation (EU) 2023/857"),
+    ("lulucf", "Make forests and land absorb 310 million tonnes of CO₂ a year by 2030",
+     "CO₂ absorbed each year by EU forests and land, minus what they release",
+     [("GHG", "CRF4")], 2020, None, "LULUCF Regulation (EU) 2018/841 as amended by Regulation (EU) 2023/839"),
+    ("road", "Emissions from road transport", "Emissions from cars, vans, lorries and buses on EU roads",
+     [("GHG", "CRF1A3B")], 1990, None, None),
+    ("aviation", "Emissions from aviation", "Emissions from flights within the EU and flights leaving it",
+     [("GHG", "CRF1A3A"), ("GHG", "CRF1D1A")], 1990, None, None),
+    ("shipping", "Emissions from shipping", "Emissions from ships on EU routes and ships leaving EU ports",
+     [("GHG", "CRF1A3D"), ("GHG", "CRF1D1B")], 1990, None, None),
+    ("methane", "Methane emissions", "EU methane emissions, in CO₂ equivalent",
+     [("CH4_CO2E", "TOTXMEMO")], 1990, None, None),
+    ("fgas", "Emissions of fluorinated gases", "EU emissions of fluorinated gases (HFCs, PFCs, SF₆, NF₃), in CO₂ equivalent",
+     [("HFC_CO2E", "TOTXMEMO"), ("PFC_CO2E", "TOTXMEMO"), ("HFC_PFC_NSP_CO2E", "TOTXMEMO"), ("SF6_CO2E", "TOTXMEMO"), ("NF3_CO2E", "TOTXMEMO")], 1990, None, None),
+]
+# which part of the economy a climate decision acts on: first match in its title wins, the rest keep the overall chart
+VIEW_RULES = [("cars", r"2019/631|passenger cars|light commercial vehicles"),
+              ("road", r"heavy-duty|2019/1242|alternative fuels infrastructure|transport services"),
+              ("aviation", r"aviation|CORSIA|aircraft"),
+              ("shipping", r"maritime|2015/757|waterborne|ships?\b"),
+              ("methane", r"methane"),
+              ("fgas", r"fluorinated"),
+              ("lulucf", r"2018/841|land use|carbon removals|permanent carbon"),
+              ("ets2", r"buildings, road transport|additional sectors|Social Climate Fund"),
+              ("esr", r"2018/842|effort sharing"),
+              ("ets1", r"2015/1814|2003/87|carbon border|2023/956|industrial emissions|industrial installations|2010/75")]
+
+
+SHORT = {"ets1": "Power & industry \u221262% by 2030", "ets2": "Heating & road fuels \u221242% by 2030",
+         "esr": "Transport, buildings, farming, waste \u221240% by 2030", "lulucf": "Land absorbs 310 Mt CO\u2082 by 2030",
+         "road": "Road transport emissions", "aviation": "Aviation emissions", "shipping": "Shipping emissions",
+         "methane": "Methane emissions", "fgas": "Fluorinated gas emissions"}
+
+
+def climate_views():
+    ids, cube = eurostat_cube("env_air_gge", geo="EU27_2020", unit="MIO_T",
+                              airpol=sorted({a for v in CLIMATE_VIEWS for a, _ in v[3]}),
+                              src_crf=sorted({c for v in CLIMATE_VIEWS for _, c in v[3]}))
+    ai, si, ti = ids.index("airpol"), ids.index("src_crf"), ids.index("time")
+    out = {}
+    for vid, title, label, parts, start_year, change, basis in CLIMATE_VIEWS:
+        years = None
+        for a, c in parts:   # a year counts only when every part of the view has a figure
+            ys = {int(k[ti]) for k in cube if k[ai] == a and k[si] == c}
+            years = ys if years is None else years & ys
+        series = {y: round(sum(v for k, v in cube.items() if int(k[ti]) == y and (k[ai], k[si]) in parts), 1) for y in sorted(years or [])}
+        if not series:
+            continue
+        if vid == "lulucf":   # inventories count absorbed CO2 as negative emissions: show it as tonnes absorbed
+            series = {y: -v for y, v in series.items()}
+        v = {"id": vid, "title": title, "short": SHORT[vid], "label": label, "unit": "Mt CO₂e" if vid != "lulucf" else "Mt CO₂",
+             "decimals": 0, "source": "Eurostat env_air_gge", "series": series, "start": series[start_year], "start_year": start_year,
+             "goal_year": 2030, "later": [], "basis": basis, "parent": "ghg2030"}
+        if vid == "lulucf":
+            v.update(goal=310.0, display="value")
+        elif change is not None:
+            v.update(goal=round(series[start_year] * (1 + change / 100), 1), display="change")
+        else:
+            v.update(goal=None, display="change")
+        out[vid] = v
+    # new cars: average CO2 per km under the current test (WLTP), counted from 2021 when the test changed
+    cars = {y: x for y, x in next(iter(eurostat("sdg_13_31", geo="EU27_2020").values())).items() if y >= 2021}
+    if cars:
+        out["cars"] = {"id": "cars", "short": "New cars \u221255% CO\u2082 by 2030", "title": "Cut CO₂ from new cars by 55% by 2030, to zero by 2035",
+                       "label": "Average CO₂ emitted per km by new cars sold in the EU (WLTP test)", "unit": "g/km", "decimals": 1,
+                       "source": "Eurostat sdg_13_31", "series": cars, "start": cars[2021], "start_year": 2021, "goal": 49.5,
+                       "goal_year": 2030, "later": [{"year": 2035, "value": 0, "label": "Zero (2035)"}], "display": "value",
+                       "basis": "CO₂ standards for cars, Regulation (EU) 2019/631 as amended by Regulation (EU) 2023/851", "parent": "ghg2030"}
+    for v in out.values():
+        if v["goal"] is not None:
+            v.update(pace(v["series"], v["start"], v["goal"], 2030))
+        else:   # no target: just the trend over the last decade
+            ys = sorted(v["series"]); ly = ys[-1]; first = max(y for y in ys if y <= ly - 10) if ys[0] <= ly - 10 else ys[0]
+            v.update(progress=None, last_year=ly, real_rate=round((v["series"][ly] - v["series"][first]) / max(1, ly - first), 3), need_rate=None)
+    return out
+
+
+def view_for(d):
+    if not d.get("targets") or d["targets"][0] != "ghg2030":
+        return None
+    title = subject_of(d["title"])
+    return next((vid for vid, rx in VIEW_RULES if re.search(rx, title, re.I)), None)
+
+
 # ---------------------------------------------------------------- coming up (European Parliament open data)
 EP_API = "https://data.europarl.europa.eu/api/v2/procedures"
 # the five steps a law goes through after the Commission proposes it (ordinary legislative procedure)
@@ -1117,8 +1214,16 @@ def main():
     targets = [{**{k: v for k, v in t.items() if k not in ("data", "keywords")}, **tdata[t["id"]]}
                for t in cfg["targets"] if t["id"] in tdata]
 
+    try:
+        views = climate_views()
+    except Exception as e:   # the overall chart still works without them
+        print("  climate views skipped:", e)
+        views = {}
     for d in decisions:
         d["targets"], d["target_why"] = targets_for(d, cfg, tdata)
+        d["view"] = view_for(d) if view_for(d) in views else None
+        if not d["view"]:
+            d.pop("view")
 
     print("European Parliament: laws in negotiation")
     try:
@@ -1133,7 +1238,7 @@ def main():
     photos.pop("pool", None)        # only used to pick photos for new decisions
     out = {"site": cfg["site"], "updated": TODAY.isoformat(), "since": first.isoformat(),
            "sections": [{k: s[k] for k in ("id", "name", "kicker", "about", "since") if k in s} for s in cfg["sections"]],
-           "targets": targets, "decisions": decisions, "photos": photos, "coming": coming}
+           "targets": targets, "views": views, "decisions": decisions, "photos": photos, "coming": coming}
     with open(os.path.join(HERE, "data.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     try:   # readable pages for Google and for sharing (decision/, section/, sitemap.xml)

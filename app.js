@@ -58,6 +58,8 @@ function paceVerdict(t) {
   return { cls: 'bad', text: 'Off track', ratio };
 }
 
+// the chart a decision is measured against: its own part of the economy when it has one, else the overall goal
+const goalOf = d => (d.view && D.views && D.views[d.view]) || TGT[d.targets[0]];
 function score(d) {
   if (d.ended) {
     const e = d.ended, by = e.by ? (BY_ID[e.by] ? BY_ID[e.by].ref : e.by_ref) : null;
@@ -65,9 +67,16 @@ function score(d) {
       why: `${e.date ? `It stopped applying on ${dLong(e.date)}.` : 'It no longer applies.'}${by ? ` It was replaced by ${by}.` : ''}` };
   }
   if (d.targets && d.targets.length) {
-    const t = TGT[d.targets[0]], v = paceVerdict(t);
+    const t = goalOf(d), v = paceVerdict(t), parent = t.parent && TGT[t.parent];
+    if (t.goal == null) {   // a part of the economy with no EU target of its own: show its trend
+      const s0 = t.series[t.start_year], s1 = t.series[t.last_year], ch = (s1 / s0 - 1) * 100;
+      return { pct: null, kind: 'trend', label: 'Trend', cls: ch > 0 ? 'bad' : 'good', target: t,
+        verdict: `${ch > 0 ? 'Up' : 'Down'} ${fmt(Math.abs(ch), 0)}% since ${t.start_year}`,
+        why: `In ${t.last_year}: ${fmt(s1, 0)} ${t.unit}, ${ch > 0 ? 'up' : 'down'} ${fmt(Math.abs(ch), 0)}% since ${t.start_year}. The EU has no target for this sector alone; it counts towards the goal “${parent.short}”.` };
+    }
     return { pct: t.progress, kind: 'goal', label: 'Goal progress', cls: v.cls, verdict: v.text, target: t,
-      why: `This decision is one of the EU's tools for the goal “${t.short}”. Europe is ${t.progress}% of the way there.` };
+      why: parent ? `This decision serves a specific EU goal: “${t.title}”. Europe is ${t.progress}% of the way there.`
+        : `This decision is one of the EU's tools for the goal “${t.short}”. Europe is ${t.progress}% of the way there.` };
   }
   const ms = milestones(d), passed = ms.filter(m => m.date <= TODAY).length;
   // A percentage only means something when a decision has several legal steps spread over time.
@@ -705,7 +714,7 @@ function renderDecision(d) {
     </article>
     <aside><div class="scorebox">
       <div class="lbl">${sc.label}</div>
-      ${sc.pct == null ? `<div class="status-big ${sc.cls}">${sc.cls === 'good' ? '✓' : sc.cls === 'ended' ? '–' : '…'}</div>`
+      ${sc.pct == null ? `<div class="status-big ${sc.cls}">${sc.kind === 'trend' ? (sc.verdict.startsWith('Up') ? '↑' : '↓') : sc.cls === 'good' ? '✓' : sc.cls === 'ended' ? '–' : '…'}</div>`
         : `<div class="ring">${ring(sc.pct, sc.cls)}<div class="num">${sc.pct}%<small>${sc.kind === 'goal' ? 'of the way to the goal' : 'of milestones reached'}</small></div></div>`}
       <div class="verdict ${sc.cls}">${sc.verdict}</div>
       <p class="why">${esc(sc.why)}</p>
@@ -724,7 +733,7 @@ function renderDecision(d) {
   <section class="dig">
     <div class="section-title"><h2>Dig deeper</h2></div>
     <div class="dig-buttons">
-      <button data-p="chart" aria-expanded="false" aria-controls="p-chart">Progress chart<span>${sc.kind === 'goal' ? 'Promises vs. reality, in numbers' : 'How far the rollout has come'}</span></button>
+      <button data-p="chart" aria-expanded="false" aria-controls="p-chart">Progress chart<span>${sc.kind === 'goal' ? 'Promises vs. reality, in numbers' : sc.kind === 'trend' ? 'The figures this decision acts on' : 'How far the rollout has come'}</span></button>
       <button data-p="map" aria-expanded="false" aria-controls="p-map">Decision map<span>Everything connected to this decision</span></button>
       <button data-p="timeline" aria-expanded="false" aria-controls="p-timeline">Timeline<span>Every step, past and future</span></button>
       ${d.nat ? '<button data-p="countries" aria-expanded="false" aria-controls="p-countries">Country map<span>Which EU countries have applied it</span></button>' : ''}
@@ -753,13 +762,14 @@ function renderDecision(d) {
 
 // ---------- chart
 function drawChart(d, sc) {
-  if (sc.kind !== 'goal') return rolloutChart(d);
+  if (sc.kind !== 'goal' && sc.kind !== 'trend') return rolloutChart(d);
   const t = sc.target, series = Object.entries(t.series).map(([y, v]) => [+y, v]).sort((a, b) => a[0] - b[0]);
+  const hasGoal = t.goal != null, parent = t.parent && TGT[t.parent];
   const W = 860, H = 340, m = { l: 58, r: 24, t: 24, b: 34 };
-  const x0 = series[0][0], x1 = Math.max(t.goal_year, ...t.later.map(l => l.year)) ;
+  const x0 = series[0][0], x1 = hasGoal ? Math.max(t.goal_year, ...t.later.map(l => l.year)) : 2030;
   const [ly, lv] = series[series.length - 1];
   const projEnd = x1, projRaw = lv + t.real_rate * (projEnd - ly);
-  const vals = series.map(s => s[1]).concat([t.goal, ...t.later.map(l => l.value)]);
+  const vals = series.map(s => s[1]).concat(hasGoal ? [t.goal, ...t.later.map(l => l.value)] : [projRaw]);
   // axis: start at zero when the data is close to it, otherwise zoom in so small changes stay visible
   let lo = Math.min(...vals), hi = Math.max(...vals) * 1.08;
   lo = lo < hi * 0.4 ? 0 : lo - (hi - lo) * 0.25;
@@ -775,25 +785,27 @@ function drawChart(d, sc) {
   const ystep = x1 - x0 > 12 ? 5 : x1 - x0 > 6 ? 2 : 1;
   for (let y = Math.ceil(x0 / ystep) * ystep; y <= x1; y += ystep) g += `<text x="${X(y)}" y="${H - 10}" text-anchor="middle" font-size="12" fill="#6f6a60">${y}</text>`;
   const path = pts => 'M' + pts.map(([a, v]) => `${X(a).toFixed(1)},${Y(v).toFixed(1)}`).join('L');
-  const goals = [[t.goal_year, t.goal, `Goal ${t.goal_year}: ${tval(t, t.goal)}`], ...t.later.map(l => [l.year, l.value, l.label])];
-  const up = t.goal > t.start;   // does the line need to go up or down?
+  const goals = hasGoal ? [[t.goal_year, t.goal, `Goal ${t.goal_year}: ${tval(t, t.goal)}`], ...t.later.map(l => [l.year, l.value, l.label])] : [];
+  const up = hasGoal ? t.goal > t.start : lv > t.start;   // which way the line is meant to go (or, without a goal, where it went)
   const v = paceVerdict(t);
   const per = t.unit === '%' ? 'percentage points' : t.unit;
   const dp = Math.abs(t.need_rate) < 10 ? 1 : 0;
   return `<h3>${esc(t.title)}</h3>
-    <p class="sub">${esc(t.label)}${t.unit === '%' ? '' : ` (${esc(t.unit)})`}. Goal set by: ${esc(t.basis)}. Data: ${esc(t.source)}.</p>
+    <p class="sub">${esc(t.label)}${t.unit === '%' ? '' : ` (${esc(t.unit)})`}.${t.basis ? ` Goal set by: ${esc(t.basis)}.` : ''} Data: ${esc(t.source)}.</p>
     ${whyGoal(d, t)}
     <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${g}
-      <path d="${path(promised)}" fill="none" stroke="var(--good)" stroke-width="2.5" stroke-dasharray="7 5"/>
+      ${hasGoal ? `<path d="${path(promised)}" fill="none" stroke="var(--good)" stroke-width="2.5" stroke-dasharray="7 5"/>` : ''}
       <path d="M${X(ly)},${Y(lv)}L${X(projEnd)},${Y(projV)}" fill="none" stroke="var(--bad)" stroke-width="2" stroke-dasharray="2 4"/>
       <path d="${path(series)}" fill="none" stroke="var(--eu)" stroke-width="3"/>
       <circle cx="${X(ly)}" cy="${Y(lv)}" r="5" fill="var(--eu)"/>
       <text x="${X(ly) - 10}" y="${Y(lv) + (up ? -14 : 24)}" text-anchor="end" font-size="13" font-weight="700" fill="var(--eu)">${ly}: ${tval(t, lv)}</text>
       ${goals.map(([a, val, l], i) => `<circle cx="${X(a)}" cy="${Y(val)}" r="6" fill="#fff" stroke="var(--good)" stroke-width="3"/>
-        <text x="${X(a) + (a === x1 ? -10 : 10)}" y="${Y(val) + (i === 0 ? 26 : -12)}" text-anchor="${a === x1 ? 'end' : 'start'}" font-size="13" font-weight="700" fill="var(--good)">${esc(l)}</text>`).join('')}
+        <text x="${X(a) + (a === x1 ? -10 : 10)}" y="${Y(val) + (i === 0 && !up ? 26 : -12)}" text-anchor="${a === x1 ? 'end' : 'start'}" font-size="13" font-weight="700" fill="var(--good)">${esc(l)}</text>`).join('')}
     </svg>
-    <div class="legend"><span><i style="border-color:var(--eu)"></i>What actually happened</span><span><i style="border-color:var(--good);border-top-style:dashed"></i>What was promised</span><span><i style="border-color:var(--bad);border-top-style:dotted"></i>If the current pace continues</span></div>
-    <p style="margin:16px 0 0"><b class="verdict ${v.cls}" style="display:inline">${verdictTxt(v)}.</b> Over the last decade the figure moved by ${fmt(Math.abs(t.real_rate), dp)} ${esc(per)} a year${(t.real_rate > 0) !== up && t.real_rate ? ' in the wrong direction' : ''}; reaching the goal needs ${fmt(Math.abs(t.need_rate), dp)} ${esc(per)} a year${up ? ' up' : ' down'}.</p>
+    <div class="legend"><span><i style="border-color:var(--eu)"></i>What actually happened</span>${hasGoal ? '<span><i style="border-color:var(--good);border-top-style:dashed"></i>What was promised</span>' : ''}<span><i style="border-color:var(--bad);border-top-style:dotted"></i>If the current pace continues</span></div>
+    ${hasGoal ? `<p style="margin:16px 0 0"><b class="verdict ${v.cls}" style="display:inline">${verdictTxt(v)}.</b> Over the last decade the figure moved by ${fmt(Math.abs(t.real_rate), dp)} ${esc(per)} a year${(t.real_rate > 0) !== up && t.real_rate ? ' in the wrong direction' : ''}; reaching the goal needs ${fmt(Math.abs(t.need_rate), dp)} ${esc(per)} a year${up ? ' up' : ' down'}.</p>`
+      : `<p style="margin:16px 0 0"><b class="verdict ${sc.cls}" style="display:inline">${esc(sc.verdict)}.</b> Over the last decade the figure moved by ${fmt(Math.abs(t.real_rate), dp)} ${esc(per)} a year${t.real_rate > 0 ? ' up' : ' down'}. The EU has no target for this sector alone.</p>`}
+    ${parent ? `<p class="sub" style="margin-top:10px">This counts towards the EU's overall goal, “${esc(parent.title)}”: Europe is ${parent.progress}% of the way there. <a href="#/goals">See the scorecard →</a></p>` : ''}
     ${t.sectors ? sectorBars(t, d) : ''}`;
 }
 
@@ -805,6 +817,7 @@ const GLOSS = { 'climate': 'EU climate policy, whose yardstick is greenhouse gas
   'Globalisation Adjustment Fund': 'EU support to help laid-off workers find new jobs', 'Common Agricultural Policy': 'EU farm subsidies',
   'conditionality': 'the environmental conditions attached to EU farm subsidies', 'strategic plans': 'national plans for EU farm subsidies' };
 function whyGoal(d, t) {
+  if (t.parent) return `<p class="why-goal"><b>Why this chart?</b> This decision acts on ${esc(/^[A-Z][a-z]/.test(t.label) ? t.label.charAt(0).toLowerCase() + t.label.slice(1) : t.label)}. This is how those figures have moved.</p>`;
   const kw = d.target_why, g = kw && (GLOSS[kw] || GLOSS[kw.toLowerCase()] || Object.entries(GLOSS).find(([k]) => k.toLowerCase() === kw.toLowerCase())?.[1]);
   if (!kw) return '<p class="sub">This decision is one of the tools meant to get there.</p>';
   return `<p class="why-goal"><b>Why this goal?</b> This decision deals with “${esc(kw)}”${g ? ` (${esc(g)})` : ''}, one of the levers for this target.${t.sectors && affected(d).length ? ` Sectors it covers are highlighted below.` : ''}</p>`;
@@ -911,7 +924,7 @@ function drawMap(d, sc) {
   const leaf = x => ({ label: x.label || x.ref, sub: dShort(x.date), href: link(x.id), ext: !BY_ID[x.id] });
   const acts = d.links.based_on.filter(x => x.type === 'act'), docs = d.links.based_on.filter(x => x.type !== 'act');
   const branches = [];
-  if (sc.target) branches.push({ name: 'The goal', color: '#1e7d4f', items: [{ label: sc.target.short, sub: `${sc.target.progress}% there`, href: null }] });
+  if (sc.target) branches.push({ name: 'The goal', color: '#1e7d4f', items: [{ label: sc.target.short, sub: sc.target.progress == null ? sc.verdict : `${sc.target.progress}% there`, href: null }] });
   branches.push({ name: 'Milestones', color: '#1f3a93', items: milestones(d).map(m => ({ label: m.what.split(' (')[0], sub: dShort(m.date) + (m.date > TODAY ? ' (upcoming)' : ''), href: null })) });
   if (acts.length) branches.push({ name: 'Follow-up rules', color: '#c27c0e', items: acts.map(leaf) });
   if (docs.length) branches.push({ name: 'Reports & votes', color: '#8a5cc2', items: docs.map(x => ({ ...leaf(x), label: (x.id.includes('IP') ? 'Parliament vote' : x.id.includes('DC') ? 'Commission report' : x.id.includes('PC') ? 'Proposal' : 'Document') + ': ' + tidyDoc(x.label || x.ref) })) });

@@ -51,7 +51,16 @@ def score(d, targets, today):
         return None, "No longer in force", ((f"It stopped applying on {dlong(x['date'])}." if x.get("date") else "It no longer applies.")
                                             + (f" It was replaced by {x['by_ref']}." if x.get("by") else ""))
     if d.get("targets") and d["targets"][0] in targets:
-        t = targets[d["targets"][0]]
+        t = targets.get("view:" + d.get("view", ""), targets[d["targets"][0]])
+        parent = targets.get(t.get("parent", ""))
+        if t.get("goal") is None and parent:   # a part of the economy with no EU target of its own
+            ser = {int(y): v for y, v in t["series"].items()}   # JSON turns the years into strings
+            s0, s1, ly = ser[t["start_year"]], ser[max(ser)], max(ser)
+            ch = (s1 / s0 - 1) * 100
+            return None, f"{'Up' if ch > 0 else 'Down'} {abs(ch):.0f}% since {t['start_year']}", (
+                f"In {ly}: {s1:,.0f} {t['unit']}, {'up' if ch > 0 else 'down'} {abs(ch):.0f}% since {t['start_year']}. The EU has no target for this sector alone; it counts towards the goal “{parent['short']}”.")
+        if parent:
+            return t["progress"], "Goal progress", f"This decision serves a specific EU goal: “{t['title']}”. Europe is {t['progress']}% of the way there."
         return t["progress"], "Goal progress", f"This decision is one of the EU's tools for the goal “{t['short']}”. Europe is {t['progress']}% of the way there."
     ms = milestones(d)
     passed = sum(1 for k, _ in ms if k <= today)
@@ -112,7 +121,7 @@ def img_url(p):
 HERO = None   # hemicycle photo of the day, set in build()
 
 
-def page(cfg, *, title, description, path, body, image=None, og_type="website", jsonld=None, css_v="25"):
+def page(cfg, *, title, description, path, body, image=None, og_type="website", jsonld=None, css_v="26"):
     site = cfg["site"]
     base = site["url"].rstrip("/")
     url = f"{base}/{path}" if path else f"{base}/"
@@ -181,7 +190,7 @@ def page(cfg, *, title, description, path, body, image=None, og_type="website", 
 
 
 def decision_page(d, data, cfg, by_topic, today):
-    targets = {t["id"]: t for t in data["targets"]}
+    targets = {**{t["id"]: t for t in data["targets"]}, **{"view:" + k: v for k, v in data.get("views", {}).items()}}
     sec = {s["id"]: s for s in cfg["sections"]}[d["section"]]
     pct, label, why = score(d, targets, today)
     p = photo_for(d, data["photos"])
@@ -397,7 +406,7 @@ def rss(data, cfg, today, limit=60):
 
 def embed_page(d, data, cfg, today):
     """A small self-contained box that news sites can show in an article (iframe). Rebuilt every day by the robot."""
-    targets = {t["id"]: t for t in data["targets"]}
+    targets = {**{t["id"]: t for t in data["targets"]}, **{"view:" + k: v for k, v in data.get("views", {}).items()}}
     base = cfg["site"]["url"].rstrip("/")
     pct, label, why = score(d, targets, today)
     big = f"{pct}%" if pct is not None else label
