@@ -39288,5 +39288,44 @@
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Grand_Ducal_Police_car_(VW).JPG",
   "q": "police car"
+ },
+ "gist:32026L2727": {},
+ "gist:32026D2808": {
+  "text": "Participation by the Union in the negotiations under the auspices of the United Nations for an international agreement on the protection of persons in the event of disasters is hereby authorised as regards matters pertaining to the Union’s competence.",
+  "src": "art1"
+ },
+ "gist:32026D2767": {
+  "text": "The Agreement between the European Union and the United Kingdom establishing a framework for the participation of the United Kingdom in EU civilian crisis management operations is hereby approved on behalf of the Union (1). Its signing, expressing the consent of the Union to be bound by it, is hereby authorised.",
+  "src": "art1"
+ },
+ "ev:32026L2727": [],
+ "ev:32026D2808": [],
+ "ev:32026D2767": [],
+ "photo:32026L2727": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Strasbourg-_European_Court_of_Human_Rights.jpg/1280px-Strasbourg-_European_Court_of_Human_Rights.jpg",
+  "title": "Strasbourg- European Court of Human Rights",
+  "caption": "Court room of the European Court of Human Rights in Strasbourg, France.",
+  "author": "CherryX",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Strasbourg-_European_Court_of_Human_Rights.jpg",
+  "q": "courtroom"
+ },
+ "photo:32026D2808": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Second_serie_5%2C_10%2C_20_Euro_banknotes.jpg/1280px-Second_serie_5%2C_10%2C_20_Euro_banknotes.jpg",
+  "title": "Second serie 5, 10, 20 Euro banknotes",
+  "caption": "",
+  "author": "Santeri Viinamäki",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Second_serie_5,_10,_20_Euro_banknotes.jpg",
+  "q": "euro banknotes"
+ },
+ "photo:32026D2767": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Container_ship_at_Felixstowe_Port_-_geograph.org.uk_-_5370120.jpg/1280px-Container_ship_at_Felixstowe_Port_-_geograph.org.uk_-_5370120.jpg",
+  "title": "Container ship at Felixstowe Port - geograph.org.uk - 5370120",
+  "caption": "Container ship at Felixstowe Port.",
+  "author": "Robert Eva",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Container_ship_at_Felixstowe_Port_-_geograph.org.uk_-_5370120.jpg",
+  "q": "container ship port"
  }
 }
