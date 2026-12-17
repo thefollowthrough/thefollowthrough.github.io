@@ -91,13 +91,15 @@ function score(d) {
   const pct = Math.round(passed / ms.length * 100);
   const next = ms.find(m => m.date > TODAY);
   const verdict = pct >= 100 ? 'Fully in effect' : pct >= 50 ? 'Rolling out' : 'Just starting';
-  return { pct, kind: 'rollout', label: 'Rollout', cls: pct >= 100 ? 'good' : '', verdict,
+  return { pct, kind: 'rollout', label: 'Rollout', cls: pct >= 100 ? 'good' : '', verdict, passed, total: ms.length, next,
     why: next ? `${passed} of ${ms.length} legal milestones reached. Next: ${next.what.toLowerCase()} on ${dLong(next.date)}.`
               : ms.length === 1 ? 'Its only legal milestone has been reached.' : `All ${ms.length} legal milestones have been reached.` };
 }
 
-const pill = d => { const s = score(d); return `<span class="pill ${s.cls}"><i></i>${s.pct == null ? s.verdict : `${s.label}: ${s.pct}%`}</span>`; };
-const sideScore = sc => `${sc.label}<b>${sc.verdict}${sc.pct == null ? '' : ` · ${sc.pct}%`}</b>${sc.pct == null ? '' : `<div class="mini ${sc.cls}"><span style="width:${sc.pct}%"></span></div>`}`;
+const steps = (sc, big) => `<div class="steps${big ? ' big' : ''}" aria-hidden="true">${Array.from({ length: sc.total }, (_, i) => `<i class="${i < sc.passed ? 'on' : ''}"></i>`).join('')}</div>`;
+const pill = d => { const s = score(d); return `<span class="pill ${s.cls}"><i></i>${s.kind === 'rollout' ? `Step ${s.passed} of ${s.total}` : s.pct == null ? s.verdict : `${s.label}: ${s.pct}%`}</span>`; };
+const sideScore = sc => sc.kind === 'rollout' ? `${sc.label}<b>${sc.verdict} · step ${sc.passed} of ${sc.total}</b>${steps(sc)}`
+  : `${sc.label}<b>${sc.verdict}${sc.pct == null ? '' : ` · ${sc.pct}%`}</b>${sc.pct == null ? '' : `<div class="mini ${sc.cls}"><span style="width:${sc.pct}%"></span></div>`}`;
 const isNew = d => daysAgo(d.date) <= 14;
 const kindTag = d => `<span class="tag ${d.kind === 'EU law' ? 'law' : ''}">${esc(d.kind)}</span>`;
 const WHO = { 'EU law': 'Passed by the European Parliament and the Council', 'Council act': 'Adopted by the Council of the EU', 'Foreign policy decision': 'Foreign-policy decision by EU governments', 'Foreign policy update': 'EU governments changed an earlier foreign-policy decision' };
@@ -714,7 +716,8 @@ function renderDecision(d) {
     </article>
     <aside><div class="scorebox">
       <div class="lbl">${sc.label}</div>
-      ${sc.pct == null ? `<div class="status-big ${sc.cls}">${sc.kind === 'trend' ? (sc.verdict.startsWith('Up') ? '↑' : '↓') : sc.cls === 'good' ? '✓' : sc.cls === 'ended' ? '–' : '…'}</div>`
+      ${sc.kind === 'rollout' ? `<div class="stepbox"><div class="num">${sc.passed}<span>/${sc.total}</span></div><small>legal steps reached</small>${steps(sc, true)}</div>`
+        : sc.pct == null ? `<div class="status-big ${sc.cls}">${sc.kind === 'trend' ? (sc.verdict.startsWith('Up') ? '↑' : '↓') : sc.cls === 'good' ? '✓' : sc.cls === 'ended' ? '–' : '…'}</div>`
         : `<div class="ring">${ring(sc.pct, sc.cls)}<div class="num">${sc.pct}%<small>${sc.kind === 'goal' ? 'of the way to the goal' : 'of milestones reached'}</small></div></div>`}
       <div class="verdict ${sc.cls}">${sc.verdict}</div>
       <p class="why">${esc(sc.why)}</p>
@@ -887,7 +890,7 @@ function rolloutChart(d) {
       <text x="${cx}" y="${above ? y - 15 : y + 15}" text-anchor="middle" font-size="11.5" fill="#6f6a60" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(it.what)}</text>`;
   }).join('');
   const sc0 = score(d);
-  return `<h3>${sc0.pct == null ? `Legal milestones: ${sc0.verdict.toLowerCase()}` : `Rollout: ${sc0.pct}% of milestones reached`}</h3>
+  return `<h3>${sc0.pct == null ? `Legal milestones: ${sc0.verdict.toLowerCase()}` : `Rollout: ${sc0.passed} of ${sc0.total} legal milestones reached`}</h3>
     <p class="sub">This decision has no single number to track yet, so we follow its legal milestones. Filled = done, hollow = still to come.</p>
     <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Timeline of legal milestones">
       <defs><linearGradient id="half"><stop offset="50%" stop-color="var(--eu)"/><stop offset="50%" stop-color="#fff"/></linearGradient></defs>

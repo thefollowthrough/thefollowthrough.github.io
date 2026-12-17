@@ -12,6 +12,7 @@ and picks the section for each new decision (cached in ai_cache.json, so each co
 
 Run:  python3 update.py
 """
+import hashlib
 import html
 import json
 import os
@@ -276,6 +277,32 @@ def find_photo_candidates(decisions, cache, budget_s=2700):
         miss += p is None
     left = sum(1 for k in Q if f"cand:{k}" not in cache)
     print(f"  photo candidates: {n} searched ({miss} without a match), {left} still to do, {f.calls} searches")
+
+
+def unique_photos(decisions, picked, pool, cache):
+    """A photo picked by hand for one decision belongs to that decision only: any other decision that got
+    the same picture from the shared pool is given another pool photo (least used, never a hand-picked one)."""
+    taken = {p["url"] for p in picked.values()} | {p.get("source") for p in picked.values()}
+    uses = {}
+    for d in decisions:
+        if d.get("photo"):
+            uses[d["photo"]["url"]] = uses.get(d["photo"]["url"], 0) + 1
+    moved = 0
+    for d in sorted(decisions, key=lambda d: d["date"], reverse=True):
+        p = d.get("photo")
+        if d["id"] in picked or not p or (p["url"] not in taken and p.get("source") not in taken):
+            continue
+        q = (cache.get(f"photo:{d['id']}") or {}).get("q")
+        ok = [c for c in pool.get(q) or [] if c["url"] not in taken and c.get("source") not in taken]
+        if ok:   # another photo from the same search, so the subject stays the same
+            k = int(hashlib.md5(d["id"].encode()).hexdigest(), 16) % len(ok)
+            c = min(ok[k:] + ok[:k], key=lambda c: uses.get(c["url"], 0))
+            uses[c["url"]] = uses.get(c["url"], 0) + 1
+            d["photo"] = {k2: v for k2, v in c.items() if k2 not in ("q", "qi")}
+        else:    # none left: the page falls back to its topic or section picture
+            d.pop("photo", None)
+        moved += 1
+    print(f"  {moved} photos changed so that hand-picked photos are used only once")
 
 
 HAND_HEADLINES = {}   # filled in main() from headlines.json: headlines written by hand, preferred to the rules below
@@ -1240,6 +1267,7 @@ def follow_through(decisions, cache):
         for d in decisions:
             if d["id"] in picked:
                 d["photo"] = {k: v for k, v in picked[d["id"]].items() if k != "ov"}
+        unique_photos(decisions, picked, checked or {}, cache)
     except Exception as e:
         print("  photos skipped:", e)
     if os.environ.get("PHOTO_SEARCH"):   # off by default: Commons search is throttled from GitHub

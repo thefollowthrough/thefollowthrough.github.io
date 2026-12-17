@@ -74,7 +74,7 @@ def score(d, targets, today):
     nxt = next(((k, v) for k, v in ms if k > today), None)
     why = (f"{passed} of {len(ms)} legal milestones reached. Next: {nxt[1].lower()} on {dlong(nxt[0])}."
            if nxt else ("Its only legal milestone has been reached." if len(ms) == 1 else f"All {len(ms)} legal milestones have been reached."))
-    return pct, "Rollout", why
+    return None, f"Step {passed} of {len(ms)}", why   # legal steps, not a percentage: there is no number to measure
 
 
 def dek(d, today):
@@ -325,7 +325,7 @@ def about_page(data, cfg):
 
 <h2>How we score</h2>
 <p><b>Goal progress</b>: when a decision serves a numbered EU target (for example, cutting greenhouse gas emissions by 55% by 2030), the score shows how far Europe has come between a starting year and the goal, using Eurostat data. “On track” compares the pace of the last ten years with the pace needed to reach the goal in time. See <a href="/goals.html">the Scorecard</a>.</p>
-<p><b>Rollout</b>: otherwise, the score is the share of the decision's legal milestones that have already passed. It says whether a decision is in force, not whether it works.</p>
+<p><b>Rollout</b>: otherwise, there is no number to measure, so we count the decision's legal steps (entry into force, dates from which it applies, deadlines) and show how many have passed, for example “step 3 of 7”. It says whether a decision is in force, not whether it works.</p>
 
 <h2>Sources</h2>
 <ul class="links">
