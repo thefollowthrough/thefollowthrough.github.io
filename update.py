@@ -206,6 +206,78 @@ def update_headline(s):
     return "Foreign policy update: " + lower1(tidy(rest or s, 80))
 
 
+def find_photo_candidates(decisions, cache, budget_s=2700):
+    """One-off photo search (photo_queries.json: decision id -> picture searches written by hand).
+    Results go to ai_cache.json as 'cand:<id>' and are NOT shown on the site: they are checked
+    by eye first, and only the approved ones are copied into photos.json > decisions."""
+    qpath = os.path.join(HERE, "photo_queries.json")
+    if not os.path.exists(qpath):
+        return
+    import photo_match as P
+    Q = json.load(open(qpath))
+    last, errors = [0.0], [0]
+
+    def commons(q, offset=0, n=50, qi=False):
+        u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(
+            action="query", format="json", generator="search", gsrnamespace=6, gsrlimit=n, gsroffset=offset,
+            gsrsearch="filetype:bitmap " + q, prop="imageinfo", iiprop="url|extmetadata|size", iiextmetadatalanguage="en"))
+        for attempt in range(8):
+            wait = 2.0 - (time.time() - last[0])
+            if wait > 0:
+                time.sleep(wait)
+            last[0] = time.time()
+            try:
+                with urllib.request.urlopen(urllib.request.Request(u, headers=P.UA), timeout=40) as r:
+                    js = json.load(r)
+            except Exception:
+                errors[0] += 1
+                time.sleep(20)
+                continue
+            if "error" in js:
+                errors[0] += 1
+                time.sleep(20)
+                continue
+            pages = sorted(js.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
+            for pg in pages:
+                ii = (pg.get("imageinfo") or [{}])[0]
+                url = ii.get("url", "")
+                m = re.match(r"https://upload\.wikimedia\.org/wikipedia/commons/(\w/\w\w)/(.+)$", url)
+                if m and ii.get("width", 0) > 1280 and url.lower().endswith((".jpg", ".jpeg")):
+                    ii["thumburl"] = f"https://thumb.wikimedia.org/wikipedia/commons/thumb/{m.group(1)}/{m.group(2)}/1280px-{m.group(2)}"
+            return pages
+        return []
+
+    P.commons = commons
+    used = {x["source"] for k, x in cache.items() if k.startswith(("photo:", "cand:")) and x}
+    f = P.Finder(used)
+    f.offset = {}
+    _more = f._more
+
+    def more_all(q, max_off=200):   # no 'Quality images' pass: those searches are the ones Commons refuses
+        f.offset[(q, "qi")] = None
+        return _more(q, max_off)
+    f._more = more_all
+    t0, n, miss = time.time(), 0, 0
+    for d in sorted(decisions, key=lambda d: d["date"], reverse=True):
+        key = f"cand:{d['id']}"
+        if d["id"] not in Q or key in cache:
+            continue
+        if time.time() - t0 > budget_s:
+            break
+        p, e0 = None, errors[0]
+        for q in Q[d["id"]]:
+            p = f.take(q, strict=True)
+            if p:
+                break
+        if p is None and errors[0] > e0:
+            continue   # Commons refused some searches: try this one again on the next run
+        cache[key] = p
+        n += 1
+        miss += p is None
+    left = sum(1 for k in Q if f"cand:{k}" not in cache)
+    print(f"  photo candidates: {n} searched ({miss} without a match), {left} still to do, {f.calls} searches")
+
+
 HAND_HEADLINES = {}   # filled in main() from headlines.json: headlines written by hand, preferred to the rules below
 
 SHORT_CUTS = [" in the context of ", " as regards ", " in view of ", " pursuant to ", " relating to ", " concerning ",
@@ -1170,6 +1242,10 @@ def follow_through(decisions, cache):
                 d["photo"] = picked[d["id"]]
     except Exception as e:
         print("  photos skipped:", e)
+    try:
+        find_photo_candidates(decisions, cache)
+    except Exception as e:
+        print("  photo candidates skipped:", e)
     print("Commission: infringement cases")
     old = {}
     try:
