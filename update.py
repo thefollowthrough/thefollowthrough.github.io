@@ -1239,13 +1239,14 @@ def follow_through(decisions, cache):
         picked = json.load(open(os.path.join(HERE, "photos.json"))).get("decisions", {})
         for d in decisions:
             if d["id"] in picked:
-                d["photo"] = picked[d["id"]]
+                d["photo"] = {k: v for k, v in picked[d["id"]].items() if k != "ov"}
     except Exception as e:
         print("  photos skipped:", e)
-    try:
-        find_photo_candidates(decisions, cache)
-    except Exception as e:
-        print("  photo candidates skipped:", e)
+    if os.environ.get("PHOTO_SEARCH"):   # off by default: Commons search is throttled from GitHub
+        try:
+            find_photo_candidates(decisions, cache)
+        except Exception as e:
+            print("  photo candidates skipped:", e)
     print("Commission: infringement cases")
     old = {}
     try:
