@@ -206,13 +206,62 @@ def update_headline(s):
     return "Foreign policy update: " + lower1(tidy(rest or s, 80))
 
 
+HAND_HEADLINES = {}   # filled in main() from headlines.json: headlines written by hand, preferred to the rules below
+
+SHORT_CUTS = [" in the context of ", " as regards ", " in view of ", " pursuant to ", " relating to ", " concerning ",
+              " with a view to ", " in order to ", " for the purpose of ", " for the period ", " in relation to ",
+              " in the field of ", " on the implementation of ", ", ", " and the ", " on the "]
+
+
+def polish(h, title=""):
+    """Last pass on a rule-made headline: never longer than ~85 characters, never cut mid-phrase."""
+    h = re.sub(r"\s+", " ", h).strip(" ,;").rstrip("…").strip()
+    h = h.replace(", on behalf of the European Union,", "").replace(", on behalf of the Union,", "")
+    h = re.sub(r"\s*\((?:Text with EEA relevance|recast)\)", "", h)
+    if len(h) <= 85:
+        return h
+    for sep in SHORT_CUTS:
+        k = h.find(sep, 30)
+        if 30 <= k <= 85:
+            return h[:k].strip(" ,")
+    h = h[:82].rsplit(" ", 1)[0]
+    while True:   # never end on a dangling 'of the', 'and', 'between the European'...
+        t = re.sub(r"[\s,(]+(?:the|of|in|on|and|or|to|for|a|an|by|with|between|from|at|its|their|European|Union|EU|Member|certain)$", "", h)
+        if t == h:
+            return h.strip(" ,")
+        h = t
+
+
 def headline(title):
-    """Readable headline from the official title (used when no AI headline is available)."""
+    """Readable headline from the official title (used when no hand-written headline exists)."""
+    return polish(_headline(title), title)
+
+
+def _headline(title):
     s = subject_of(title)
     if is_update(title):
         return update_headline(s)
     low = s.lower()
     rules = [
+        (r"^(?:further )?extending the mandate of the European Union Special Representative for (?:the )?(.*?)(?: and amending|,|$)",
+         lambda m: f"Mandate of EU envoy for {tidy(m.group(1), 60)} extended"),
+        (r"^empowering (\w+) to (.*)", lambda m: f"{m.group(1)} allowed to {tidy(m.group(2), 70)}"),
+        (r"^(?:inviting|authorising) (?:the )?Member States to (\w+)(?:, in the interest of the European Union,)? (?:the )?(.*)",
+         lambda m: f"EU countries {'asked' if m.group(0).lower().startswith('inviting') else 'allowed'} to {m.group(1)} {tidy(m.group(2), 60)}"),
+        (r"^authorising the (?:European )?Commission to (?:participate|take part)(?:, on behalf of the (?:European )?Union,)? in (?:the )?negotiations (?:within .*? )?(?:for|on) (?:an? |the )?(.*)",
+         lambda m: f"Commission to negotiate {tidy(m.group(1), 70)}"),
+        (r"^authorising the opening of negotiations with (?:the )?(.*?) (?:for|on) (?:an? |the )?(?:agreement (?:on |between .*? on )?)?(.*)",
+         lambda m: f"EU opens talks with {short_name(m.group(1))} on {lower1(tidy(m.group(2), 50))}"),
+        (r"^adopting the Council.s position on (?:the )?(draft (?:amending )?budget.*?)(?: of the European Union| for|$)",
+         lambda m: f"EU countries adopt position on {m.group(1)}"),
+        (r"^on the submission, on behalf of the (?:European )?Union, of (?:an? )?(?:proposals? (?:for (?:the |an? )?|to )?)?(.*)",
+         lambda m: f"EU proposes {'to ' if m.group(0).find('proposal to') > 0 or m.group(0).find('proposals to') > 0 else ''}{lower1(tidy(m.group(1), 70))}"),
+        (r"^on the position to be taken on behalf of the (?:European )?Union (?:in|within) (?:the )?(.*?)(?: as regards| with regard to| on |,|$)",
+         lambda m: f"EU sets its position in {tidy(m.group(1), 60)}"),
+        (r"financial contributions to be paid by the parties to the European Development Fund",
+         lambda m: "European Development Fund: contributions set"),
+        (r"restrictive measures to combat the serious threats posed by certain organised actions",
+         lambda m: "EU sanctions regime against hostile actions from outside the EU"),
         (r"restrictive measures (?:in view of the situation in|in view of|in respect of|against|concerning) (?:the )?(.*?)(?: and the involvement| and |,|$)",
          lambda m: f"EU sanctions decision: {sanction_target(s) or tidy(m.group(1), 60)}"),
         (r"restrictive measures", lambda m: f"EU sanctions decision: {sanction_target(s)}" if sanction_target(s) else "EU sanctions decision"),
@@ -280,6 +329,15 @@ def agreement(s):
     s = re.sub(r"^((?:\w+ )?Agreement) between (?:the )?(.+?) and the European Union", lambda m: f"{m.group(1)[0].lower() + m.group(1)[1:]} with {m.group(2)}", s)
     s = re.sub(r" with (United Kingdom|Netherlands|United States|Holy See)\b", r" with the \1", s)
     return lower1(tidy(s, 100))
+
+
+def short_name(s):
+    """'the Republic of Korea' -> 'South Korea', 'the Kingdom of Norway' -> 'Norway'."""
+    s = re.sub(r"^the ", "", s.strip())
+    for a, b in SHORT_NAMES:
+        s = s.replace(a, b)
+    s = re.sub(r"^(?:Democratic |Socialist |Federal |Plurinational |Bolivarian |Islamic )?(?:Kingdom|Republic|Principality|Grand Duchy|State) of (?=[A-Z])", "", s)
+    return ("the " + s) if s in ("United Kingdom", "Netherlands", "United States", "Philippines") else s
 
 
 def lower1(s):
@@ -1144,6 +1202,9 @@ def main():
     first = min(date.fromisoformat(v) for v in since.values())
     cache_path = os.path.join(HERE, "ai_cache.json")
     cache = json.load(open(cache_path)) if os.path.exists(cache_path) else {}
+    hl_path = os.path.join(HERE, "headlines.json")
+    if os.path.exists(hl_path):
+        HAND_HEADLINES.update(json.load(open(hl_path)))
 
     print("EUR-Lex: decisions since", first)
     rows, cur = [], first
@@ -1162,7 +1223,7 @@ def main():
         codes = r.get("codes", "").replace("http://publications.europa.eu/resource/authority/dir-eu-legal-act/", "").split()
         section, also = classify(r["title"], codes, cfg)
         d = {"id": c, "date": r["date"], "title": r["title"], "ref": reference(r["title"]), "kind": kind_of(r["title"]),
-             "headline": headline(r["title"]), "summary": None, "section": section, "also": also,
+             "headline": HAND_HEADLINES.get(c) or headline(r["title"]), "summary": None, "section": section, "also": also,
              "in_force": sorted(x for x in set(r.get("eifs", "").split()) if x >= "1950"),     # 1001-01-01 = unknown
              "deadlines": sorted(x for x in set(r.get("deadlines", "").split()) if x >= "1950")}
         if c not in cache:
