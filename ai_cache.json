@@ -39407,5 +39407,30 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:British_soldiers_in_Challenger_2_tanks_regroup_at_Exercise_Arrow_22_(7182623).jpg",
   "q": "military exercise soldiers"
+ },
+ "gist:32026R2845": {},
+ "gist:32026R2846": {},
+ "gist:32026R2825": {
+  "text": "Its aim: to postpone the dates of application of Article 28(1) and (2) and Article 29(1) and (2) of Regulation (EU) 2024/1787.",
+  "src": "aim"
+ },
+ "ev:32026R2825": [
+  "EU energy policy",
+  "coal industry",
+  "gas",
+  "greenhouse gas",
+  "hydrocarbon",
+  "import (EU)",
+  "oil industry",
+  "reduction of gas emissions"
+ ],
+ "photo:32026R2825": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Remiremont_-_pyl%C3%B4nes_%C3%A9lectriques_du_poste_source_de_la_rue_des_5e-et-15e-BCP_%28contrejour%29.jpg/1280px-Remiremont_-_pyl%C3%B4nes_%C3%A9lectriques_du_poste_source_de_la_rue_des_5e-et-15e-BCP_%28contrejour%29.jpg",
+  "title": "Remiremont - pylônes électriques du poste source de la rue des 5e-et-15e-BCP (contrejour)",
+  "caption": "Electricity pylons of the high-voltage substation of Rue des 5e-et-15e-BCP in Remiremont, Vosges.",
+  "author": "Mathieu Kappler",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Remiremont_-_pyl%C3%B4nes_%C3%A9lectriques_du_poste_source_de_la_rue_des_5e-et-15e-BCP_(contrejour).jpg",
+  "q": "electricity pylons"
  }
 }
