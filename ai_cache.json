@@ -39432,5 +39432,36 @@
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Remiremont_-_pyl%C3%B4nes_%C3%A9lectriques_du_poste_source_de_la_rue_des_5e-et-15e-BCP_(contrejour).jpg",
   "q": "electricity pylons"
+ },
+ "gist:32026R2822": {},
+ "ev:32026D2840": [],
+ "ev:32026D2837": [],
+ "ev:32026R2822": [],
+ "photo:32026D2840": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/British_soldiers_in_Challenger_2_tanks_regroup_at_Exercise_Arrow_22_%287182623%29.jpg/1280px-British_soldiers_in_Challenger_2_tanks_regroup_at_Exercise_Arrow_22_%287182623%29.jpg",
+  "title": "British soldiers in Challenger 2 tanks regroup at Exercise Arrow 22 (7182623)",
+  "caption": "British soldiers in Challenger 2 tanks regroup at Exercise Arrow.",
+  "author": "U.S",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:British_soldiers_in_Challenger_2_tanks_regroup_at_Exercise_Arrow_22_(7182623).jpg",
+  "q": "military exercise soldiers"
+ },
+ "photo:32026D2837": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/423rd_MP_Soldiers_participate_in_JMRC_exercise_%286109928%29.jpg/1280px-423rd_MP_Soldiers_participate_in_JMRC_exercise_%286109928%29.jpg",
+  "title": "423rd MP Soldiers participate in JMRC exercise (6109928)",
+  "caption": "MP Soldiers participate in JMRC exercise.",
+  "author": "U.S",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:423rd_MP_Soldiers_participate_in_JMRC_exercise_(6109928).jpg",
+  "q": "military exercise soldiers"
+ },
+ "photo:32026R2822": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Datacenter_Server_Racks_%2822370909788%29.jpg/1280px-Datacenter_Server_Racks_%2822370909788%29.jpg",
+  "title": "Datacenter Server Racks (22370909788)",
+  "caption": "Datacenter Server Racks.",
+  "author": "Carl Lender from Sunrise, USA",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg",
+  "q": "data center server racks"
  }
 }
