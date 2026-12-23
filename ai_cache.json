@@ -39590,5 +39590,112 @@
   "licence": "CC BY-SA 3.0 pl",
   "source": "https://commons.wikimedia.org/wiki/File:Courtroom_European_Court_of_Human_Rights_02.JPG",
   "q": "courtroom"
+ },
+ "gist:32026R2859": {
+  "text": "Until 1 January 2032, the application of Article 45(3) of Regulation (EU) 2025/40 shall be suspended for a producer, as defined in Article 3(1), point (15)(c) or (d), thereof, established in a Member State in respect of each other Member State on the territory of which that producer makes available in one calendar year less than 1 tonne of packaging, including packaging of packaged products.",
+  "src": "art1"
+ },
+ "gist:32026R2817": {},
+ "gist:32026D2858": {
+  "text": "Participation in the negotiations within the United Nations (UN) for a possible draft protocol supplementary to the United Nations Convention against Cybercrime; Strengthening International Cooperation for Combating Certain Crimes Committed by Means of Information and Communications Technology Systems and for the Sharing of Evidence in Electronic Form of Serious Crimes is hereby authorised as regards matters pertaining to the Union’s competence.",
+  "src": "art1"
+ },
+ "gist:32026D2587": {
+  "text": "The signing of the Investment Protection Agreement between the European Union and the Republic of Indonesia (1) is hereby authorised, subject to the conclusion of that Agreement.",
+  "src": "art1"
+ },
+ "gist:32026D2585": {
+  "text": "The signing of the Comprehensive Economic Partnership Agreement between the European Union and the Republic of Indonesia is hereby authorised, subject to the conclusion of that Agreement (1).",
+  "src": "art1"
+ },
+ "ev:32026R2859": [
+  "EU Member State",
+  "application of EU law",
+  "extended producer responsibility",
+  "market approval",
+  "packaging",
+  "third country",
+  "traceability",
+  "waste"
+ ],
+ "ev:32026R2817": [
+  "World Intellectual Property Organisation",
+  "consumer information",
+  "designation of origin",
+  "intellectual property",
+  "international agreement",
+  "labelling",
+  "product designation"
+ ],
+ "ev:32026D2858": [
+  "UN convention",
+  "computer crime",
+  "data protection",
+  "digital evidence",
+  "exchange of information",
+  "fight against crime",
+  "information technology",
+  "negotiation of an agreement (EU)",
+  "personal data",
+  "protocol to an agreement"
+ ],
+ "ev:32026D2587": [
+  "Indonesia",
+  "agreement (EU)",
+  "interim agreement (EU)",
+  "investment protection",
+  "signature of an agreement"
+ ],
+ "ev:32026D2585": [
+  "Indonesia",
+  "cooperation agreement (EU)",
+  "economic cooperation",
+  "interim agreement (EU)",
+  "signature of an agreement"
+ ],
+ "photo:32026R2859": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Kunststoff_Plastik_Rest_Abfall-20180621-RM-114314.jpg/1280px-Kunststoff_Plastik_Rest_Abfall-20180621-RM-114314.jpg",
+  "title": "Kunststoff Plastik Rest Abfall-20180621-RM-114314",
+  "caption": "Remains from a plastics processing machine at a recycling centre.",
+  "author": "Ermell",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kunststoff_Plastik_Rest_Abfall-20180621-RM-114314.jpg",
+  "q": "plastic waste"
+ },
+ "photo:32026R2817": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Shopping_cart_shelters_by_Carrefour_in_Tomasz%C3%B3w_Mazowiecki%2C_Pope_John_Paul_II_22_Street_%2C_Poland.jpg/1280px-Shopping_cart_shelters_by_Carrefour_in_Tomasz%C3%B3w_Mazowiecki%2C_Pope_John_Paul_II_22_Street_%2C_Poland.jpg",
+  "title": "Shopping cart shelters by Carrefour in Tomaszów Mazowiecki, Pope John Paul II 22 Street , Poland",
+  "caption": "",
+  "author": "WrS.tm.pl",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Shopping_cart_shelters_by_Carrefour_in_Tomasz%C3%B3w_Mazowiecki,_Pope_John_Paul_II_22_Street_,_Poland.jpg",
+  "q": "shopping customers"
+ },
+ "photo:32026D2858": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Data_center_roof.jpg/1280px-Data_center_roof.jpg",
+  "title": "Data center roof",
+  "caption": "Roof of a data center featuring cooling towers and backup generators.",
+  "author": "Rsparks3",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Data_center_roof.jpg",
+  "q": "data center servers"
+ },
+ "photo:32026D2587": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/MAERSK_HANOI_Container_Ship_%28Port_Koper_SIKOP%2C_2023%29.jpg/1280px-MAERSK_HANOI_Container_Ship_%28Port_Koper_SIKOP%2C_2023%29.jpg",
+  "title": "MAERSK HANOI Container Ship (Port Koper SIKOP, 2023)",
+  "caption": "MAERSK HANOI Container Ship (Port Koper SIKOP, 2023).",
+  "author": "Petar Milošević",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:MAERSK_HANOI_Container_Ship_(Port_Koper_SIKOP,_2023).jpg",
+  "q": "container ship port"
+ },
+ "photo:32026D2585": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Containerbr%C3%BCcken_-_Hamburg_01.jpg/1280px-Containerbr%C3%BCcken_-_Hamburg_01.jpg",
+  "title": "Containerbrücken - Hamburg 01",
+  "caption": "Container cranes with IMO 9328637 Feeder ship \"Frederik\" (ex: Maersk Rome, ex Leni), Hamburg.",
+  "author": "H",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Containerbr%C3%BCcken_-_Hamburg_01.jpg",
+  "q": "container ship port"
  }
 }
